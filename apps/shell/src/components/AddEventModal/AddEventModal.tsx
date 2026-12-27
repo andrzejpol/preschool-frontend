@@ -1,4 +1,5 @@
 import React from "react";
+import {Button, Field, inputClass, Modal} from "@preschool/ui";
 import {useDispatch} from "react-redux";
 import * as yup from "yup";
 import {useForm} from "react-hook-form";
@@ -6,7 +7,7 @@ import {yupResolver} from "@hookform/resolvers/yup";
 import {v4 as uuidv4} from "uuid";
 import {closeModal} from "../../slices/modalsSlice.ts";
 
-const AddEventModal = ({onClose}: { onClose: () => {} }) => {
+const AddEventModal = ({onClose}: { onClose: () => void }) => {
   const dispatch = useDispatch();
 
   const schema = yup.object({
@@ -44,105 +45,37 @@ const AddEventModal = ({onClose}: { onClose: () => {} }) => {
   };
 
   return (
-    <div onClick={onClose} className="fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-50">
-      <div onClick={(e) => e.stopPropagation()}
-           className="bg-white w-11/12 max-w-lg p-6 rounded-lg shadow-lg relative">
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 text-gray-500 hover:text-gray-700 focus:outline-none"
-        >
-          ✖
-        </button>
-        <h2 className="text-2xl font-bold mb-4 text-center">Add event</h2>
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <div className="mb-4">
-            <label htmlFor="title" className="block text-gray-700 font-medium mb-2">
-              Title:
-            </label>
-            <input
-              type="text"
-              id="title"
-              {...register("title")}
-              className="w-full border border-gray-300 rounded p-2 bg-white"
-            />
-            {errors.title && (
-              <p className="text-red-500 text-sm mt-1">{errors.title.message}</p>
-            )}
-          </div>
-          <div className="mb-4">
-            <label htmlFor="group" className="block text-gray-700 font-medium mb-2">
-              Group:
-            </label>
-            <select
-              id="group"
-              {...register("group")}
-              className="w-full border border-gray-300 rounded p-2 bg-white"
-            >
-              <option value="" disabled>
-                Select a group
-              </option>
+    <Modal title="Add event" onClose={onClose}>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <div className="grid grid-cols-2 gap-4">
+          <Field id="title" label="Title" error={errors.title?.message} className="col-span-2">
+            <input type="text" id="title" {...register("title")} className={inputClass}/>
+          </Field>
+          <Field id="group" label="Group" error={errors.group?.message} className="col-span-2 sm:col-span-1">
+            <select id="group" {...register("group")} className={inputClass}>
+              <option value="" disabled>Select a group</option>
               <option value="Group 1">Group 1</option>
               <option value="Group 2">Group 2</option>
               <option value="Group 3">Group 3</option>
             </select>
-            {errors.group && (
-              <p className="text-red-500 text-sm mt-1">{errors.group.message}</p>
-            )}
+          </Field>
+          <Field id="date" label="Date" error={errors.date?.message} className="col-span-2 sm:col-span-1">
+            <input type="date" id="date" {...register("date")} className={inputClass}/>
+          </Field>
+          <Field id="startTime" label="Start time" error={errors.startTime?.message}>
+            <input type="time" id="startTime" {...register("startTime")} className={inputClass}/>
+          </Field>
+          <Field id="endTime" label="End time" error={errors.endTime?.message}>
+            <input type="time" id="endTime" {...register("endTime")} className={inputClass}/>
+          </Field>
+          <div className="col-span-2 mt-2 flex justify-end gap-3">
+            <Button variant="secondary" onClick={onClose}>Cancel</Button>
+            <Button type="submit">Add</Button>
           </div>
-          <div className="mb-4">
-            <label htmlFor="date" className="block text-gray-700 font-medium mb-2">
-              Date:
-            </label>
-            <input
-              type="date"
-              id="date"
-              {...register("date")}
-              className="w-full border border-gray-300 rounded p-2 bg-white"
-            />
-            {errors.date && (
-              <p className="text-red-500 text-sm mt-1">{errors.date.message}</p>
-            )}
-          </div>
-          <div className="mb-4 flex space-x-4">
-            <div className="mb-4">
-              <label htmlFor="startTime" className="block text-gray-700 font-medium mb-2">
-                Start time:
-              </label>
-              <input
-                type="time"
-                id="startTime"
-                {...register("startTime")}
-                className="w-full border border-gray-300 rounded p-2 bg-white"
-              />
-              {errors.startTime && (
-                <p className="text-red-500 text-sm mt-1">{errors.startTime.message}</p>
-              )}
-            </div>
-            <div className="mb-4">
-              <label htmlFor="endTime" className="block text-gray-700 font-medium mb-2">
-                End Time:
-              </label>
-              <input
-                type="time"
-                id="endTime"
-                {...register("endTime")}
-                className="w-full border border-gray-300 rounded p-2 bg-white"
-              />
-              {errors.endTime && (
-                <p className="text-red-500 text-sm mt-1">{errors.endTime.message}</p>
-              )}
-            </div>
-          </div>
-          <button
-            type="submit"
-            className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
-          >
-            Add
-          </button>
-        </form>
-      </div>
-    </div>
-  )
+        </div>
+      </form>
+    </Modal>
+  );
 };
 
 export default AddEventModal;

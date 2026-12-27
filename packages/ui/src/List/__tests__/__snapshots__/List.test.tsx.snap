@@ -2,99 +2,104 @@
 
 exports[`List Component > matches the snapshot when data is present 1`] = `
 <DocumentFragment>
-  <table
-    class="w-full mt-4"
+  <div
+    class="overflow-x-auto"
   >
-    <thead>
-      <tr
-        class="text-left text-gray-500 text-sm"
-      >
-        <th
-          class="text-left"
+    <table
+      class="w-full"
+    >
+      <thead>
+        <tr
+          class="text-left text-xs text-preschoolMuted"
         >
-          Name
-        </th>
-        <th
-          class="text-center"
-        >
-          Age
-        </th>
-        <th
-          class="text-right"
-        >
-          Email
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>
-          John Doe
-        </td>
-        <td>
-          30
-        </td>
-        <td>
-          john@example.com
-        </td>
-      </tr>
-      <tr>
-        <td>
-          Jane Smith
-        </td>
-        <td>
-          25
-        </td>
-        <td>
-          jane@example.com
-        </td>
-      </tr>
-    </tbody>
-  </table>
+          <th
+            class="px-5 py-3.5 font-bold text-left"
+          >
+            Name
+          </th>
+          <th
+            class="px-5 py-3.5 font-bold text-center"
+          >
+            Age
+          </th>
+          <th
+            class="px-5 py-3.5 font-bold text-right"
+          >
+            Email
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            John Doe
+          </td>
+          <td>
+            30
+          </td>
+          <td>
+            john@example.com
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Jane Smith
+          </td>
+          <td>
+            25
+          </td>
+          <td>
+            jane@example.com
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </DocumentFragment>
 `;
 
 exports[`List Component > matches the snapshot when no data is present 1`] = `
 <DocumentFragment>
-  <table
-    class="w-full mt-4"
+  <div
+    class="overflow-x-auto"
   >
-    <thead>
-      <tr
-        class="text-left text-gray-500 text-sm"
-      >
-        <th
-          class="text-left"
-        >
-          Name
-        </th>
-        <th
-          class="text-center"
-        >
-          Age
-        </th>
-        <th
-          class="text-right"
-        >
-          Email
-        </th>
-      </tr>
-    </thead>
-    <tbody
-      class="flex items-center justify-center h-64 w-full "
+    <table
+      class="w-full"
     >
-      <tr>
-        <td
-          colspan="4"
+      <thead>
+        <tr
+          class="text-left text-xs text-preschoolMuted"
         >
-          <p
-            class="text-xl font-semibold text-gray-500"
+          <th
+            class="px-5 py-3.5 font-bold text-left"
+          >
+            Name
+          </th>
+          <th
+            class="px-5 py-3.5 font-bold text-center"
+          >
+            Age
+          </th>
+          <th
+            class="px-5 py-3.5 font-bold text-right"
+          >
+            Email
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          class="border-t border-preschoolLine"
+        >
+          <td
+            class="px-5 py-20 text-center text-preschoolMuted"
+            colspan="3"
           >
             There is no data
-          </p>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </DocumentFragment>
 `;

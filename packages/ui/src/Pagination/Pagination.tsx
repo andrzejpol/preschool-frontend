@@ -1,20 +1,21 @@
+const pageClass = "h-9 min-w-9 items-center justify-center rounded-xl px-2 hover:bg-preschoolMist";
+const stepClass = "rounded-xl px-3 py-2 font-bold text-preschoolInk ring-1 ring-inset ring-preschoolLine hover:bg-preschoolMist";
+
 const Pagination = () => {
 
   return (
-    <div className="p-4 flex items-center justify-between text-gray-500">
-      <button
-        className="py-2 px-4 rounded-md bg-slate-200 text-xs font-semibold disabled:opacity-50 cursor:not-allowed">Prev
-      </button>
-      <div className="flex items-center gap-2 text-sm">
-        <button className="px-2 rounded-sm bg-slate-200">1</button>
-        <button className="px-2 rounded-sm">2</button>
-        <button className="px-2 rounded-sm">3</button>
+    <div className="flex items-center justify-between border-t border-preschoolLine px-3 py-3.5 text-sm sm:px-5 text-preschoolMuted">
+      <button type="button" className={stepClass}>Prev</button>
+      <div className="flex items-center gap-1">
+        <button type="button" aria-current="page"
+                className="flex h-9 min-w-9 items-center justify-center rounded-xl bg-preschoolTint px-2 font-extrabold text-preschoolDeep">1
+        </button>
+        <button type="button" className={`${pageClass} flex`}>2</button>
+        <button type="button" className={`${pageClass} hidden sm:flex`}>3</button>
         ...
-        <button className="px-2 rounded-sm">10</button>
+        <button type="button" className={`${pageClass} flex`}>10</button>
       </div>
-      <button
-        className="py-2 px-4 rounded-md bg-slate-200 text-xs font-semibold disabled:opacity-50 cursor:not-allowed">Next
-      </button>
+      <button type="button" className={stepClass}>Next</button>
     </div>
   )
 };

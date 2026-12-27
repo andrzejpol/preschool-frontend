@@ -1,51 +1,34 @@
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faChildren, faGraduationCap} from "@fortawesome/free-solid-svg-icons";
-
 const data = [
-  {
-    name: 'Total',
-    count: 103,
-    fill: 'white',
-  },
-  {
-    name: 'Girls',
-    count: 50,
-    pv: 2400,
-    fill: "#E7EF78",
-  },
-  {
-    name: 'Boys',
-    count: 53,
-    fill: "#1CF6E2",
-  }
+  {name: 'Boys', count: 53, color: "bg-chartTeal"},
+  {name: 'Girls', count: 50, color: "bg-chartOlive"},
 ];
+
+const total = data.reduce((sum, item) => sum + item.count, 0);
 
 const CountChart = () => {
 
   return (
-    <div className="bg-white rounded-xl w-full h-full p-4">
-      <div className="flex justify-between items-center">
-        <h1 className="text-lg font-semibold">Students</h1>
-        <FontAwesomeIcon icon={faGraduationCap} className="w-[20px] h-[20px]"/>
+    <section className="rounded-2xl bg-white p-6 ring-1 ring-preschoolLine">
+      <h2 className="text-lg font-extrabold">Students</h2>
+      <p className="text-sm text-preschoolMuted">{total} in total</p>
+      <div className="mt-5 flex gap-0.5" aria-hidden="true">
+        {data.map((item) => (
+          <div key={item.name} title={`${item.name}: ${item.count}`} style={{flexGrow: item.count}}
+               className={`h-7 basis-0 rounded ${item.color}`}/>
+        ))}
       </div>
-      <div className="w-full h-[75%] relative">
-
-        <FontAwesomeIcon icon={faChildren}
-                         className="w-[50px] h-[50px] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"/>
-      </div>
-      <div className="flex justify-center gap-16">
-        <div className="flex flex-col gap-1">
-          <div className="w-5 h-5 bg-preschoolPrimaryLight rounded-full"/>
-          <h1 className="font-bold">1,234</h1>
-          <h2 className="text-sm text-gray-300">Boys (55%)</h2>
-        </div>
-        <div className="flex flex-col gap-1">
-          <div className="w-5 h-5 bg-preschoolSecondaryLight rounded-full"/>
-          <h1 className="font-bold">1,234</h1>
-          <h2 className="text-sm text-gray-300">Girls (45%)</h2>
-        </div>
-      </div>
-    </div>
+      <ul className="mt-4 flex gap-10">
+        {data.map((item) => (
+          <li key={item.name} className="flex items-start gap-2.5">
+            <span className={`mt-1.5 h-3 w-3 rounded-sm ${item.color}`}/>
+            <div>
+              <p className="text-xl font-extrabold leading-tight">{item.count}</p>
+              <p className="text-sm text-preschoolMuted">{item.name} ({Math.round(item.count / total * 100)}%)</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 };
 

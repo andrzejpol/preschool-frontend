@@ -1,3 +1,4 @@
+import {Button} from "@preschool/ui";
 import {Component, type ReactNode, Suspense} from "react";
 
 type Props = {
@@ -23,16 +24,14 @@ class RemoteBoundary extends Component<Props, { hasError: boolean }> {
 
     if (this.state.hasError) {
       return (
-        <div role="alert" className="bg-white p-4 rounded-md m-4 mt-0">
-          <p className="font-semibold">{name} is currently unavailable.</p>
-          <button onClick={() => window.location.reload()} className="text-preschoolPrimary">
-            Try again
-          </button>
+        <div role="alert" className="m-4 rounded-2xl bg-white p-8 ring-1 ring-preschoolLine lg:m-8 lg:mt-4">
+          <p className="mb-4 text-lg font-extrabold">{name} is currently unavailable.</p>
+          <Button onClick={() => window.location.reload()}>Try again</Button>
         </div>
       );
     }
 
-    return <Suspense fallback={<p className="p-4">Loading {name}...</p>}>{children}</Suspense>;
+    return <Suspense fallback={<p className="p-8 text-preschoolMuted">Loading {name}...</p>}>{children}</Suspense>;
   }
 }
 

@@ -1,6 +1,14 @@
-import {List, Pagination, TableSearch} from "@preschool/ui";
+import {
+  actionClass,
+  Avatar,
+  cellClass,
+  dangerActionClass,
+  List,
+  ListPage,
+  rowClass,
+} from "@preschool/ui";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faBinoculars, faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
+import {faEye, faTrash} from "@fortawesome/free-solid-svg-icons";
 import {Link} from "react-router-dom";
 import {useEffect, useState} from "react";
 import AddGroupModal from "./AddGroupModal.tsx";
@@ -33,24 +41,23 @@ const GroupsPage = ({role}: { role: string }) => {
   }, [dispatch]);
 
   const renderRow = (item: Group) => (
-    <tr key={item.id} className="border-b border-gray-200 even:bg-slate-100 text-sm hover:bg-preschoolPrimaryLight">
-      <td className="flex items-center gap-4 p-4">
-        <div className="flex flex-col">
-          <h3 className="font-semibold">{item.name}</h3>
+    <tr key={item.id} className={rowClass}>
+      <td className={cellClass}>
+        <div className="flex items-center gap-3">
+          <Avatar name={item.name}/>
+          <h3 className="font-bold">{item.name}</h3>
         </div>
       </td>
-      <td className="hidden md:table-cell">{item.supervisor}</td>
-      <td className="">
-        <div className="flex items-center gap-2">
-          <Link to={`/dashboard/classes/${item.id}`}>
-            <button className="w-7 h-7 flex items-center justify-center rounded-full bg-preschoolPrimary">
-              <FontAwesomeIcon icon={faBinoculars} className="flex items-center justify-center"/>
-            </button>
+      <td className={`${cellClass} hidden md:table-cell`}>{item.supervisor}</td>
+      <td className={cellClass}>
+        <div className="flex items-center gap-1">
+          <Link to={`/dashboard/classes/${item.id}`} aria-label="View details" title="View details" className={actionClass}>
+            <FontAwesomeIcon icon={faEye}/>
           </Link>
           {role === "admin" && (
-            <button onClick={() => dispatch(removeGroupAsync(item.id))}
-                    className="w-7 h-7 flex items-center justify-center rounded-full bg-preschoolPrimary">
-              <FontAwesomeIcon icon={faTrash} className="flex items-center justify-center"/>
+            <button type="button" aria-label="Delete" title="Delete" className={dangerActionClass}
+                    onClick={() => dispatch(removeGroupAsync(item.id))}>
+              <FontAwesomeIcon icon={faTrash}/>
             </button>
           )}
         </div>
@@ -59,24 +66,13 @@ const GroupsPage = ({role}: { role: string }) => {
   )
 
   return (
-    <div className="bg-white p-4 rounded-md flex-1 m-4 mt-0">
-      <div className="flex items-center justify-between">
-        <h1 className=" hidden md:block text-lg font-semibold">All Groups</h1>
-        <div className="flex flex-col md:flex-row items-center gap-4 w-full md:w-auto">
-          <TableSearch onSearch={() => {}}/>
-          <div className="flex items-center gap-4 self-end">
-            <button onClick={() => setIsAddModalOpen(true)} aria-label="Add group"
-                    className="w-8 h-8 flex items-center justify-center rounded-full bg-preschoolSecondary">
-              <FontAwesomeIcon icon={faPlus} className="flex items-center justify-center"/>
-            </button>
-          </div>
-        </div>
-      </div>
-      <List columns={columns} renderRow={renderRow} data={groups}/>
-      <Pagination/>
+    <>
+      <ListPage title="All Groups" addLabel="Add group" onAdd={() => setIsAddModalOpen(true)}>
+        <List columns={columns} renderRow={renderRow} data={groups}/>
+      </ListPage>
       {isAddModalOpen && <AddGroupModal onClose={() => setIsAddModalOpen(false)}/>}
-    </div>
-  )
+    </>
+  );
 };
 
 export default GroupsPage;

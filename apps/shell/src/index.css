@@ -1,15 +1,18 @@
+@import "@fontsource-variable/nunito/index.css";
+@import "@fontsource/bagel-fat-one/latin.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-    font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+    font-family: "Nunito Variable", system-ui, sans-serif;
     line-height: 1.5;
     font-weight: 400;
 
-    color-scheme: light dark;
-    color: black;
-    background-color: white;
+    color-scheme: light;
+    color: #17332f;
+    background-color: #f2f7f5;
 
     font-synthesis: none;
     text-rendering: optimizeLegibility;
@@ -26,16 +29,59 @@ body {
 .react-calendar {
     width: 100% !important;
     border: none !important;
-    font-family: "Inter", sans-serif !important;
+    font-family: inherit !important;
+}
+
+.react-calendar__navigation {
+    height: 40px !important;
+    margin-bottom: 8px !important;
+}
+
+.react-calendar__navigation button {
+    min-width: 36px !important;
+    border-radius: 12px;
 }
 
 .react-calendar__navigation__label__labelText {
-    font-weight: 600;
+    font-weight: 800;
     text-transform: capitalize;
 }
 
-.react-calendar__tile--active {
-    background-color: #00B7A6 !important;
-    color: black !important;
+.react-calendar__month-view__weekdays {
+    font-size: 11px !important;
+    color: #5b7370;
 }
 
+.react-calendar__month-view__weekdays abbr {
+    text-decoration: none;
+}
+
+.react-calendar__tile {
+    border-radius: 12px;
+    padding: 9px 4px !important;
+    font-weight: 600;
+}
+
+.react-calendar__month-view__days__day--weekend {
+    color: #b93a20 !important;
+}
+
+.react-calendar__month-view__days__day--neighboringMonth {
+    color: #5b7370 !important;
+    font-weight: 400;
+}
+
+.react-calendar__tile:enabled:hover,
+.react-calendar__navigation button:enabled:hover {
+    background-color: #e0f5f2 !important;
+}
+
+.react-calendar__tile--now {
+    background-color: #e7ef78 !important;
+}
+
+.react-calendar__tile--active,
+.react-calendar__tile--active:enabled:hover {
+    background-color: #00776c !important;
+    color: white !important;
+}

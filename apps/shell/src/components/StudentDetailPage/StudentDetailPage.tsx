@@ -1,9 +1,10 @@
+import {Avatar, Button} from "@preschool/ui";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faCalendarDays, faDroplet, faEnvelope, faPhone, faPlus} from "@fortawesome/free-solid-svg-icons";
+import {faPlus} from "@fortawesome/free-solid-svg-icons";
 import {Link} from "react-router-dom";
 import {closeModal, openModal} from "../../slices/modalsSlice.ts";
 import {useDispatch, useSelector} from "react-redux";
-import AddTeacherModal from "../AddTeacherModal";
+import ProfileCard from "../ProfileCard";
 import AddOpinionModal from "../AddOpinionModal/AddOpinionModal.tsx";
 
 const opinions = [
@@ -34,74 +35,52 @@ const StudentDetailPage = () => {
   const isAddOpinionModalOpen = useSelector((state) => state.modals.addOpinionModal.isOpen);
 
   return (
-    <div className="flex-1 p-4 flex flex-col gap-4 xl:flex-row">
-      <div className="w-full xl:2/3">
-        <div className="flex flex-col lg:flex-row gap-4">
-          <div className="py-6 px-4 rounded-md flex-1 bg-preschoolPrimaryLight flex gap-4">
-            <div className="w-1/3">
-              <img
-                src="https://static.vecteezy.com/system/resources/previews/029/364/950/non_2x/3d-carton-of-boy-going-to-school-ai-photo.jpg"
-                alt="" className="w-[144px] h-[144px] rounded-full object-cover"/>
-            </div>
-            <div className="w-2/3 flex flex-col justify-between gap-4">
-              <h1 className="text-xl font-semibold">Leonard Snyder</h1>
-              <p className="text-sm text-gray-500">Lorem ipsum, dolor sit amet. Concectetur adipiscing elit.</p>
-              <div className="flex items-center justify-between gap-2 flex-wrap text-xs font-medium">
-                <div className="w-full md:w-1/3 lg:w-full 2xl:w-1/3 flex items-center gap-2">
-                  <FontAwesomeIcon icon={faDroplet} className="flex items-center justify-center"/>
-                  <span>A+</span>
-                </div>
-                <div className="w-full md:w-1/3 lg:w-full 2xl:w-1/3 flex items-center gap-2">
-                  <FontAwesomeIcon icon={faCalendarDays} className="flex items-center justify-center"/>
-                  <span>January 2025</span>
-                </div>
-                <div className="w-full md:w-1/3 lg:w-full 2xl:w-1/3 flex items-center gap-2">
-                  <FontAwesomeIcon icon={faEnvelope} className="flex items-center justify-center"/>
-                  <span>leonardsnyder@gmail.com</span>
-                </div>
-                <div className="w-full md:w-1/3 lg:w-full 2xl:w-1/3 flex items-center gap-2">
-                  <FontAwesomeIcon icon={faPhone} className="flex items-center justify-center"/>
-                  <span>+48 609443221</span>
-                </div>
-              </div>
-            </div>
-          </div>
+    <div className="flex flex-col items-start gap-6 p-4 lg:p-8 lg:pt-4 xl:flex-row">
+      <div className="w-full xl:flex-1">
+        <ProfileCard
+          name="Leonard Snyder"
+          about="Lorem ipsum, dolor sit amet. Concectetur adipiscing elit."
+          photo="https://static.vecteezy.com/system/resources/previews/029/364/950/non_2x/3d-carton-of-boy-going-to-school-ai-photo.jpg"
+          bloodType="A+"
+          date="January 2025"
+          email="leonardsnyder@gmail.com"
+          phone="+48 609443221"
+        />
+        <div className="mb-4 mt-8 flex items-center justify-between">
+          <h2 className="text-lg font-extrabold">Opinions</h2>
+          <Button onClick={() => dispatch(openModal({modalName: 'addOpinionModal'}))}>
+            <FontAwesomeIcon icon={faPlus}/>
+            Add opinion
+          </Button>
         </div>
-        <div className="mt-4">
-          <div className="flex items-center justify-end md:justify-between">
-            <h1 className=" hidden md:block text-lg font-semibold my-2">Opinions</h1>
-            <button onClick={() => dispatch(openModal({modalName: 'addOpinionModal'}))}
-                    className="w-8 h-8 flex items-center justify-center rounded-full bg-preschoolSecondary">
-              <FontAwesomeIcon icon={faPlus} className="flex items-center justify-center"/>
-            </button>
-          </div>
+        <div className="flex flex-col gap-4">
           {opinions.map((opinion) => (
-            <div className="flex flex-col gap-2 p-4 my-2 border border-gray-200 rounded-md">
-              <p>{opinion.message} </p>
-              <div className="flex items-center justify-between text-sm text-gray-500">
-                <span>{opinion.from}</span>
-                <span>{opinion.date}</span>
+            <article key={opinion.id} className="rounded-2xl bg-white p-6 ring-1 ring-preschoolLine">
+              <div className="mb-3 flex items-center gap-3">
+                <Avatar name={opinion.from}/>
+                <div>
+                  <h3 className="text-sm font-bold">{opinion.from}</h3>
+                  <p className="text-xs text-preschoolMuted">{opinion.date}</p>
+                </div>
               </div>
-            </div>
+              <p className="max-w-prose leading-relaxed">{opinion.message}</p>
+            </article>
           ))}
         </div>
       </div>
-      <div className="w-full xl:1/3 flex flex-col gap-4">
-        <div className="bg-white p-4 rounded-md">
-          <h1 className="text-xl font-semibold">Shortcuts</h1>
-          <div className="mt-4 flex gap-4 flex-wrap text-xs text-gray-500">
+      <div className="flex w-full flex-col gap-6 xl:w-80">
+        <section className="rounded-2xl bg-white p-6 ring-1 ring-preschoolLine">
+          <h2 className="text-lg font-extrabold">Shortcuts</h2>
+          <div className="mt-4 flex flex-wrap gap-2 text-sm font-bold text-preschoolDeep">
             <Link to={"/dashboard/classes"}
-                  className="p-3 rounded-md bg-preschoolSecondary text-gray-500">Student&apos;s Classes</Link>
+                  className="rounded-xl bg-preschoolTint px-3 py-2 hover:bg-preschoolSecondaryLight hover:text-preschoolInk">Student&apos;s Classes</Link>
             <Link to={"/dashboard/parents"}
-                  className="p-3 rounded-md bg-preschoolSecondary text-gray-500">Student&apos;s Parents</Link>
+                  className="rounded-xl bg-preschoolTint px-3 py-2 hover:bg-preschoolSecondaryLight hover:text-preschoolInk">Student&apos;s Parents</Link>
           </div>
-        </div>
-        <div className="bg-white p-4 rounded-md">
-          <h1 className="text-xl font-semibold">Parents</h1>
-          <div className="mt-4 flex gap-4 flex-wrap text-xs text-gray-500">
-
-          </div>
-        </div>
+        </section>
+        <section className="rounded-2xl bg-white p-6 ring-1 ring-preschoolLine">
+          <h2 className="text-lg font-extrabold">Parents</h2>
+        </section>
       </div>
       {isAddOpinionModalOpen && <AddOpinionModal onClose={() => dispatch(closeModal({modalName: 'addOpinionModal'}))}/>}
     </div>

@@ -1,16 +1,31 @@
-import {faInfo} from "@fortawesome/free-solid-svg-icons";
+import {
+  faChalkboardUser,
+  faGraduationCap,
+  faPersonBreastfeeding,
+  faUser,
+  type IconDefinition,
+} from "@fortawesome/free-solid-svg-icons";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 
+const looks: Record<string, { icon: IconDefinition; block: string }> = {
+  student: {icon: faGraduationCap, block: "bg-preschoolPrimaryLight rounded-xl"},
+  parent: {icon: faPersonBreastfeeding, block: "bg-preschoolSecondaryLight rounded-full"},
+  teacher: {icon: faChalkboardUser, block: "bg-preschoolTint rounded-t-full rounded-b-xl"},
+};
+
 const UserCard = ({type}: { type: string }) => {
+  const {icon, block} = looks[type] ?? {icon: faUser, block: "bg-preschoolTint rounded-xl"};
 
   return (
-    <div className="rounded-2xl odd:bg-preschoolPrimaryLight even:bg-preschoolSecondaryLight p-4 flex-1 min-w-[130px]">
-      <div className="flex justify-between items-center">
-        <span className="text-[10px] bg-white px-2 py-1 rounded-full text-gray-500">2024/25</span>
-        <FontAwesomeIcon icon={faInfo} className="flex items-center justify-center w-[10px] h-[10px] text-gray-500"/>
+    <div className="flex items-center gap-4 rounded-2xl bg-white p-5 ring-1 ring-preschoolLine">
+      <span className={`flex h-14 w-14 shrink-0 items-center justify-center text-xl text-preschoolInk ${block}`}>
+        <FontAwesomeIcon icon={icon}/>
+      </span>
+      <div>
+        <h2 className="text-sm font-semibold capitalize text-preschoolMuted">{type}s</h2>
+        <p className="text-2xl font-extrabold leading-tight">1,234</p>
+        <p className="text-xs text-preschoolMuted">2024/25</p>
       </div>
-      <h1 className="text-2xl font-semibold my-4">1,234</h1>
-      <h2 className="capitalize text-sm font-medium text-gray-500">{type}</h2>
     </div>
   )
 };

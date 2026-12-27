@@ -1,6 +1,6 @@
 import Calendar from "react-calendar";
 import {useState} from "react";
-import {List} from "@preschool/ui";
+import {Avatar, Button, cellClass, List, rowClass} from "@preschool/ui";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faCheck, faXmark} from "@fortawesome/free-solid-svg-icons";
 
@@ -49,40 +49,46 @@ const AttendancePage = () => {
   };
 
   const renderRow = (item: Child) => (
-    <tr key={item.id} className="border-b border-gray-200 even:bg-slate-100 text-sm hover:bg-preschoolPrimaryLight">
-      <td className="flex items-center gap-4 p-4">
-        <div className="flex flex-col">
-          <h3 className="font-semibold">{item.name}</h3>
-          <p className="text-xs text-gray-500">{item.class}</p>
+    <tr key={item.id} className={rowClass}>
+      <td className={cellClass}>
+        <div className="flex items-center gap-3">
+          <Avatar name={item.name}/>
+          <div>
+            <h3 className="font-bold">{item.name}</h3>
+            <p className="text-xs text-preschoolMuted">{item.class}</p>
+          </div>
         </div>
       </td>
-      <td className="hidden md:table-cell">{item.studentId}</td>
-      <td className="">
-        <div className="flex items-center gap-2">
-          <button onClick={() => toggleAttendance(item.id)}
-                  className="w-7 h-7 flex items-center justify-center rounded-full bg-preschoolPrimary">
-            {item.isPresent ? (<FontAwesomeIcon icon={faCheck} className="flex items-center justify-center"/>) : (
-              <FontAwesomeIcon icon={faXmark} className="flex items-center justify-center"/>)}
-          </button>
-        </div>
+      <td className={`${cellClass} hidden md:table-cell`}>{item.studentId}</td>
+      <td className={cellClass}>
+        <button type="button" onClick={() => toggleAttendance(item.id)}
+                className={`flex w-28 items-center justify-center gap-2 rounded-xl px-3 py-2 font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-preschoolDeep ${
+                  item.isPresent
+                    ? "bg-preschoolDeep text-white"
+                    : "text-preschoolMuted ring-1 ring-inset ring-preschoolLine hover:bg-preschoolMist"
+                }`}>
+          <FontAwesomeIcon icon={item.isPresent ? faCheck : faXmark}/>
+          {item.isPresent ? "Present" : "Absent"}
+        </button>
       </td>
     </tr>
   );
 
   return (
-    <div className="p-4 flex gap-4 flex-col md:flex-row">
-      <div className="w-full lg:w-2/3 flex flex-col gap-8 md:order-1 order-2">
-        <div className="flex items-center md:justify-between justify-end">
-          <h1 className="hidden md:block text-lg font-semibold">Attendance {value?.toLocaleDateString()}</h1>
-          <button className="py-2 px-4 bg-teal-500 rounded-[4px] text-sm font-semibold hover:bg-teal-600">Save it
-          </button>
+    <section className="p-4 lg:p-8 lg:pt-4">
+      <div className="mb-5 flex items-center justify-between gap-4">
+        <h1 className="text-2xl font-extrabold">Attendance {value?.toLocaleDateString()}</h1>
+        <Button className="shrink-0">Save it</Button>
+      </div>
+      <div className="flex flex-col items-start gap-6 lg:flex-row">
+        <div className="order-2 w-full overflow-hidden rounded-2xl bg-white ring-1 ring-preschoolLine lg:order-1 lg:flex-1">
+          <List columns={columns} renderRow={renderRow} data={children}/>
         </div>
-        <List columns={columns} renderRow={renderRow} data={children}/>
+        <div className="order-1 w-full rounded-2xl bg-white p-5 ring-1 ring-preschoolLine lg:order-2 lg:w-80">
+          <Calendar onChange={setValue} value={value} locale="en"/>
+        </div>
       </div>
-      <div className="w-full lg:w-1/3 flex flex-col gap-8 md:order-2 order-1">
-        <Calendar onChange={setValue} value={value} locale="en"/>
-      </div>
-    </div>
+    </section>
   );
 };
 

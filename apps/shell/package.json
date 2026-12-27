@@ -10,15 +10,17 @@
     "test": "vitest"
   },
   "dependencies": {
+    "@fontsource-variable/nunito": "^6.0.1",
+    "@fontsource/bagel-fat-one": "^6.0.0",
     "@fortawesome/fontawesome-svg-core": "^6.7.1",
     "@fortawesome/free-brands-svg-icons": "^6.7.1",
     "@fortawesome/free-regular-svg-icons": "^6.7.1",
     "@fortawesome/free-solid-svg-icons": "^6.7.1",
     "@fortawesome/react-fontawesome": "^0.2.2",
     "@hookform/resolvers": "^3.9.1",
-    "@reduxjs/toolkit": "^2.5.0",
     "@preschool/auth": "*",
     "@preschool/ui": "*",
+    "@reduxjs/toolkit": "^2.5.0",
     "axios": "^1.7.9",
     "jwt-decode": "^4.0.0",
     "lodash": "^4.17.21",

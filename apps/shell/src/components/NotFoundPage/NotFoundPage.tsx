@@ -1,10 +1,13 @@
 const NotFoundPage = () => {
 
   return (
-    <div
-      className="w-screen h-screen flex flex-col items-center justify-center bg-gradient-to-b from-preschoolPrimary to-preschoolPrimaryLight">
-      <h1 className="text-6xl font-bold text-gray-800">404</h1>
-      <p className="text-2xl mt-4 text-gray-600">Oops! The page you're looking for doesn't exist.</p>
+    <div className="flex min-h-screen flex-col items-center justify-center bg-preschoolDeep px-6 text-center text-white">
+      <h1 className="text-8xl font-black text-preschoolSecondaryLight">404</h1>
+      <p className="mt-4 text-xl font-semibold">Oops! The page you're looking for doesn't exist.</p>
+      <a href="/dashboard"
+         className="mt-8 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-preschoolDeep hover:bg-preschoolSecondaryLight">
+        Go to the dashboard
+      </a>
     </div>
   )
 };

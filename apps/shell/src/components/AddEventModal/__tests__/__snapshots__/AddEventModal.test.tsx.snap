@@ -3,133 +3,163 @@
 exports[`AddEventModal Component > matches the snapshot 1`] = `
 <DocumentFragment>
   <div
-    class="fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-50"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-preschoolInk/40 p-4 backdrop-blur-sm"
   >
     <div
-      class="bg-white w-11/12 max-w-lg p-6 rounded-lg shadow-lg relative"
+      aria-labelledby=":r0:"
+      aria-modal="true"
+      class="relative max-h-full w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 text-preschoolInk shadow-2xl"
+      role="dialog"
     >
-      <button
-        class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 focus:outline-none"
-      >
-        ✖
-      </button>
       <h2
-        class="text-2xl font-bold mb-4 text-center"
+        class="mb-5 pr-10 text-xl font-extrabold"
+        id=":r0:"
       >
         Add event
       </h2>
+      <button
+        aria-label="Close"
+        class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-xl text-preschoolMuted hover:bg-preschoolMist hover:text-preschoolInk focus-visible:outline focus-visible:outline-2 focus-visible:outline-preschoolDeep"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="svg-inline--fa fa-xmark "
+          data-icon="xmark"
+          data-prefix="fas"
+          focusable="false"
+          role="img"
+          viewBox="0 0 384 512"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"
+            fill="currentColor"
+          />
+        </svg>
+      </button>
       <form>
         <div
-          class="mb-4"
-        >
-          <label
-            class="block text-gray-700 font-medium mb-2"
-            for="title"
-          >
-            Title:
-          </label>
-          <input
-            class="w-full border border-gray-300 rounded p-2 bg-white"
-            id="title"
-            name="title"
-            type="text"
-          />
-        </div>
-        <div
-          class="mb-4"
-        >
-          <label
-            class="block text-gray-700 font-medium mb-2"
-            for="group"
-          >
-            Group:
-          </label>
-          <select
-            class="w-full border border-gray-300 rounded p-2 bg-white"
-            id="group"
-            name="group"
-          >
-            <option
-              disabled=""
-              value=""
-            >
-              Select a group
-            </option>
-            <option
-              value="Group 1"
-            >
-              Group 1
-            </option>
-            <option
-              value="Group 2"
-            >
-              Group 2
-            </option>
-            <option
-              value="Group 3"
-            >
-              Group 3
-            </option>
-          </select>
-        </div>
-        <div
-          class="mb-4"
-        >
-          <label
-            class="block text-gray-700 font-medium mb-2"
-            for="date"
-          >
-            Date:
-          </label>
-          <input
-            class="w-full border border-gray-300 rounded p-2 bg-white"
-            id="date"
-            name="date"
-            type="date"
-          />
-        </div>
-        <div
-          class="mb-4 flex space-x-4"
+          class="grid grid-cols-2 gap-4"
         >
           <div
-            class="mb-4"
+            class="col-span-2"
           >
             <label
-              class="block text-gray-700 font-medium mb-2"
-              for="startTime"
+              class="mb-1.5 block text-sm font-bold text-preschoolInk"
+              for="title"
             >
-              Start time:
+              Title
             </label>
             <input
-              class="w-full border border-gray-300 rounded p-2 bg-white"
+              class="w-full rounded-xl bg-white px-3 py-2.5 text-sm text-preschoolInk ring-1 ring-inset ring-preschoolLine placeholder:text-preschoolMuted hover:ring-preschoolPrimary focus:outline-none focus:ring-2 focus:ring-preschoolDeep"
+              id="title"
+              name="title"
+              type="text"
+            />
+          </div>
+          <div
+            class="col-span-2 sm:col-span-1"
+          >
+            <label
+              class="mb-1.5 block text-sm font-bold text-preschoolInk"
+              for="group"
+            >
+              Group
+            </label>
+            <select
+              class="w-full rounded-xl bg-white px-3 py-2.5 text-sm text-preschoolInk ring-1 ring-inset ring-preschoolLine placeholder:text-preschoolMuted hover:ring-preschoolPrimary focus:outline-none focus:ring-2 focus:ring-preschoolDeep"
+              id="group"
+              name="group"
+            >
+              <option
+                disabled=""
+                value=""
+              >
+                Select a group
+              </option>
+              <option
+                value="Group 1"
+              >
+                Group 1
+              </option>
+              <option
+                value="Group 2"
+              >
+                Group 2
+              </option>
+              <option
+                value="Group 3"
+              >
+                Group 3
+              </option>
+            </select>
+          </div>
+          <div
+            class="col-span-2 sm:col-span-1"
+          >
+            <label
+              class="mb-1.5 block text-sm font-bold text-preschoolInk"
+              for="date"
+            >
+              Date
+            </label>
+            <input
+              class="w-full rounded-xl bg-white px-3 py-2.5 text-sm text-preschoolInk ring-1 ring-inset ring-preschoolLine placeholder:text-preschoolMuted hover:ring-preschoolPrimary focus:outline-none focus:ring-2 focus:ring-preschoolDeep"
+              id="date"
+              name="date"
+              type="date"
+            />
+          </div>
+          <div
+            class=""
+          >
+            <label
+              class="mb-1.5 block text-sm font-bold text-preschoolInk"
+              for="startTime"
+            >
+              Start time
+            </label>
+            <input
+              class="w-full rounded-xl bg-white px-3 py-2.5 text-sm text-preschoolInk ring-1 ring-inset ring-preschoolLine placeholder:text-preschoolMuted hover:ring-preschoolPrimary focus:outline-none focus:ring-2 focus:ring-preschoolDeep"
               id="startTime"
               name="startTime"
               type="time"
             />
           </div>
           <div
-            class="mb-4"
+            class=""
           >
             <label
-              class="block text-gray-700 font-medium mb-2"
+              class="mb-1.5 block text-sm font-bold text-preschoolInk"
               for="endTime"
             >
-              End Time:
+              End time
             </label>
             <input
-              class="w-full border border-gray-300 rounded p-2 bg-white"
+              class="w-full rounded-xl bg-white px-3 py-2.5 text-sm text-preschoolInk ring-1 ring-inset ring-preschoolLine placeholder:text-preschoolMuted hover:ring-preschoolPrimary focus:outline-none focus:ring-2 focus:ring-preschoolDeep"
               id="endTime"
               name="endTime"
               type="time"
             />
           </div>
+          <div
+            class="col-span-2 mt-2 flex justify-end gap-3"
+          >
+            <button
+              class="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-preschoolDeep bg-white text-preschoolInk ring-1 ring-inset ring-preschoolLine hover:bg-preschoolMist "
+              type="button"
+            >
+              Cancel
+            </button>
+            <button
+              class="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-preschoolDeep bg-preschoolDeep text-white hover:bg-preschoolInk "
+              type="submit"
+            >
+              Add
+            </button>
+          </div>
         </div>
-        <button
-          class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
-          type="submit"
-        >
-          Add
-        </button>
       </form>
     </div>
   </div>

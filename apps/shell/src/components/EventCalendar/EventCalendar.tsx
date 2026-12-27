@@ -1,8 +1,6 @@
 import {useState} from "react";
 import Calendar from "react-calendar";
 import 'react-calendar/dist/Calendar.css';
-import {faCalendarDays} from "@fortawesome/free-solid-svg-icons";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 
 type ValuePiece = Date | null;
 type Value = ValuePiece | [ValuePiece, ValuePiece];
@@ -32,25 +30,18 @@ const EventCalendar = () => {
   const [value, onChange] = useState<Value>(new Date());
 
   return (
-    <div className="bg-white p-4 rounded-md">
+    <div className="rounded-2xl bg-white p-5 ring-1 ring-preschoolLine">
       <Calendar onChange={onChange} value={value} locale="en"/>
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold my-4">Events</h1>
-        <FontAwesomeIcon icon={faCalendarDays} className="w-[20px] h-[20px]"/>
-      </div>
-      <div className="flex flex-col gap-4">
+      <h2 className="mb-1 mt-6 text-lg font-extrabold">Events</h2>
+      <ul className="divide-y divide-preschoolLine">
         {events.map(event => (
-          <div
-            className="p-5 rounded-md border-2 border-gray-100 border-t-4 odd:border-t-preschoolPrimaryLight even:border-t-preschoolSecondaryLight"
-            key={event.id}>
-            <div className="flex items-center justify-between">
-              <h1 className="font-semibold text-gray-600">{event.title}</h1>
-              <span className="text-preschoolPrimary-300 text-xs">{event.time}</span>
-            </div>
-            <p className="mt-2 text-gray-400 text-sm">{event.description}</p>
-          </div>
+          <li className="py-4 last:pb-0" key={event.id}>
+            <p className="text-xs font-bold text-preschoolDeep">{event.time}</p>
+            <h3 className="mt-1 font-bold">{event.title}</h3>
+            <p className="mt-0.5 text-sm text-preschoolMuted">{event.description}</p>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   )
 };

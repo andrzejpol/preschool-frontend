@@ -1,6 +1,14 @@
-import {List, Pagination, TableSearch} from "@preschool/ui";
+import {
+  actionClass,
+  Avatar,
+  cellClass,
+  dangerActionClass,
+  List,
+  ListPage,
+  rowClass,
+} from "@preschool/ui";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faBinoculars, faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
+import {faEye, faTrash} from "@fortawesome/free-solid-svg-icons";
 import {parentsData, role} from "../../data.ts";
 import {Link} from "react-router-dom";
 
@@ -41,51 +49,39 @@ const columns = [
 const ParentsPage = () => {
 
   const renderRow = (item: ParentType) => (
-    <tr key={item.id} className="border-b border-gray-200 even:bg-slate-100 text-sm hover:bg-preschoolPrimaryLight">
-      <td className="flex items-center gap-4 p-4">
-        <div className="flex flex-col">
-          <h3 className="font-semibold">{item.name}</h3>
-          <p className="text-xs text-gray-500">{item?.email}</p>
+    <tr key={item.id} className={rowClass}>
+      <td className={cellClass}>
+        <div className="flex items-center gap-3">
+          <Avatar name={item.name}/>
+          <div>
+            <h3 className="font-bold">{item.name}</h3>
+            <p className="text-xs text-preschoolMuted">{item?.email}</p>
+          </div>
         </div>
       </td>
-      <td className="hidden md:table-cell">{item.students.join(",")}</td>
-      <td className="hidden md:table-cell">{item.phone}</td>
-      <td className="hidden md:table-cell">{item.address}</td>
-      <td className="">
-        <div className="flex items-center gap-2">
-          <Link to={`/dashboard/parents/${item.id}`}>
-            <button className="w-7 h-7 flex items-center justify-center rounded-full bg-preschoolPrimary">
-              <FontAwesomeIcon icon={faBinoculars} className="flex items-center justify-center"/>
-            </button>
+      <td className={`${cellClass} hidden md:table-cell`}>{item.students.join(", ")}</td>
+      <td className={`${cellClass} hidden lg:table-cell`}>{item.phone}</td>
+      <td className={`${cellClass} hidden lg:table-cell`}>{item.address}</td>
+      <td className={cellClass}>
+        <div className="flex items-center gap-1">
+          <Link to={`/dashboard/parents/${item.id}`} aria-label="View details" title="View details" className={actionClass}>
+            <FontAwesomeIcon icon={faEye}/>
           </Link>
           {role === "admin" && (
-            <button className="w-7 h-7 flex items-center justify-center rounded-full bg-preschoolPrimary">
-              <FontAwesomeIcon icon={faTrash} className="flex items-center justify-center"/>
+            <button type="button" aria-label="Delete" title="Delete" className={dangerActionClass}>
+              <FontAwesomeIcon icon={faTrash}/>
             </button>
           )}
-
         </div>
       </td>
     </tr>
   )
 
   return (
-    <div className="bg-white p-4 rounded-md flex-1 m-4 mt-0">
-      <div className="flex items-center justify-between">
-        <h1 className=" hidden md:block text-lg font-semibold">All Parents</h1>
-        <div className="flex flex-col md:flex-row items-center gap-4 w-full md:w-auto">
-          <TableSearch/>
-          <div className="flex items-center gap-4 self-end">
-            <button className="w-8 h-8 flex items-center justify-center rounded-full bg-preschoolSecondary">
-              <FontAwesomeIcon icon={faPlus} className="flex items-center justify-center"/>
-            </button>
-          </div>
-        </div>
-      </div>
+    <ListPage title="All Parents" addLabel="Add parent">
       <List columns={columns} renderRow={renderRow} data={parentsData}/>
-      <Pagination/>
-    </div>
-  )
+    </ListPage>
+  );
 };
 
 export default ParentsPage;

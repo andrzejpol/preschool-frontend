@@ -1,5 +1,5 @@
 import {Link, NavLink} from "react-router-dom";
-import Logo from "../../assets/logo.svg";
+import Wordmark from "../Wordmark";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {
   faCalendarDays,
@@ -14,7 +14,7 @@ import {role} from "../../data.ts";
 
 const menuItems = [
   {
-    title: "MENU",
+    title: "Menu",
     items: [
       {
         icon: faHouse,
@@ -79,7 +79,7 @@ const menuItems = [
     ]
   },
   {
-    title: "OTHER",
+    title: "Other",
     items: [
       {
         icon: faUser,
@@ -105,34 +105,31 @@ const menuItems = [
 const Menu = () => {
   return (
     <>
-      <Link to={"/dashboard"} className="flex justify-center hidden lg:block">
-        <img src={Logo} alt="logo" width={120} height={120}/>
+      <Link to={"/dashboard"} className="mb-4 mt-2 hidden px-3 lg:block">
+        <Wordmark className="text-[1.7rem]"/>
       </Link>
-      <div className="mt-4 text-sm xs:h-full">
+      <nav className="text-sm">
         {menuItems.map((menuItem) => (
-          <div className="flex flex-col gap-2" key={menuItem.title}>
-            <span className="hidden lg:block text-gray-400 font-light my-4">
+          <div className="mb-4 flex flex-col gap-1" key={menuItem.title}>
+            <span className="hidden px-3 pb-1 pt-3 text-xs font-bold text-preschoolMuted lg:block">
               {menuItem.title}
             </span>
-            {menuItem.items.map((item) => {
-              if (item.visible.includes(role)) {
-                return (
-                  <NavLink to={item.href} end key={item.label} className={({isActive}) =>
-                    isActive
-                      ? "text-preschoolPrimary flex items-center justify-center lg:justify-start gap-4 py-2 hover:bg-preschoolSecondaryLight"
-                      : "text-gray-500 flex items-center justify-center lg:justify-start gap-4 py-2 hover:bg-preschoolSecondaryLight"
-                  }
-                  >
-                    <FontAwesomeIcon icon={item.icon} width={20} height={20}
-                                     className="flex items-center justify-center"/>
-                    <span className="hidden lg:block">{item.label}</span>
-                  </NavLink>
-                )
-              }
-            })}
+            {menuItem.items.filter((item) => item.visible.includes(role)).map((item) => (
+              <NavLink to={item.href} end={item.href === "/dashboard"} key={item.label} title={item.label}
+                       className={({isActive}) =>
+                         `flex items-center justify-center gap-3 rounded-xl px-3 py-2.5 font-semibold transition-colors lg:justify-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-preschoolDeep ${
+                           isActive
+                             ? "bg-preschoolTint text-preschoolDeep"
+                             : "text-preschoolMuted hover:bg-preschoolMist hover:text-preschoolInk"
+                         }`}
+              >
+                <FontAwesomeIcon icon={item.icon} fixedWidth className="text-base"/>
+                <span className="sr-only lg:not-sr-only">{item.label}</span>
+              </NavLink>
+            ))}
           </div>
         ))}
-      </div>
+      </nav>
     </>
   );
 };

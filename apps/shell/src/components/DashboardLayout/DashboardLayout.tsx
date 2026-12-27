@@ -5,14 +5,14 @@ import Navbar from "../Navbar";
 const DashboardLayout = () => {
 
   return (
-    <div className="h-screen flex">
-      <div className="w-[14%] md:w-[8%] lg:w-[16%] xl:w-[14%] p-4">
+    <div className="flex h-screen bg-preschoolMist text-preschoolInk">
+      <aside className="w-16 shrink-0 overflow-y-auto border-r border-preschoolLine bg-white px-2 py-4 lg:w-60 lg:px-4">
         <Menu/>
-      </div>
-      <div className="w-[86%] md:w-[92%] lg:w-[84%] xl:w-[86%] bg-[#F7F8FA] overflow-scroll">
+      </aside>
+      <main className="min-w-0 flex-1 overflow-y-auto">
         <Navbar/>
         <Outlet/>
-      </div>
+      </main>
     </div>
   )
 }

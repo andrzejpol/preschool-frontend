@@ -3,111 +3,80 @@
 exports[`EventCalendar Component > matches the snapshot 1`] = `
 <DocumentFragment>
   <div
-    class="bg-white p-4 rounded-md"
+    class="rounded-2xl bg-white p-5 ring-1 ring-preschoolLine"
   >
     <div>
-      Mocked Calendar Component - Selected Date: Sun Jan 26 2025 04:16:53 GMT+0100 (Central European Standard Time)
+      Mocked Calendar Component - Selected Date: Wed Jan 15 2025
       <button>
         Change Date
       </button>
     </div>
-    <div
-      class="flex items-center justify-between"
+    <h2
+      class="mb-1 mt-6 text-lg font-extrabold"
     >
-      <h1
-        class="text-xl font-semibold my-4"
-      >
-        Events
-      </h1>
-      <svg
-        aria-hidden="true"
-        class="svg-inline--fa fa-calendar-days w-[20px] h-[20px]"
-        data-icon="calendar-days"
-        data-prefix="fas"
-        focusable="false"
-        role="img"
-        viewBox="0 0 448 512"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 48 0c26.5 0 48 21.5 48 48l0 48L0 160l0-48C0 85.5 21.5 64 48 64l48 0 0-32c0-17.7 14.3-32 32-32zM0 192l448 0 0 272c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 192zm64 80l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm128 0l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM64 400l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16z"
-          fill="currentColor"
-        />
-      </svg>
-    </div>
-    <div
-      class="flex flex-col gap-4"
+      Events
+    </h2>
+    <ul
+      class="divide-y divide-preschoolLine"
     >
-      <div
-        class="p-5 rounded-md border-2 border-gray-100 border-t-4 odd:border-t-preschoolPrimaryLight even:border-t-preschoolSecondaryLight"
+      <li
+        class="py-4 last:pb-0"
       >
-        <div
-          class="flex items-center justify-between"
-        >
-          <h1
-            class="font-semibold text-gray-600"
-          >
-            Lorem ipsum dolor
-          </h1>
-          <span
-            class="text-preschoolPrimary-300 text-xs"
-          >
-            3:00PM - 7:00PM
-          </span>
-        </div>
         <p
-          class="mt-2 text-gray-400 text-sm"
+          class="text-xs font-bold text-preschoolDeep"
+        >
+          3:00PM - 7:00PM
+        </p>
+        <h3
+          class="mt-1 font-bold"
+        >
+          Lorem ipsum dolor
+        </h3>
+        <p
+          class="mt-0.5 text-sm text-preschoolMuted"
         >
           Lorem ipsum dolor sit amet
         </p>
-      </div>
-      <div
-        class="p-5 rounded-md border-2 border-gray-100 border-t-4 odd:border-t-preschoolPrimaryLight even:border-t-preschoolSecondaryLight"
+      </li>
+      <li
+        class="py-4 last:pb-0"
       >
-        <div
-          class="flex items-center justify-between"
-        >
-          <h1
-            class="font-semibold text-gray-600"
-          >
-            Lorem ipsum dolor
-          </h1>
-          <span
-            class="text-preschoolPrimary-300 text-xs"
-          >
-            12:00AM - 2:00AM
-          </span>
-        </div>
         <p
-          class="mt-2 text-gray-400 text-sm"
+          class="text-xs font-bold text-preschoolDeep"
+        >
+          12:00AM - 2:00AM
+        </p>
+        <h3
+          class="mt-1 font-bold"
+        >
+          Lorem ipsum dolor
+        </h3>
+        <p
+          class="mt-0.5 text-sm text-preschoolMuted"
         >
           Lorem ipsum dolor sit amet
         </p>
-      </div>
-      <div
-        class="p-5 rounded-md border-2 border-gray-100 border-t-4 odd:border-t-preschoolPrimaryLight even:border-t-preschoolSecondaryLight"
+      </li>
+      <li
+        class="py-4 last:pb-0"
       >
-        <div
-          class="flex items-center justify-between"
-        >
-          <h1
-            class="font-semibold text-gray-600"
-          >
-            Lorem ipsum dolor
-          </h1>
-          <span
-            class="text-preschoolPrimary-300 text-xs"
-          >
-            12:00PM - 2:00PM
-          </span>
-        </div>
         <p
-          class="mt-2 text-gray-400 text-sm"
+          class="text-xs font-bold text-preschoolDeep"
+        >
+          12:00PM - 2:00PM
+        </p>
+        <h3
+          class="mt-1 font-bold"
+        >
+          Lorem ipsum dolor
+        </h3>
+        <p
+          class="mt-0.5 text-sm text-preschoolMuted"
         >
           Lorem ipsum dolor sit amet
         </p>
-      </div>
-    </div>
+      </li>
+    </ul>
   </div>
 </DocumentFragment>
 `;

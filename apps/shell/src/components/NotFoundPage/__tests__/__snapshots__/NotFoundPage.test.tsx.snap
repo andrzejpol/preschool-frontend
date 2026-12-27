@@ -3,18 +3,24 @@
 exports[`NotFoundPage Component > matches the snapshot 1`] = `
 <DocumentFragment>
   <div
-    class="w-screen h-screen flex flex-col items-center justify-center bg-gradient-to-b from-preschoolPrimary to-preschoolPrimaryLight"
+    class="flex min-h-screen flex-col items-center justify-center bg-preschoolDeep px-6 text-center text-white"
   >
     <h1
-      class="text-6xl font-bold text-gray-800"
+      class="text-8xl font-black text-preschoolSecondaryLight"
     >
       404
     </h1>
     <p
-      class="text-2xl mt-4 text-gray-600"
+      class="mt-4 text-xl font-semibold"
     >
       Oops! The page you're looking for doesn't exist.
     </p>
+    <a
+      class="mt-8 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-preschoolDeep hover:bg-preschoolSecondaryLight"
+      href="/dashboard"
+    >
+      Go to the dashboard
+    </a>
   </div>
 </DocumentFragment>
 `;

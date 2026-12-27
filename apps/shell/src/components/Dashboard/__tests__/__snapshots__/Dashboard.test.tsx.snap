@@ -3,260 +3,484 @@
 exports[`Dashboard Component > matches the snapshot 1`] = `
 <DocumentFragment>
   <div
-    class="p-4 flex gap-4 flex-col md:flex-row"
+    class="flex flex-col items-start gap-6 p-4 lg:p-8 lg:pt-4 xl:flex-row"
   >
     <div
-      class="w-full lg:w-2/3 flex flex-col gap-8"
+      class="flex w-full min-w-0 flex-col gap-6 xl:flex-1"
     >
       <div
-        class="flex gap-4 justify-between flex-wrap"
+        class="grid gap-4 sm:grid-cols-3"
       >
         <div
-          class="rounded-2xl odd:bg-preschoolPrimaryLight even:bg-preschoolSecondaryLight p-4 flex-1 min-w-[130px]"
+          class="flex items-center gap-4 rounded-2xl bg-white p-5 ring-1 ring-preschoolLine"
         >
-          <div
-            class="flex justify-between items-center"
+          <span
+            class="flex h-14 w-14 shrink-0 items-center justify-center text-xl text-preschoolInk bg-preschoolPrimaryLight rounded-xl"
           >
-            <span
-              class="text-[10px] bg-white px-2 py-1 rounded-full text-gray-500"
-            >
-              2024/25
-            </span>
             <svg
               aria-hidden="true"
-              class="svg-inline--fa fa-info flex items-center justify-center w-[10px] h-[10px] text-gray-500"
-              data-icon="info"
+              class="svg-inline--fa fa-graduation-cap "
+              data-icon="graduation-cap"
               data-prefix="fas"
               focusable="false"
               role="img"
-              viewBox="0 0 192 512"
+              viewBox="0 0 640 512"
               xmlns="http://www.w3.org/2000/svg"
             >
               <path
-                d="M48 80a48 48 0 1 1 96 0A48 48 0 1 1 48 80zM0 224c0-17.7 14.3-32 32-32l64 0c17.7 0 32 14.3 32 32l0 224 32 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 512c-17.7 0-32-14.3-32-32s14.3-32 32-32l32 0 0-192-32 0c-17.7 0-32-14.3-32-32z"
+                d="M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9l0 28.1c0 28.4-10.8 57.7-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3 .9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7 .3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7C90.3 344.3 86 329.8 80 316.5l0-24.6c0-30.2 10.2-58.7 27.9-81.5c12.9-15.5 29.6-28 49.2-35.7l157-61.7c8.2-3.2 17.5 .8 20.7 9s-.8 17.5-9 20.7l-157 61.7c-12.4 4.9-23.3 12.4-32.2 21.6l159.6 57.6c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6 354.5 314c-11.1 4-22.8 6-34.5 6s-23.5-2-34.5-6L143.3 262.6 128 408z"
                 fill="currentColor"
               />
             </svg>
-          </div>
-          <h1
-            class="text-2xl font-semibold my-4"
-          >
-            1,234
-          </h1>
-          <h2
-            class="capitalize text-sm font-medium text-gray-500"
-          >
-            student
-          </h2>
-        </div>
-        <div
-          class="rounded-2xl odd:bg-preschoolPrimaryLight even:bg-preschoolSecondaryLight p-4 flex-1 min-w-[130px]"
-        >
-          <div
-            class="flex justify-between items-center"
-          >
-            <span
-              class="text-[10px] bg-white px-2 py-1 rounded-full text-gray-500"
+          </span>
+          <div>
+            <h2
+              class="text-sm font-semibold capitalize text-preschoolMuted"
+            >
+              students
+            </h2>
+            <p
+              class="text-2xl font-extrabold leading-tight"
+            >
+              1,234
+            </p>
+            <p
+              class="text-xs text-preschoolMuted"
             >
               2024/25
-            </span>
+            </p>
+          </div>
+        </div>
+        <div
+          class="flex items-center gap-4 rounded-2xl bg-white p-5 ring-1 ring-preschoolLine"
+        >
+          <span
+            class="flex h-14 w-14 shrink-0 items-center justify-center text-xl text-preschoolInk bg-preschoolSecondaryLight rounded-full"
+          >
             <svg
               aria-hidden="true"
-              class="svg-inline--fa fa-info flex items-center justify-center w-[10px] h-[10px] text-gray-500"
-              data-icon="info"
+              class="svg-inline--fa fa-person-breastfeeding "
+              data-icon="person-breastfeeding"
               data-prefix="fas"
               focusable="false"
               role="img"
-              viewBox="0 0 192 512"
+              viewBox="0 0 448 512"
               xmlns="http://www.w3.org/2000/svg"
             >
               <path
-                d="M48 80a48 48 0 1 1 96 0A48 48 0 1 1 48 80zM0 224c0-17.7 14.3-32 32-32l64 0c17.7 0 32 14.3 32 32l0 224 32 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 512c-17.7 0-32-14.3-32-32s14.3-32 32-32l32 0 0-192-32 0c-17.7 0-32-14.3-32-32z"
+                d="M224 0a80 80 0 1 1 0 160A80 80 0 1 1 224 0zM436.8 382.8L373.5 462c-16.6 20.7-46.8 24.1-67.5 7.5c-17.6-14.1-22.7-38.1-13.5-57.7l-.8-.1c-38.9-5.6-74.3-25.1-99.7-54.8l0-36.8c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 48c0 .8 0 1.6 .1 2.4l101.4 50.7c23.7 11.9 33.3 40.7 21.5 64.4s-40.7 33.3-64.4 21.5L27.2 427.3c-1.1-.5-2.2-1.1-3.3-1.7c-4.9-2.8-9.2-6.4-12.6-10.6c-4.6-5.4-7.8-11.7-9.6-18.4c-3.3-12-1.9-25.2 4.8-36.6c.6-1.1 1.3-2.2 2-3.2L75.6 256.1c26.7-40.1 71.7-64.1 119.8-64.1l75.2 0c46.5 0 90.1 22.5 117.2 60.3l50.7 70.9c2.2 3 4 6.1 5.5 9.4c2.9 6.7 4.3 13.8 4 20.8c-.3 10.6-4.2 21-11.2 29.4zM320 332a44 44 0 1 0 -88 0 44 44 0 1 0 88 0z"
                 fill="currentColor"
               />
             </svg>
-          </div>
-          <h1
-            class="text-2xl font-semibold my-4"
-          >
-            1,234
-          </h1>
-          <h2
-            class="capitalize text-sm font-medium text-gray-500"
-          >
-            parent
-          </h2>
-        </div>
-        <div
-          class="rounded-2xl odd:bg-preschoolPrimaryLight even:bg-preschoolSecondaryLight p-4 flex-1 min-w-[130px]"
-        >
-          <div
-            class="flex justify-between items-center"
-          >
-            <span
-              class="text-[10px] bg-white px-2 py-1 rounded-full text-gray-500"
+          </span>
+          <div>
+            <h2
+              class="text-sm font-semibold capitalize text-preschoolMuted"
+            >
+              parents
+            </h2>
+            <p
+              class="text-2xl font-extrabold leading-tight"
+            >
+              1,234
+            </p>
+            <p
+              class="text-xs text-preschoolMuted"
             >
               2024/25
-            </span>
+            </p>
+          </div>
+        </div>
+        <div
+          class="flex items-center gap-4 rounded-2xl bg-white p-5 ring-1 ring-preschoolLine"
+        >
+          <span
+            class="flex h-14 w-14 shrink-0 items-center justify-center text-xl text-preschoolInk bg-preschoolTint rounded-t-full rounded-b-xl"
+          >
             <svg
               aria-hidden="true"
-              class="svg-inline--fa fa-info flex items-center justify-center w-[10px] h-[10px] text-gray-500"
-              data-icon="info"
+              class="svg-inline--fa fa-chalkboard-user "
+              data-icon="chalkboard-user"
               data-prefix="fas"
               focusable="false"
               role="img"
-              viewBox="0 0 192 512"
+              viewBox="0 0 640 512"
               xmlns="http://www.w3.org/2000/svg"
             >
               <path
-                d="M48 80a48 48 0 1 1 96 0A48 48 0 1 1 48 80zM0 224c0-17.7 14.3-32 32-32l64 0c17.7 0 32 14.3 32 32l0 224 32 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 512c-17.7 0-32-14.3-32-32s14.3-32 32-32l32 0 0-192-32 0c-17.7 0-32-14.3-32-32z"
+                d="M160 64c0-35.3 28.7-64 64-64L576 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64l-239.2 0c-11.8-25.5-29.9-47.5-52.4-64l99.6 0 0-32c0-17.7 14.3-32 32-32l64 0c17.7 0 32 14.3 32 32l0 32 64 0 0-288L224 64l0 49.1C205.2 102.2 183.3 96 160 96l0-32zm0 64a96 96 0 1 1 0 192 96 96 0 1 1 0-192zM133.3 352l53.3 0C260.3 352 320 411.7 320 485.3c0 14.7-11.9 26.7-26.7 26.7L26.7 512C11.9 512 0 500.1 0 485.3C0 411.7 59.7 352 133.3 352z"
                 fill="currentColor"
               />
             </svg>
-          </div>
-          <h1
-            class="text-2xl font-semibold my-4"
-          >
-            1,234
-          </h1>
-          <h2
-            class="capitalize text-sm font-medium text-gray-500"
-          >
-            teacher
-          </h2>
-        </div>
-      </div>
-      <div
-        class="flex gap-4 flex-col lg:flex-row"
-      >
-        <div
-          class="w-full lg:w-1/3 h-[450px]"
-        >
-          <div
-            class="bg-white rounded-xl w-full h-full p-4"
-          >
-            <div
-              class="flex justify-between items-center"
+          </span>
+          <div>
+            <h2
+              class="text-sm font-semibold capitalize text-preschoolMuted"
             >
-              <h1
-                class="text-lg font-semibold"
-              >
-                Students
-              </h1>
-              <svg
-                aria-hidden="true"
-                class="svg-inline--fa fa-graduation-cap w-[20px] h-[20px]"
-                data-icon="graduation-cap"
-                data-prefix="fas"
-                focusable="false"
-                role="img"
-                viewBox="0 0 640 512"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9l0 28.1c0 28.4-10.8 57.7-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3 .9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7 .3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7C90.3 344.3 86 329.8 80 316.5l0-24.6c0-30.2 10.2-58.7 27.9-81.5c12.9-15.5 29.6-28 49.2-35.7l157-61.7c8.2-3.2 17.5 .8 20.7 9s-.8 17.5-9 20.7l-157 61.7c-12.4 4.9-23.3 12.4-32.2 21.6l159.6 57.6c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6 354.5 314c-11.1 4-22.8 6-34.5 6s-23.5-2-34.5-6L143.3 262.6 128 408z"
-                  fill="currentColor"
-                />
-              </svg>
-            </div>
-            <div
-              class="w-full h-[75%] relative"
+              teachers
+            </h2>
+            <p
+              class="text-2xl font-extrabold leading-tight"
             >
-              <svg
-                aria-hidden="true"
-                class="svg-inline--fa fa-children w-[50px] h-[50px] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-                data-icon="children"
-                data-prefix="fas"
-                focusable="false"
-                role="img"
-                viewBox="0 0 640 512"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M160 0a64 64 0 1 1 0 128A64 64 0 1 1 160 0zM88 480l0-80-17.8 0c-10.9 0-18.6-10.7-15.2-21.1l31.1-93.4L57.5 323.3c-10.7 14.1-30.8 16.8-44.8 6.2s-16.8-30.7-6.2-44.8L65.4 207c22.4-29.6 57.5-47 94.6-47s72.2 17.4 94.6 47l58.9 77.7c10.7 14.1 7.9 34.2-6.2 44.8s-34.2 7.9-44.8-6.2l-28.6-37.8L265 378.9c3.5 10.4-4.3 21.1-15.2 21.1L232 400l0 80c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-80-16 0 0 80c0 17.7-14.3 32-32 32s-32-14.3-32-32zM480 0a64 64 0 1 1 0 128A64 64 0 1 1 480 0zm-8 384l0 96c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-179.5L395.1 321c-9.4 15-29.2 19.4-44.1 10s-19.4-29.2-10-44.1l51.7-82.1c17.6-27.9 48.3-44.9 81.2-44.9l12.3 0c33 0 63.7 16.9 81.2 44.9L619.1 287c9.4 15 4.9 34.7-10 44.1s-34.7 4.9-44.1-10L552 300.5 552 480c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-96-16 0z"
-                  fill="currentColor"
-                />
-              </svg>
-            </div>
-            <div
-              class="flex justify-center gap-16"
+              1,234
+            </p>
+            <p
+              class="text-xs text-preschoolMuted"
             >
-              <div
-                class="flex flex-col gap-1"
-              >
-                <div
-                  class="w-5 h-5 bg-preschoolPrimaryLight rounded-full"
-                />
-                <h1
-                  class="font-bold"
-                >
-                  1,234
-                </h1>
-                <h2
-                  class="text-sm text-gray-300"
-                >
-                  Boys (55%)
-                </h2>
-              </div>
-              <div
-                class="flex flex-col gap-1"
-              >
-                <div
-                  class="w-5 h-5 bg-preschoolSecondaryLight rounded-full"
-                />
-                <h1
-                  class="font-bold"
-                >
-                  1,234
-                </h1>
-                <h2
-                  class="text-sm text-gray-300"
-                >
-                  Girls (45%)
-                </h2>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div
-          class="w-full lg:w-2/3 h-[450px]"
-        >
-          <div
-            class="bg-white rounded-lg p-4 h-full"
-          >
-            <div
-              class="flex justify-between items-center"
-            >
-              <h1
-                class="text-lg font-semibold"
-              >
-                Students
-              </h1>
-              <svg
-                aria-hidden="true"
-                class="svg-inline--fa fa-clipboard-user w-[20px] h-[20px]"
-                data-icon="clipboard-user"
-                data-prefix="fas"
-                focusable="false"
-                role="img"
-                viewBox="0 0 384 512"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M192 0c-41.8 0-77.4 26.7-90.5 64L64 64C28.7 64 0 92.7 0 128L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64l-37.5 0C269.4 26.7 233.8 0 192 0zm0 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM128 256a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zM80 432c0-44.2 35.8-80 80-80l64 0c44.2 0 80 35.8 80 80c0 8.8-7.2 16-16 16L96 448c-8.8 0-16-7.2-16-16z"
-                  fill="currentColor"
-                />
-              </svg>
-            </div>
+              2024/25
+            </p>
           </div>
         </div>
       </div>
+      <section
+        class="rounded-2xl bg-white p-6 ring-1 ring-preschoolLine"
+      >
+        <div
+          class="flex flex-wrap items-center justify-between gap-3"
+        >
+          <h2
+            class="text-lg font-extrabold"
+          >
+            Attendance
+          </h2>
+          <ul
+            class="flex gap-5 text-sm text-preschoolMuted"
+          >
+            <li
+              class="flex items-center gap-2"
+            >
+              <span
+                class="h-3 w-3 rounded-sm bg-chartTeal"
+              />
+              Present
+            </li>
+            <li
+              class="flex items-center gap-2"
+            >
+              <span
+                class="h-3 w-3 rounded-sm bg-chartOrange"
+              />
+              Absent
+            </li>
+          </ul>
+        </div>
+        <div
+          class="mt-6 grid grid-cols-5"
+        >
+          <div
+            aria-label="Mon: 34 present, 20 absent"
+            class="group relative rounded-xl pt-6 outline-none hover:bg-preschoolMist focus-visible:bg-preschoolMist"
+            tabindex="0"
+          >
+            <p
+              aria-hidden="true"
+              class="pointer-events-none absolute -top-3 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-preschoolInk px-2.5 py-1.5 text-xs font-bold text-white group-hover:block group-focus-visible:block"
+            >
+              63% present
+            </p>
+            <div
+              class="flex h-48 items-end justify-center gap-0.5 border-b border-preschoolLine"
+            >
+              <div
+                class="flex h-full w-4 flex-col sm:w-6 justify-end text-center"
+              >
+                <span
+                  class="mb-1 text-xs font-bold"
+                >
+                  34
+                </span>
+                <div
+                  class="rounded-t bg-chartTeal"
+                  style="height: 67.20930232558139%;"
+                />
+              </div>
+              <div
+                class="flex h-full w-4 flex-col sm:w-6 justify-end text-center"
+              >
+                <span
+                  class="mb-1 text-xs font-bold"
+                >
+                  20
+                </span>
+                <div
+                  class="rounded-t bg-chartOrange"
+                  style="height: 39.53488372093023%;"
+                />
+              </div>
+            </div>
+            <p
+              class="py-2 text-center text-sm text-preschoolMuted"
+            >
+              Mon
+            </p>
+          </div>
+          <div
+            aria-label="Tue: 34 present, 12 absent"
+            class="group relative rounded-xl pt-6 outline-none hover:bg-preschoolMist focus-visible:bg-preschoolMist"
+            tabindex="0"
+          >
+            <p
+              aria-hidden="true"
+              class="pointer-events-none absolute -top-3 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-preschoolInk px-2.5 py-1.5 text-xs font-bold text-white group-hover:block group-focus-visible:block"
+            >
+              74% present
+            </p>
+            <div
+              class="flex h-48 items-end justify-center gap-0.5 border-b border-preschoolLine"
+            >
+              <div
+                class="flex h-full w-4 flex-col sm:w-6 justify-end text-center"
+              >
+                <span
+                  class="mb-1 text-xs font-bold"
+                >
+                  34
+                </span>
+                <div
+                  class="rounded-t bg-chartTeal"
+                  style="height: 67.20930232558139%;"
+                />
+              </div>
+              <div
+                class="flex h-full w-4 flex-col sm:w-6 justify-end text-center"
+              >
+                <span
+                  class="mb-1 text-xs font-bold"
+                >
+                  12
+                </span>
+                <div
+                  class="rounded-t bg-chartOrange"
+                  style="height: 23.72093023255814%;"
+                />
+              </div>
+            </div>
+            <p
+              class="py-2 text-center text-sm text-preschoolMuted"
+            >
+              Tue
+            </p>
+          </div>
+          <div
+            aria-label="Wed: 43 present, 23 absent"
+            class="group relative rounded-xl pt-6 outline-none hover:bg-preschoolMist focus-visible:bg-preschoolMist"
+            tabindex="0"
+          >
+            <p
+              aria-hidden="true"
+              class="pointer-events-none absolute -top-3 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-preschoolInk px-2.5 py-1.5 text-xs font-bold text-white group-hover:block group-focus-visible:block"
+            >
+              65% present
+            </p>
+            <div
+              class="flex h-48 items-end justify-center gap-0.5 border-b border-preschoolLine"
+            >
+              <div
+                class="flex h-full w-4 flex-col sm:w-6 justify-end text-center"
+              >
+                <span
+                  class="mb-1 text-xs font-bold"
+                >
+                  43
+                </span>
+                <div
+                  class="rounded-t bg-chartTeal"
+                  style="height: 85%;"
+                />
+              </div>
+              <div
+                class="flex h-full w-4 flex-col sm:w-6 justify-end text-center"
+              >
+                <span
+                  class="mb-1 text-xs font-bold"
+                >
+                  23
+                </span>
+                <div
+                  class="rounded-t bg-chartOrange"
+                  style="height: 45.46511627906976%;"
+                />
+              </div>
+            </div>
+            <p
+              class="py-2 text-center text-sm text-preschoolMuted"
+            >
+              Wed
+            </p>
+          </div>
+          <div
+            aria-label="Thu: 34 present, 12 absent"
+            class="group relative rounded-xl pt-6 outline-none hover:bg-preschoolMist focus-visible:bg-preschoolMist"
+            tabindex="0"
+          >
+            <p
+              aria-hidden="true"
+              class="pointer-events-none absolute -top-3 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-preschoolInk px-2.5 py-1.5 text-xs font-bold text-white group-hover:block group-focus-visible:block"
+            >
+              74% present
+            </p>
+            <div
+              class="flex h-48 items-end justify-center gap-0.5 border-b border-preschoolLine"
+            >
+              <div
+                class="flex h-full w-4 flex-col sm:w-6 justify-end text-center"
+              >
+                <span
+                  class="mb-1 text-xs font-bold"
+                >
+                  34
+                </span>
+                <div
+                  class="rounded-t bg-chartTeal"
+                  style="height: 67.20930232558139%;"
+                />
+              </div>
+              <div
+                class="flex h-full w-4 flex-col sm:w-6 justify-end text-center"
+              >
+                <span
+                  class="mb-1 text-xs font-bold"
+                >
+                  12
+                </span>
+                <div
+                  class="rounded-t bg-chartOrange"
+                  style="height: 23.72093023255814%;"
+                />
+              </div>
+            </div>
+            <p
+              class="py-2 text-center text-sm text-preschoolMuted"
+            >
+              Thu
+            </p>
+          </div>
+          <div
+            aria-label="Fri: 43 present, 25 absent"
+            class="group relative rounded-xl pt-6 outline-none hover:bg-preschoolMist focus-visible:bg-preschoolMist"
+            tabindex="0"
+          >
+            <p
+              aria-hidden="true"
+              class="pointer-events-none absolute -top-3 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-preschoolInk px-2.5 py-1.5 text-xs font-bold text-white group-hover:block group-focus-visible:block"
+            >
+              63% present
+            </p>
+            <div
+              class="flex h-48 items-end justify-center gap-0.5 border-b border-preschoolLine"
+            >
+              <div
+                class="flex h-full w-4 flex-col sm:w-6 justify-end text-center"
+              >
+                <span
+                  class="mb-1 text-xs font-bold"
+                >
+                  43
+                </span>
+                <div
+                  class="rounded-t bg-chartTeal"
+                  style="height: 85%;"
+                />
+              </div>
+              <div
+                class="flex h-full w-4 flex-col sm:w-6 justify-end text-center"
+              >
+                <span
+                  class="mb-1 text-xs font-bold"
+                >
+                  25
+                </span>
+                <div
+                  class="rounded-t bg-chartOrange"
+                  style="height: 49.418604651162795%;"
+                />
+              </div>
+            </div>
+            <p
+              class="py-2 text-center text-sm text-preschoolMuted"
+            >
+              Fri
+            </p>
+          </div>
+        </div>
+      </section>
+      <section
+        class="rounded-2xl bg-white p-6 ring-1 ring-preschoolLine"
+      >
+        <h2
+          class="text-lg font-extrabold"
+        >
+          Students
+        </h2>
+        <p
+          class="text-sm text-preschoolMuted"
+        >
+          103 in total
+        </p>
+        <div
+          aria-hidden="true"
+          class="mt-5 flex gap-0.5"
+        >
+          <div
+            class="h-7 basis-0 rounded bg-chartTeal"
+            style="flex-grow: 53;"
+            title="Boys: 53"
+          />
+          <div
+            class="h-7 basis-0 rounded bg-chartOlive"
+            style="flex-grow: 50;"
+            title="Girls: 50"
+          />
+        </div>
+        <ul
+          class="mt-4 flex gap-10"
+        >
+          <li
+            class="flex items-start gap-2.5"
+          >
+            <span
+              class="mt-1.5 h-3 w-3 rounded-sm bg-chartTeal"
+            />
+            <div>
+              <p
+                class="text-xl font-extrabold leading-tight"
+              >
+                53
+              </p>
+              <p
+                class="text-sm text-preschoolMuted"
+              >
+                Boys (51%)
+              </p>
+            </div>
+          </li>
+          <li
+            class="flex items-start gap-2.5"
+          >
+            <span
+              class="mt-1.5 h-3 w-3 rounded-sm bg-chartOlive"
+            />
+            <div>
+              <p
+                class="text-xl font-extrabold leading-tight"
+              >
+                50
+              </p>
+              <p
+                class="text-sm text-preschoolMuted"
+              >
+                Girls (49%)
+              </p>
+            </div>
+          </li>
+        </ul>
+      </section>
     </div>
     <div
-      class="w-full lg:w-1/3 flex flex-col gap-8"
+      class="w-full xl:w-80"
     >
       <div
-        class="bg-white p-4 rounded-md"
+        class="rounded-2xl bg-white p-5 ring-1 ring-preschoolLine"
       >
         <div
           class="react-calendar"
@@ -287,7 +511,7 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
               <span
                 class="react-calendar__navigation__label__labelText react-calendar__navigation__label__labelText--from"
               >
-                January 2025
+                December 2026
               </span>
             </button>
             <button
@@ -409,20 +633,9 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="December 30, 2024"
+                        aria-label="November 30, 2026"
                       >
                         30
-                      </abbr>
-                    </button>
-                    <button
-                      class="react-calendar__tile react-calendar__month-view__days__day react-calendar__month-view__days__day--neighboringMonth"
-                      style="flex-basis: 14.285714285714286%; flex-shrink: 0; flex-grow: 0; overflow: hidden; margin-inline-end: 0;"
-                      type="button"
-                    >
-                      <abbr
-                        aria-label="December 31, 2024"
-                      >
-                        31
                       </abbr>
                     </button>
                     <button
@@ -431,7 +644,7 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 1, 2025"
+                        aria-label="December 1, 2026"
                       >
                         1
                       </abbr>
@@ -442,7 +655,7 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 2, 2025"
+                        aria-label="December 2, 2026"
                       >
                         2
                       </abbr>
@@ -453,18 +666,18 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 3, 2025"
+                        aria-label="December 3, 2026"
                       >
                         3
                       </abbr>
                     </button>
                     <button
-                      class="react-calendar__tile react-calendar__month-view__days__day react-calendar__month-view__days__day--weekend"
+                      class="react-calendar__tile react-calendar__month-view__days__day"
                       style="flex-basis: 14.285714285714286%; flex-shrink: 0; flex-grow: 0; overflow: hidden; margin-inline-end: 0;"
                       type="button"
                     >
                       <abbr
-                        aria-label="January 4, 2025"
+                        aria-label="December 4, 2026"
                       >
                         4
                       </abbr>
@@ -475,18 +688,18 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 5, 2025"
+                        aria-label="December 5, 2026"
                       >
                         5
                       </abbr>
                     </button>
                     <button
-                      class="react-calendar__tile react-calendar__month-view__days__day"
+                      class="react-calendar__tile react-calendar__month-view__days__day react-calendar__month-view__days__day--weekend"
                       style="flex-basis: 14.285714285714286%; flex-shrink: 0; flex-grow: 0; overflow: hidden; margin-inline-end: 0;"
                       type="button"
                     >
                       <abbr
-                        aria-label="January 6, 2025"
+                        aria-label="December 6, 2026"
                       >
                         6
                       </abbr>
@@ -497,7 +710,7 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 7, 2025"
+                        aria-label="December 7, 2026"
                       >
                         7
                       </abbr>
@@ -508,7 +721,7 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 8, 2025"
+                        aria-label="December 8, 2026"
                       >
                         8
                       </abbr>
@@ -519,7 +732,7 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 9, 2025"
+                        aria-label="December 9, 2026"
                       >
                         9
                       </abbr>
@@ -530,18 +743,18 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 10, 2025"
+                        aria-label="December 10, 2026"
                       >
                         10
                       </abbr>
                     </button>
                     <button
-                      class="react-calendar__tile react-calendar__month-view__days__day react-calendar__month-view__days__day--weekend"
+                      class="react-calendar__tile react-calendar__month-view__days__day"
                       style="flex-basis: 14.285714285714286%; flex-shrink: 0; flex-grow: 0; overflow: hidden; margin-inline-end: 0;"
                       type="button"
                     >
                       <abbr
-                        aria-label="January 11, 2025"
+                        aria-label="December 11, 2026"
                       >
                         11
                       </abbr>
@@ -552,18 +765,18 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 12, 2025"
+                        aria-label="December 12, 2026"
                       >
                         12
                       </abbr>
                     </button>
                     <button
-                      class="react-calendar__tile react-calendar__month-view__days__day"
+                      class="react-calendar__tile react-calendar__month-view__days__day react-calendar__month-view__days__day--weekend"
                       style="flex-basis: 14.285714285714286%; flex-shrink: 0; flex-grow: 0; overflow: hidden; margin-inline-end: 0;"
                       type="button"
                     >
                       <abbr
-                        aria-label="January 13, 2025"
+                        aria-label="December 13, 2026"
                       >
                         13
                       </abbr>
@@ -574,7 +787,7 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 14, 2025"
+                        aria-label="December 14, 2026"
                       >
                         14
                       </abbr>
@@ -585,7 +798,7 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 15, 2025"
+                        aria-label="December 15, 2026"
                       >
                         15
                       </abbr>
@@ -596,7 +809,7 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 16, 2025"
+                        aria-label="December 16, 2026"
                       >
                         16
                       </abbr>
@@ -607,18 +820,18 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 17, 2025"
+                        aria-label="December 17, 2026"
                       >
                         17
                       </abbr>
                     </button>
                     <button
-                      class="react-calendar__tile react-calendar__month-view__days__day react-calendar__month-view__days__day--weekend"
+                      class="react-calendar__tile react-calendar__month-view__days__day"
                       style="flex-basis: 14.285714285714286%; flex-shrink: 0; flex-grow: 0; overflow: hidden; margin-inline-end: 0;"
                       type="button"
                     >
                       <abbr
-                        aria-label="January 18, 2025"
+                        aria-label="December 18, 2026"
                       >
                         18
                       </abbr>
@@ -629,18 +842,18 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 19, 2025"
+                        aria-label="December 19, 2026"
                       >
                         19
                       </abbr>
                     </button>
                     <button
-                      class="react-calendar__tile react-calendar__month-view__days__day"
+                      class="react-calendar__tile react-calendar__month-view__days__day react-calendar__month-view__days__day--weekend"
                       style="flex-basis: 14.285714285714286%; flex-shrink: 0; flex-grow: 0; overflow: hidden; margin-inline-end: 0;"
                       type="button"
                     >
                       <abbr
-                        aria-label="January 20, 2025"
+                        aria-label="December 20, 2026"
                       >
                         20
                       </abbr>
@@ -651,7 +864,7 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 21, 2025"
+                        aria-label="December 21, 2026"
                       >
                         21
                       </abbr>
@@ -662,7 +875,7 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 22, 2025"
+                        aria-label="December 22, 2026"
                       >
                         22
                       </abbr>
@@ -673,7 +886,7 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 23, 2025"
+                        aria-label="December 23, 2026"
                       >
                         23
                       </abbr>
@@ -684,31 +897,9 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 24, 2025"
+                        aria-label="December 24, 2026"
                       >
                         24
-                      </abbr>
-                    </button>
-                    <button
-                      class="react-calendar__tile react-calendar__month-view__days__day react-calendar__month-view__days__day--weekend"
-                      style="flex-basis: 14.285714285714286%; flex-shrink: 0; flex-grow: 0; overflow: hidden; margin-inline-end: 0;"
-                      type="button"
-                    >
-                      <abbr
-                        aria-label="January 25, 2025"
-                      >
-                        25
-                      </abbr>
-                    </button>
-                    <button
-                      class="react-calendar__tile react-calendar__tile--now react-calendar__tile--active react-calendar__tile--range react-calendar__tile--rangeStart react-calendar__tile--rangeEnd react-calendar__tile--rangeBothEnds react-calendar__month-view__days__day react-calendar__month-view__days__day--weekend"
-                      style="flex-basis: 14.285714285714286%; flex-shrink: 0; flex-grow: 0; overflow: hidden; margin-inline-end: 0;"
-                      type="button"
-                    >
-                      <abbr
-                        aria-label="January 26, 2025"
-                      >
-                        26
                       </abbr>
                     </button>
                     <button
@@ -717,7 +908,29 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 27, 2025"
+                        aria-label="December 25, 2026"
+                      >
+                        25
+                      </abbr>
+                    </button>
+                    <button
+                      class="react-calendar__tile react-calendar__month-view__days__day react-calendar__month-view__days__day--weekend"
+                      style="flex-basis: 14.285714285714286%; flex-shrink: 0; flex-grow: 0; overflow: hidden; margin-inline-end: 0;"
+                      type="button"
+                    >
+                      <abbr
+                        aria-label="December 26, 2026"
+                      >
+                        26
+                      </abbr>
+                    </button>
+                    <button
+                      class="react-calendar__tile react-calendar__tile--now react-calendar__tile--active react-calendar__tile--range react-calendar__tile--rangeStart react-calendar__tile--rangeEnd react-calendar__tile--rangeBothEnds react-calendar__month-view__days__day react-calendar__month-view__days__day--weekend"
+                      style="flex-basis: 14.285714285714286%; flex-shrink: 0; flex-grow: 0; overflow: hidden; margin-inline-end: 0;"
+                      type="button"
+                    >
+                      <abbr
+                        aria-label="December 27, 2026"
                       >
                         27
                       </abbr>
@@ -728,7 +941,7 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 28, 2025"
+                        aria-label="December 28, 2026"
                       >
                         28
                       </abbr>
@@ -739,7 +952,7 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 29, 2025"
+                        aria-label="December 29, 2026"
                       >
                         29
                       </abbr>
@@ -750,7 +963,7 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 30, 2025"
+                        aria-label="December 30, 2026"
                       >
                         30
                       </abbr>
@@ -761,18 +974,18 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="January 31, 2025"
+                        aria-label="December 31, 2026"
                       >
                         31
                       </abbr>
                     </button>
                     <button
-                      class="react-calendar__tile react-calendar__month-view__days__day react-calendar__month-view__days__day--weekend react-calendar__month-view__days__day--neighboringMonth"
+                      class="react-calendar__tile react-calendar__month-view__days__day react-calendar__month-view__days__day--neighboringMonth"
                       style="flex-basis: 14.285714285714286%; flex-shrink: 0; flex-grow: 0; overflow: hidden; margin-inline-end: 0;"
                       type="button"
                     >
                       <abbr
-                        aria-label="February 1, 2025"
+                        aria-label="January 1, 2027"
                       >
                         1
                       </abbr>
@@ -783,9 +996,20 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
                       type="button"
                     >
                       <abbr
-                        aria-label="February 2, 2025"
+                        aria-label="January 2, 2027"
                       >
                         2
+                      </abbr>
+                    </button>
+                    <button
+                      class="react-calendar__tile react-calendar__month-view__days__day react-calendar__month-view__days__day--weekend react-calendar__month-view__days__day--neighboringMonth"
+                      style="flex-basis: 14.285714285714286%; flex-shrink: 0; flex-grow: 0; overflow: hidden; margin-inline-end: 0;"
+                      type="button"
+                    >
+                      <abbr
+                        aria-label="January 3, 2027"
+                      >
+                        3
                       </abbr>
                     </button>
                   </div>
@@ -794,103 +1018,72 @@ exports[`Dashboard Component > matches the snapshot 1`] = `
             </div>
           </div>
         </div>
-        <div
-          class="flex items-center justify-between"
+        <h2
+          class="mb-1 mt-6 text-lg font-extrabold"
         >
-          <h1
-            class="text-xl font-semibold my-4"
-          >
-            Events
-          </h1>
-          <svg
-            aria-hidden="true"
-            class="svg-inline--fa fa-calendar-days w-[20px] h-[20px]"
-            data-icon="calendar-days"
-            data-prefix="fas"
-            focusable="false"
-            role="img"
-            viewBox="0 0 448 512"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 48 0c26.5 0 48 21.5 48 48l0 48L0 160l0-48C0 85.5 21.5 64 48 64l48 0 0-32c0-17.7 14.3-32 32-32zM0 192l448 0 0 272c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 192zm64 80l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm128 0l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM64 400l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16z"
-              fill="currentColor"
-            />
-          </svg>
-        </div>
-        <div
-          class="flex flex-col gap-4"
+          Events
+        </h2>
+        <ul
+          class="divide-y divide-preschoolLine"
         >
-          <div
-            class="p-5 rounded-md border-2 border-gray-100 border-t-4 odd:border-t-preschoolPrimaryLight even:border-t-preschoolSecondaryLight"
+          <li
+            class="py-4 last:pb-0"
           >
-            <div
-              class="flex items-center justify-between"
-            >
-              <h1
-                class="font-semibold text-gray-600"
-              >
-                Lorem ipsum dolor
-              </h1>
-              <span
-                class="text-preschoolPrimary-300 text-xs"
-              >
-                3:00PM - 7:00PM
-              </span>
-            </div>
             <p
-              class="mt-2 text-gray-400 text-sm"
+              class="text-xs font-bold text-preschoolDeep"
+            >
+              3:00PM - 7:00PM
+            </p>
+            <h3
+              class="mt-1 font-bold"
+            >
+              Lorem ipsum dolor
+            </h3>
+            <p
+              class="mt-0.5 text-sm text-preschoolMuted"
             >
               Lorem ipsum dolor sit amet
             </p>
-          </div>
-          <div
-            class="p-5 rounded-md border-2 border-gray-100 border-t-4 odd:border-t-preschoolPrimaryLight even:border-t-preschoolSecondaryLight"
+          </li>
+          <li
+            class="py-4 last:pb-0"
           >
-            <div
-              class="flex items-center justify-between"
-            >
-              <h1
-                class="font-semibold text-gray-600"
-              >
-                Lorem ipsum dolor
-              </h1>
-              <span
-                class="text-preschoolPrimary-300 text-xs"
-              >
-                12:00AM - 2:00AM
-              </span>
-            </div>
             <p
-              class="mt-2 text-gray-400 text-sm"
+              class="text-xs font-bold text-preschoolDeep"
+            >
+              12:00AM - 2:00AM
+            </p>
+            <h3
+              class="mt-1 font-bold"
+            >
+              Lorem ipsum dolor
+            </h3>
+            <p
+              class="mt-0.5 text-sm text-preschoolMuted"
             >
               Lorem ipsum dolor sit amet
             </p>
-          </div>
-          <div
-            class="p-5 rounded-md border-2 border-gray-100 border-t-4 odd:border-t-preschoolPrimaryLight even:border-t-preschoolSecondaryLight"
+          </li>
+          <li
+            class="py-4 last:pb-0"
           >
-            <div
-              class="flex items-center justify-between"
-            >
-              <h1
-                class="font-semibold text-gray-600"
-              >
-                Lorem ipsum dolor
-              </h1>
-              <span
-                class="text-preschoolPrimary-300 text-xs"
-              >
-                12:00PM - 2:00PM
-              </span>
-            </div>
             <p
-              class="mt-2 text-gray-400 text-sm"
+              class="text-xs font-bold text-preschoolDeep"
+            >
+              12:00PM - 2:00PM
+            </p>
+            <h3
+              class="mt-1 font-bold"
+            >
+              Lorem ipsum dolor
+            </h3>
+            <p
+              class="mt-0.5 text-sm text-preschoolMuted"
             >
               Lorem ipsum dolor sit amet
             </p>
-          </div>
-        </div>
+          </li>
+        </ul>
       </div>
     </div>
   </div>

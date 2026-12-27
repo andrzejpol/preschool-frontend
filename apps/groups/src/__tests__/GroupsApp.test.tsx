@@ -32,12 +32,12 @@ describe("GroupsApp", () => {
     vi.mocked(apiClient.delete).mockResolvedValue({});
     const {unmount} = renderApp("parent");
     const parentRow = (await screen.findByText("Motylki")).closest("tr")!;
-    expect(parentRow.querySelectorAll("button")).toHaveLength(1);
+    expect(parentRow.querySelector("button")).toBeNull();
     unmount();
 
     renderApp("admin");
     const row = (await screen.findByText("Motylki")).closest("tr")!;
-    fireEvent.click(row.querySelectorAll("button")[1]);
+    fireEvent.click(row.querySelector("button")!);
     await waitFor(() => expect(screen.queryByText("Motylki")).not.toBeInTheDocument());
     expect(apiClient.delete).toHaveBeenCalledWith("/groups/1");
   });
@@ -49,12 +49,12 @@ describe("GroupsApp", () => {
     renderApp();
     await screen.findByText("Motylki");
 
-    fireEvent.click(screen.getByLabelText("Add group"));
-    fireEvent.change(screen.getByLabelText("Group Name:"), {target: {value: "Biedronki"}});
+    fireEvent.click(screen.getByRole("button", {name: "Add group"}));
+    fireEvent.change(screen.getByLabelText("Group name"), {target: {value: "Biedronki"}});
     fireEvent.click(screen.getByRole("button", {name: "Add"}));
 
     expect(await screen.findByText("Biedronki")).toBeInTheDocument();
-    await waitFor(() => expect(screen.queryByLabelText("Group Name:")).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByLabelText("Group name")).not.toBeInTheDocument());
     expect(apiClient.post).toHaveBeenCalledWith("/groups", {
       id: expect.any(String),
       groupName: "Biedronki",

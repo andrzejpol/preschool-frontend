@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
-import Logo from "../../assets/logo.svg";
+import {Button, Field, inputClass} from "@preschool/ui";
+import AuthLayout from "../AuthLayout";
 import {Link, useNavigate} from "react-router-dom";
 import {login, setUserData} from "@preschool/auth";
 import {useDispatch} from "react-redux";
@@ -31,42 +32,35 @@ const Login = () => {
   };
 
   return (
-    <div
-      className="flex items-center justify-center min-h-screen bg-gradient-to-b from-preschoolPrimary to-preschoolPrimaryLight">
-      <form onSubmit={handleLogin} className="flex flex-col gap-5 items-center bg-white rounded-md p-10">
-        <img src={Logo} alt="logo" width={150} height={150}/>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="email" className="text-xs text-gray-500">Email:</label>
+    <AuthLayout title="Nice to see you again!">
+      <form onSubmit={handleLogin} className="flex flex-col gap-4">
+        <Field id="email" label="Email">
           <input
             type="text"
             id="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="border border-solid border-gray-500 rounded-[5px] p-1 text-gray-500 focus:border-preschoolPrimary focus:bg-gray-100 focus:outline-none"
+            className={inputClass}
           />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="password" className="text-xs text-gray-500">Password:</label>
+        </Field>
+        <Field id="password" label="Password">
           <input
             type="password"
             id="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            className="border border-solid border-gray-500 rounded-[5px] p-1 text-gray-500 focus:border-preschoolPrimary focus:bg-gray-100 focus:outline-none"
+            className={inputClass}
           />
-        </div>
-        <button type="submit"
-                className="py-2 px-5 text-gray-500 border border-solid border-preschoolPrimary rounded-[5px] hover:bg-preschoolPrimary hover:text-white">Log
-          In
-        </button>
-        <div className="flex gap-2">
-          <span className="text-xs">Don't have an account?</span>
-          <Link to="/register" className="text-xs text-preschoolPrimary cursor-pointer">Register me</Link>
-        </div>
+        </Field>
+        <Button type="submit" className="mt-2">Log In</Button>
+        <p className="text-center text-sm text-preschoolMuted">
+          Don&apos;t have an account?{" "}
+          <Link to="/register" className="font-bold text-preschoolDeep hover:underline">Register me</Link>
+        </p>
       </form>
-    </div>
+    </AuthLayout>
   );
 };
 

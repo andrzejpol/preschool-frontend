@@ -1,4 +1,5 @@
-import {faMagnifyingGlass, faMessage, faUserNinja} from "@fortawesome/free-solid-svg-icons";
+import {Avatar} from "@preschool/ui";
+import {faMagnifyingGlass, faMessage} from "@fortawesome/free-solid-svg-icons";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {useSelector} from "react-redux";
 
@@ -8,26 +9,28 @@ const Navbar = () => {
 
 
   return (
-    <div className="flex items-center justify-between p-4">
+    <header className="flex items-center justify-between gap-6 px-4 py-4 lg:px-8">
       <div
-        className="hidden md:flex flex items-center gap-2 text-xs rounded-full ring-[1.5px] ring-gray-300 px-2">
-        <FontAwesomeIcon icon={faMagnifyingGlass} className="flex items-center justify-center"/>
-        <input type="text" placeholder="Search..." className="w-[200px] p-2 bg-transparent outline-none"/>
+        className="hidden w-80 items-center gap-2.5 rounded-xl bg-white px-3.5 text-sm text-preschoolMuted ring-1 ring-inset ring-preschoolLine focus-within:ring-2 focus-within:ring-preschoolDeep md:flex">
+        <FontAwesomeIcon icon={faMagnifyingGlass}/>
+        <input type="text" placeholder="Search..." aria-label="Search"
+               className="w-full bg-transparent py-2.5 text-preschoolInk outline-none placeholder:text-preschoolMuted"/>
       </div>
-      <div className="flex items-center gap-6 justify-end w-full">
-        <div className="bg-white rounded-full w-7 h-7 flex items-center justify-between cursor-pointer relative">
-          <FontAwesomeIcon icon={faMessage} className="flex items-center justify-center"/>
-          <div
-            className="absolute -top-2 -right-1 w-5 h-5 flex items-center justify-center bg-purple-500 text-white rounded-full text-xs">1
+      <div className="ml-auto flex items-center gap-5">
+        <div className="relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl bg-white text-preschoolMuted ring-1 ring-inset ring-preschoolLine">
+          <FontAwesomeIcon icon={faMessage}/>
+          <span
+            className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-preschoolSecondaryLight px-1 text-xs font-extrabold text-preschoolInk">1</span>
+        </div>
+        <div className="flex items-center gap-3">
+          <div className="text-right leading-tight">
+            <p className="text-sm font-bold">{userFirstName ? `Witaj, ${userFirstName}` : "Witaj"}</p>
+            <p className="text-xs text-preschoolMuted">{userRole}</p>
           </div>
+          <Avatar name={userFirstName || "?"}/>
         </div>
-        <div className="flex flex-col">
-          <span className="text-sm leading-3 font-medium">Witaj, {userFirstName}</span>
-          <span className="text-[10px] text-gray-500 text-right">{userRole}</span>
-        </div>
-        <FontAwesomeIcon icon={faUserNinja} className="flex items-center justify-center w-[30px] h-[30px]"/>
       </div>
-    </div>
+    </header>
   )
 };
 
