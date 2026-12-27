@@ -1,7 +1,8 @@
 import {jwtDecode} from "jwt-decode";
 import {getToken} from "./authService";
 
-export type UserRole = "Admin" | "Teacher" | "Parent";
+// Guest to nowe konto, któremu administrator nie nadał jeszcze roli.
+export type UserRole = "Admin" | "Teacher" | "Parent" | "Guest";
 
 export type UserData = {
   userId: string;

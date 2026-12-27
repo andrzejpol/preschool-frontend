@@ -33,4 +33,8 @@ describe("Menu Component", () => {
   it("limits the menu for parents", () => {
     expect(renderMenu("Parent")).toEqual(["Home", "My kids", "My Messages", ...shared]);
   });
+
+  it("leaves guests a way to log out", () => {
+    expect(renderMenu("Guest")).toEqual(["Home", "Logout"]);
+  });
 });

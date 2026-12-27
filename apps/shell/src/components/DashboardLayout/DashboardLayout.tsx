@@ -1,8 +1,11 @@
 import {Outlet} from "react-router-dom";
+import GuestPage from "../GuestPage";
 import Menu from "../Menu";
 import Navbar from "../Navbar";
+import {useUserRole} from "../../store/hooks.ts";
 
 const DashboardLayout = () => {
+  const role = useUserRole();
 
   return (
     <div className="flex h-screen bg-preschoolMist text-preschoolInk">
@@ -11,7 +14,7 @@ const DashboardLayout = () => {
       </aside>
       <main className="min-w-0 flex-1 overflow-y-auto">
         <Navbar/>
-        <Outlet/>
+        {role === "Guest" ? <GuestPage/> : <Outlet/>}
       </main>
     </div>
   )

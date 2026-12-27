@@ -29,7 +29,7 @@ const menuItems: { title: string; items: MenuItem[] }[] = [
         icon: faHouse,
         label: "Home",
         href: "/dashboard",
-        visible: ["Admin", "Teacher", "Parent"],
+        visible: ["Admin", "Teacher", "Parent", "Guest"],
       },
       {
         icon: faChalkboardUser,
@@ -106,7 +106,7 @@ const menuItems: { title: string; items: MenuItem[] }[] = [
         icon: faRightFromBracket,
         label: "Logout",
         href: "/logout",
-        visible: ["Admin", "Teacher", "Parent"],
+        visible: ["Admin", "Teacher", "Parent", "Guest"],
       }
     ]
   }

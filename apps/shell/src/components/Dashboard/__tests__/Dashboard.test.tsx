@@ -1,19 +1,19 @@
 import {render} from "@testing-library/react";
 import Dashboard from "../Dashboard";
 
-vi.mock("../UserCard", () => ({
+vi.mock("../../UserCard", () => ({
   default: ({type}: { type: string }) => <div>Mocked UserCard: {type}</div>,
 }));
 
-vi.mock("../CountChart", () => ({
+vi.mock("../../CountChart", () => ({
   default: () => <div>Mocked CountChart</div>,
 }));
 
-vi.mock("../AttendanceChart", () => ({
+vi.mock("../../AttendanceChart", () => ({
   default: () => <div>Mocked AttendanceChart</div>,
 }));
 
-vi.mock("../EventCalendar", () => ({
+vi.mock("../../EventCalendar", () => ({
   default: () => <div>Mocked EventCalendar</div>,
 }));
 
