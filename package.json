@@ -8,19 +8,21 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm run dev -w @preschool/shell",
-    "build": "npm run build -w @preschool/shell",
-    "preview": "npm run preview -w @preschool/shell",
+    "dev": "concurrently -k -n shell,groups \"npm run dev -w @preschool/shell\" \"npm run dev -w @preschool/groups\"",
+    "build": "npm run build -w @preschool/groups && npm run build -w @preschool/shell",
+    "preview": "concurrently -k -n shell,groups \"npm run preview -w @preschool/shell\" \"npm run preview -w @preschool/groups\"",
     "lint": "eslint .",
     "test": "vitest"
   },
   "devDependencies": {
     "@eslint/js": "^9.16.0",
+    "@module-federation/vite": "^1.26.3",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.2.0",
     "@types/react": "^19.0.1",
     "@types/react-dom": "^19.0.2",
     "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.2.5",
     "eslint": "^9.16.0",
     "eslint-plugin-react-hooks": "^5.1.0",
     "eslint-plugin-react-refresh": "^0.4.16",

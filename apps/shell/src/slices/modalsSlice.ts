@@ -13,9 +13,6 @@ const initialState = {
   addParentModal: {
     isOpen: false,
   },
-  addGroupModal: {
-    isOpen: false,
-  },
   addOpinionModal: {
     isOpen: false,
   }

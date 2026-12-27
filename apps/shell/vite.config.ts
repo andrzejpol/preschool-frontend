@@ -1,19 +1,47 @@
-import {defineConfig} from 'vite'
+import {federation} from '@module-federation/vite'
 import react from '@vitejs/plugin-react'
+import {defineConfig, loadEnv} from 'vite'
 
-export default defineConfig({
-  plugins: [react()],
-  esbuild: {
-    target: 'esnext',
-  },
-  optimizeDeps: {
-    esbuildOptions: {
+export default defineConfig(({mode}) => {
+  // Adres, pod którym działa mikrofrontend Groups.
+  const groupsUrl = loadEnv(mode, process.cwd()).VITE_GROUPS_URL ?? 'http://localhost:5174';
+
+  return {
+    plugins: [
+      react(),
+      !process.env.VITEST && federation({
+        name: 'shell',
+        remotes: {
+          groups: {
+            type: 'module',
+            name: 'groups',
+            entry: `${groupsUrl}/remoteEntry.js`,
+          },
+        },
+        // Jedna kopia dla shella i remote'ów. Dwa Reacty zepsułyby hooki,
+        // a dwa routery: linki wewnątrz Groups.
+        shared: {
+          react: {singleton: true},
+          'react-dom': {singleton: true},
+          'react-router-dom': {singleton: true},
+        },
+        dts: false,
+      }),
+    ],
+    server: {port: 5173, strictPort: true},
+    build: {target: 'esnext'},
+    esbuild: {
       target: 'esnext',
     },
-  },
-  test: {
-    globals: true,
-    environment: 'jsdom',
-    setupFiles: './src/setupTests.js',
-  },
+    optimizeDeps: {
+      esbuildOptions: {
+        target: 'esnext',
+      },
+    },
+    test: {
+      globals: true,
+      environment: 'jsdom',
+      setupFiles: './src/setupTests.js',
+    },
+  };
 });

@@ -1,0 +1,3 @@
+/* Bez `@tailwind base`: globalne style resetujące dostarcza shell. */
+@tailwind components;
+@tailwind utilities;

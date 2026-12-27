@@ -1,76 +1,82 @@
-import {createSlice, createAsyncThunk} from '@reduxjs/toolkit';
+import {createAsyncThunk, createSlice} from '@reduxjs/toolkit';
 import {apiClient} from "@preschool/auth";
 
-const initialState = {
+export type Group = {
+  id: number;
+  name: string;
+  supervisor: string;
+};
+
+export type NewGroup = {
+  id: string;
+  groupName: string;
+  supervisors: string[];
+};
+
+type GroupsState = {
+  groups: Group[];
+  status: 'idle' | 'loading' | 'succeeded' | 'failed';
+  error: unknown;
+};
+
+const initialState: GroupsState = {
   groups: [],
   status: 'idle',
   error: null,
 };
 
+const getErrorPayload = (error: unknown) =>
+  (error as { response?: { data?: unknown } }).response?.data
+  ?? {message: 'An unexpected error occurred. Please try again later.'};
+
 export const addGroupAsync = createAsyncThunk(
   'groups/addGroupAsync',
-  async (groupData, {rejectWithValue}) => {
+  async (groupData: NewGroup, {rejectWithValue}) => {
     try {
-      const response = await apiClient.post('/groups', groupData);
-
+      const response = await apiClient.post<Group>('/groups', groupData);
       return response.data;
     } catch (error) {
-
-      if (error.response && error.response.data) {
-        return rejectWithValue(error.response.data);
-      }
-
-      return rejectWithValue({
-        message: 'An unexpected error occurred. Please try again later.',
-      });
+      return rejectWithValue(getErrorPayload(error));
     }
   }
 );
 
-
 export const removeGroupAsync = createAsyncThunk(
   'groups/removeGroupAsync',
-  async (groupId, {rejectWithValue}) => {
+  async (groupId: number, {rejectWithValue}) => {
     try {
       await apiClient.delete(`/groups/${groupId}`);
       return groupId;
     } catch (error) {
-      return rejectWithValue(error.response.data);
+      return rejectWithValue(getErrorPayload(error));
     }
   }
 );
 
-
 export const updateGroupAsync = createAsyncThunk(
   'groups/updateGroupAsync',
-  async (groupData, {rejectWithValue}) => {
+  async (groupData: Group, {rejectWithValue}) => {
     try {
-      const response = await apiClient.put(`/groups/${groupData.id}`, groupData);
+      const response = await apiClient.put<Group>(`/groups/${groupData.id}`, groupData);
       return response.data;
     } catch (error) {
-      return rejectWithValue(error.response.data);
+      return rejectWithValue(getErrorPayload(error));
     }
   }
 );
 
 export const fetchGroupsAsync = createAsyncThunk(
   'groups/fetchGroupsAsync',
-  async (_, {rejectWithValue}) => {
+  async (_: void, {rejectWithValue}) => {
     try {
-      const response = await apiClient.get('/groups');
+      const response = await apiClient.get<Group[]>('/groups');
       return response.data;
     } catch (error) {
-      if (error.response && error.response.data) {
-        return rejectWithValue(error.response.data);
-      }
-      return rejectWithValue({
-        message: 'An unexpected error occurred while fetching groups.',
-      });
+      return rejectWithValue(getErrorPayload(error));
     }
   }
 );
 
-// Slice
 const groupsSlice = createSlice({
   name: 'groups',
   initialState,
@@ -89,7 +95,6 @@ const groupsSlice = createSlice({
         state.error = action.payload;
       })
 
-
       .addCase(removeGroupAsync.pending, (state) => {
         state.status = 'loading';
       })
@@ -103,7 +108,6 @@ const groupsSlice = createSlice({
         state.status = 'failed';
         state.error = action.payload;
       })
-
 
       .addCase(updateGroupAsync.pending, (state) => {
         state.status = 'loading';

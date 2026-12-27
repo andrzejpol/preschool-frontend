@@ -1,1 +1,1 @@
-export default ['apps/shell', 'packages/ui'];
+export default ['apps/shell', 'apps/groups', 'packages/ui'];

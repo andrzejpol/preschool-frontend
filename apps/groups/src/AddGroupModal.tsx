@@ -1,19 +1,18 @@
-import React from "react";
 import {useForm} from "react-hook-form";
 import {yupResolver} from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import {v4 as uuidv4} from "uuid";
-import {useDispatch} from "react-redux";
-import {closeModal} from "../../slices/modalsSlice.ts";
-import {addGroupAsync} from "../../slices/groupsSlice.ts";
+import {addGroupAsync, type NewGroup} from "./groupsSlice.ts";
+import {useAppDispatch} from "./store.ts";
 
-const AddTeacherModal = ({onClose}: { onClose: () => {} }) => {
-  const dispatch = useDispatch();
+const schema = yup.object({
+  id: yup.string().required(),
+  groupName: yup.string().min(2, "The group name must have at least 2 characters.").required("Group name is required."),
+  supervisors: yup.array().of(yup.string().required()).required(),
+});
 
-  const schema = yup.object({
-    id: yup.string().required(),
-    groupName: yup.string().min(2, "The group name must have at least 2 characters.").required("Group name is required."),
-  });
+const AddGroupModal = ({onClose}: { onClose: () => void }) => {
+  const dispatch = useAppDispatch();
 
   const {
     handleSubmit,
@@ -29,17 +28,11 @@ const AddTeacherModal = ({onClose}: { onClose: () => {} }) => {
     },
   });
 
-  type FormData = {
-    id: string;
-    groupName: string;
-    supervisors: string[];
-  }
-
-  const onSubmit = async (data: FormData) => {
+  const onSubmit = async (data: NewGroup) => {
     try {
       await dispatch(addGroupAsync(data)).unwrap();
       reset();
-      dispatch(closeModal({modalName: 'addGroupModal'}));
+      onClose();
     } catch (err) {
       console.error('Failed to add group:', err);
     }
@@ -82,4 +75,4 @@ const AddTeacherModal = ({onClose}: { onClose: () => {} }) => {
   );
 };
 
-export default AddTeacherModal;
+export default AddGroupModal;
