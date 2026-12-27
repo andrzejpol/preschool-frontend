@@ -9,7 +9,7 @@ import GroupsApp from "./GroupsApp.tsx";
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
-      <GroupsApp role="admin"/>
+      <GroupsApp role="Admin"/>
     </BrowserRouter>
   </StrictMode>,
 );

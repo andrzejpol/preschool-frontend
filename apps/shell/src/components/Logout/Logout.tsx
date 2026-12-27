@@ -1,14 +1,17 @@
 import {useEffect} from "react";
 import {useNavigate} from "react-router-dom";
-import {logout} from "@preschool/auth";
+import {clearUserData, logout} from "@preschool/auth";
+import {useAppDispatch} from "../../store/hooks.ts";
 
 const Logout = () => {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
     logout();
+    dispatch(clearUserData());
     navigate("/login");
-  }, [navigate]);
+  }, [dispatch, navigate]);
 
   return <p>Trwa wylogowywanie...</p>;
 };

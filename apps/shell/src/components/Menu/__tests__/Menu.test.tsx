@@ -1,35 +1,36 @@
-import {render, screen} from '@testing-library/react';
-import {BrowserRouter as Router} from 'react-router-dom';
-import {vi} from 'vitest';
-import Menu from '../Menu'; // Adjust path to match your file structure
+import {render, screen} from "@testing-library/react";
+import {Provider} from "react-redux";
+import {MemoryRouter} from "react-router-dom";
+import configureStore from "redux-mock-store";
+import type {UserRole} from "@preschool/auth";
+import Menu from "../Menu";
 
-// Mock the role from "../../data.ts"
-vi.mock('../../data.ts', () => ({
-  role: 'admin', // Default role for testing
-}));
-
-describe('Menu Component', () => {
-  it('renders menu items for the admin role', () => {
-    render(
-      <Router>
+const renderMenu = (userRole: UserRole) => {
+  render(
+    <Provider store={configureStore([])({userData: {userRole}})}>
+      <MemoryRouter>
         <Menu/>
-      </Router>
-    );
+      </MemoryRouter>
+    </Provider>
+  );
 
-    // Check for admin-visible items
-    expect(screen.getByText('Home')).toBeInTheDocument();
-    expect(screen.getByText('Teachers')).toBeInTheDocument();
-    expect(screen.getByText('Students')).toBeInTheDocument();
-    expect(screen.getByText('Parents')).toBeInTheDocument();
-    expect(screen.getByText('Groups')).toBeInTheDocument();
-    expect(screen.getByText('Attendance')).toBeInTheDocument();
-    expect(screen.getByText('Events')).toBeInTheDocument();
-    expect(screen.getByText('Messages')).toBeInTheDocument();
+  return screen.getAllByRole("link").slice(1).map((link) => link.textContent);
+};
 
-    // Check for shared items
-    expect(screen.getByText('Profile')).toBeInTheDocument();
-    expect(screen.getByText('Settings')).toBeInTheDocument();
-    expect(screen.getByText('Logout')).toBeInTheDocument();
+const shared = ["Profile", "Settings", "Logout"];
+
+describe("Menu Component", () => {
+  it("shows every section to an admin", () => {
+    expect(renderMenu("Admin")).toEqual([
+      "Home", "Teachers", "Students", "Parents", "Groups", "Attendance", "Events", "Messages", ...shared,
+    ]);
   });
 
+  it("limits the menu for teachers", () => {
+    expect(renderMenu("Teacher")).toEqual(["Home", "Students", "My Messages", ...shared]);
+  });
+
+  it("limits the menu for parents", () => {
+    expect(renderMenu("Parent")).toEqual(["Home", "My kids", "My Messages", ...shared]);
+  });
 });

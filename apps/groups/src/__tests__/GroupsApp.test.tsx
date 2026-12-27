@@ -1,14 +1,14 @@
 import {fireEvent, render, screen, waitFor} from "@testing-library/react";
 import {MemoryRouter} from "react-router-dom";
 import {beforeEach, describe, expect, it, vi} from "vitest";
-import {apiClient} from "@preschool/auth";
+import {apiClient, type UserRole} from "@preschool/auth";
 import GroupsApp from "../GroupsApp.tsx";
 
 vi.mock("@preschool/auth", () => ({
   apiClient: {get: vi.fn(), post: vi.fn(), put: vi.fn(), delete: vi.fn()},
 }));
 
-const renderApp = (role = "admin") => render(
+const renderApp = (role: UserRole = "Admin") => render(
   <MemoryRouter>
     <GroupsApp role={role}/>
   </MemoryRouter>
@@ -30,12 +30,12 @@ describe("GroupsApp", () => {
 
   it("lets only an admin delete a group", async () => {
     vi.mocked(apiClient.delete).mockResolvedValue({});
-    const {unmount} = renderApp("parent");
+    const {unmount} = renderApp("Parent");
     const parentRow = (await screen.findByText("Motylki")).closest("tr")!;
     expect(parentRow.querySelector("button")).toBeNull();
     unmount();
 
-    renderApp("admin");
+    renderApp("Admin");
     const row = (await screen.findByText("Motylki")).closest("tr")!;
     fireEvent.click(row.querySelector("button")!);
     await waitFor(() => expect(screen.queryByText("Motylki")).not.toBeInTheDocument());

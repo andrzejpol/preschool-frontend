@@ -11,11 +11,10 @@ import {
 import {faEye, faTrash} from "@fortawesome/free-solid-svg-icons";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {Link} from "react-router-dom";
-import {role} from "../../data.ts";
 import AddTeacherModal from "../AddTeacherModal";
 import {useMemo, useState} from "react";
 import debounce from "lodash.debounce";
-import {useAppDispatch, useAppSelector} from "../../store/hooks.ts";
+import {useAppDispatch, useAppSelector, useUserRole} from "../../store/hooks.ts";
 import {removeTeacher, type Teacher} from "../../slices/allTeachersSlice.ts";
 import {closeModal, openModal} from "../../slices/modalsSlice.ts";
 
@@ -51,6 +50,7 @@ const columns = [
 ];
 
 const TeachersPage = () => {
+  const role = useUserRole();
   const [userToRemove, setUserToRemove] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [isConfirmationModalOpen, setConfirmationModalOpen] = useState(false);
@@ -95,7 +95,7 @@ const TeachersPage = () => {
           <Link to={`/dashboard/teachers/${item.id}`} aria-label="View details" title="View details" className={actionClass}>
             <FontAwesomeIcon icon={faEye}/>
           </Link>
-          {role === "admin" && (
+          {role === "Admin" && (
             <button type="button" aria-label="Delete" title="Delete" className={dangerActionClass}
                     onClick={() => {
                       setConfirmationModalOpen(true);

@@ -2,16 +2,9 @@ import React, {useState} from 'react';
 import {Button, Field, inputClass} from "@preschool/ui";
 import AuthLayout from "../AuthLayout";
 import {Link, useNavigate} from "react-router-dom";
-import {login, setUserData} from "@preschool/auth";
+import {getCurrentUser, login, setUserData} from "@preschool/auth";
 import {useAppDispatch} from "../../store/hooks.ts";
 import {hideGlobalLoader, showGlobalLoader} from "../../slices/loaderSlice.ts";
-import {jwtDecode} from "jwt-decode";
-
-type TokenPayload = {
-  Id: string;
-  FirstName: string;
-  Role: string;
-};
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -24,10 +17,11 @@ const Login = () => {
 
     dispatch(showGlobalLoader());
     try {
-      const response = await login(email, password);
-      const {Id, FirstName, Role} = jwtDecode<TokenPayload>(response.token);
+      await login(email, password);
+      const user = getCurrentUser();
+      if (!user) throw new Error("The server returned an invalid token");
 
-      dispatch(setUserData({userId: Id, userFirstName: FirstName, userRole: Role}));
+      dispatch(setUserData(user));
 
       navigate("/dashboard");
     } catch (error) {

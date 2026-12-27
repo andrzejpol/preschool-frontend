@@ -11,6 +11,7 @@ describe("ParentsPage Component", () => {
 
   beforeEach(() => {
     store = mockStore({
+      userData: {userRole: "Admin"},
       modals: {addParentModal: {isOpen: false}},
     });
   });

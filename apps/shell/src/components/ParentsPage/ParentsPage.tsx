@@ -9,8 +9,9 @@ import {
 } from "@preschool/ui";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faEye, faTrash} from "@fortawesome/free-solid-svg-icons";
-import {parentsData, role} from "../../data.ts";
+import {parentsData} from "../../data.ts";
 import {Link} from "react-router-dom";
+import {useUserRole} from "../../store/hooks.ts";
 import type {Parent} from "../../slices/allParentsSlice.ts";
 
 const columns = [
@@ -39,7 +40,7 @@ const columns = [
   },
 ];
 const ParentsPage = () => {
-
+  const role = useUserRole();
   const renderRow = (item: Parent) => (
     <tr key={item.id} className={rowClass}>
       <td className={cellClass}>
@@ -59,7 +60,7 @@ const ParentsPage = () => {
           <Link to={`/dashboard/parents/${item.id}`} aria-label="View details" title="View details" className={actionClass}>
             <FontAwesomeIcon icon={faEye}/>
           </Link>
-          {role === "admin" && (
+          {role === "Admin" && (
             <button type="button" aria-label="Delete" title="Delete" className={dangerActionClass}>
               <FontAwesomeIcon icon={faTrash}/>
             </button>

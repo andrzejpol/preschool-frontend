@@ -1,12 +1,7 @@
 import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
+import {getCurrentUser, type UserData} from "./currentUser";
 
-export type UserData = {
-  userId: string;
-  userFirstName: string;
-  userRole: string;
-};
-
-const initialState: UserData = {
+const noUser: UserData = {
   userId: '',
   userFirstName: '',
   userRole: ''
@@ -14,18 +9,11 @@ const initialState: UserData = {
 
 const userDataSlice = createSlice({
   name: 'userData',
-  initialState,
+  // Funkcja, bo stan odtwarzamy z tokenu przy każdym starcie aplikacji.
+  initialState: (): UserData => getCurrentUser() ?? noUser,
   reducers: {
-    setUserData: (state, action: PayloadAction<UserData>) => {
-      state.userId = action.payload.userId;
-      state.userFirstName = action.payload.userFirstName;
-      state.userRole = action.payload.userRole;
-    },
-    clearUserData: (state) => {
-      state.userId = '';
-      state.userFirstName = '';
-      state.userRole = '';
-    }
+    setUserData: (_state, action: PayloadAction<UserData>) => action.payload,
+    clearUserData: () => noUser,
   }
 });
 

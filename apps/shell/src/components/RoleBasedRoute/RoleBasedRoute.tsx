@@ -1,16 +1,17 @@
 import type {ReactNode} from "react";
 import {Navigate} from "react-router-dom";
-import {useAppSelector} from "../../store/hooks.ts";
+import type {UserRole} from "@preschool/auth";
+import {useUserRole} from "../../store/hooks.ts";
 
 type RoleBasedRouteProps = {
   children: ReactNode;
-  allowedRoles: string[];
+  allowedRoles: UserRole[];
 };
 
 const RoleBasedRoute = ({children, allowedRoles}: RoleBasedRouteProps) => {
-  const {userRole} = useAppSelector(state => state.userData);
+  const userRole = useUserRole();
 
-  if (!allowedRoles.includes(userRole)) {
+  if (!userRole || !allowedRoles.includes(userRole)) {
     return <Navigate to="/dashboard/not-authorized" replace/>;
   }
 

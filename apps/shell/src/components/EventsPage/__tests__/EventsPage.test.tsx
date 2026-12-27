@@ -11,6 +11,7 @@ describe("EventsPage Component", () => {
 
   beforeEach(() => {
     store = mockStore({
+      userData: {userRole: "Admin"},
       modals: {addEventModal: {isOpen: false}},
     });
   });

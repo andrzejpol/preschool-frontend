@@ -9,6 +9,7 @@ import {
 } from "@preschool/ui";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faEye, faTrash} from "@fortawesome/free-solid-svg-icons";
+import type {UserData} from "@preschool/auth";
 import {Link} from "react-router-dom";
 import {useEffect, useState} from "react";
 import AddGroupModal from "./AddGroupModal.tsx";
@@ -31,7 +32,7 @@ const columns = [
   },
 ];
 
-const GroupsPage = ({role}: { role: string }) => {
+const GroupsPage = ({role}: { role: UserData["userRole"] }) => {
   const dispatch = useAppDispatch();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const groups = useAppSelector((state) => state.groups.groups);
@@ -54,7 +55,7 @@ const GroupsPage = ({role}: { role: string }) => {
           <Link to={`/dashboard/classes/${item.id}`} aria-label="View details" title="View details" className={actionClass}>
             <FontAwesomeIcon icon={faEye}/>
           </Link>
-          {role === "admin" && (
+          {role === "Admin" && (
             <button type="button" aria-label="Delete" title="Delete" className={dangerActionClass}
                     onClick={() => dispatch(removeGroupAsync(item.id))}>
               <FontAwesomeIcon icon={faTrash}/>

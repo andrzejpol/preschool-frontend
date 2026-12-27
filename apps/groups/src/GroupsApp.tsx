@@ -1,10 +1,11 @@
+import type {UserData} from "@preschool/auth";
 import {Provider} from "react-redux";
 import GroupsPage from "./GroupsPage.tsx";
 import store from "./store.ts";
 import "./index.css";
 
 export type GroupsAppProps = {
-  role: string;
+  role: UserData["userRole"];
 };
 
 // Publiczny moduł mikrofrontendu. Shell przekazuje rolę przez propsy,

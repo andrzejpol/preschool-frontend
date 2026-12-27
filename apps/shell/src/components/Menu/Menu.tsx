@@ -8,11 +8,20 @@ import {
   faHouse, faMessage, faPeopleGroup,
   faPersonBreastfeeding,
   faRightFromBracket,
-  faUser
+  faUser,
+  type IconDefinition
 } from "@fortawesome/free-solid-svg-icons";
-import {role} from "../../data.ts";
+import type {UserRole} from "@preschool/auth";
+import {useUserRole} from "../../store/hooks.ts";
 
-const menuItems = [
+type MenuItem = {
+  icon: IconDefinition;
+  label: string;
+  href: string;
+  visible: UserRole[];
+};
+
+const menuItems: { title: string; items: MenuItem[] }[] = [
   {
     title: "Menu",
     items: [
@@ -20,61 +29,61 @@ const menuItems = [
         icon: faHouse,
         label: "Home",
         href: "/dashboard",
-        visible: ["admin"],
+        visible: ["Admin", "Teacher", "Parent"],
       },
       {
         icon: faChalkboardUser,
         label: "Teachers",
         href: "/dashboard/teachers",
-        visible: ["admin"],
+        visible: ["Admin"],
       },
       {
         icon: faChild,
         label: "My kids",
         href: "/my-kids",
-        visible: ["parent"],
+        visible: ["Parent"],
       },
       {
         icon: faGraduationCap,
         label: "Students",
         href: "/dashboard/students",
-        visible: ["admin"],
+        visible: ["Admin", "Teacher"],
       },
       {
         icon: faPersonBreastfeeding,
         label: "Parents",
         href: "/dashboard/parents",
-        visible: ["admin"],
+        visible: ["Admin"],
       },
       {
         icon: faPeopleGroup,
         label: "Groups",
         href: "/dashboard/groups",
-        visible: ["admin"],
+        visible: ["Admin"],
       },
       {
         icon: faClipboardUser,
         label: "Attendance",
         href: "/dashboard/attendance",
-        visible: ["admin"],
+        visible: ["Admin"],
       },
       {
         icon: faCalendarDays,
         label: "Events",
         href: "/dashboard/events",
-        visible: ["admin"],
+        visible: ["Admin"],
       },
       {
         icon: faMessage,
         label: "Messages",
         href: "/dashboard/messages",
-        visible: ["admin"],
+        visible: ["Admin"],
       },
       {
         icon: faMessage,
         label: "My Messages",
         href: "/messages",
-        visible: ["parent", "teacher"],
+        visible: ["Parent", "Teacher"],
       }
     ]
   },
@@ -85,24 +94,26 @@ const menuItems = [
         icon: faUser,
         label: "Profile",
         href: "/profile",
-        visible: ["admin", "teacher", "parent"],
+        visible: ["Admin", "Teacher", "Parent"],
       },
       {
         icon: faGear,
         label: "Settings",
         href: "/settings",
-        visible: ["admin", "teacher", "parent"],
+        visible: ["Admin", "Teacher", "Parent"],
       },
       {
         icon: faRightFromBracket,
         label: "Logout",
         href: "/logout",
-        visible: ["admin", "teacher", "parent"],
+        visible: ["Admin", "Teacher", "Parent"],
       }
     ]
   }
 ]
 const Menu = () => {
+  const role = useUserRole();
+
   return (
     <>
       <Link to={"/dashboard"} className="mb-4 mt-2 hidden px-3 lg:block">
@@ -114,7 +125,7 @@ const Menu = () => {
             <span className="hidden px-3 pb-1 pt-3 text-xs font-bold text-preschoolMuted lg:block">
               {menuItem.title}
             </span>
-            {menuItem.items.filter((item) => item.visible.includes(role)).map((item) => (
+            {menuItem.items.filter((item) => role && item.visible.includes(role)).map((item) => (
               <NavLink to={item.href} end={item.href === "/dashboard"} key={item.label} title={item.label}
                        className={({isActive}) =>
                          `flex items-center justify-center gap-3 rounded-xl px-3 py-2.5 font-semibold transition-colors lg:justify-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-preschoolDeep ${

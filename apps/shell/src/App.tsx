@@ -20,12 +20,13 @@ import GlobalLoader from "./components/GlobalLoader";
 import RoleBasedRoute from "./components/RoleBasedRoute";
 import NotAuthorizedPage from "./components/NonAuthorizedPage";
 import RemoteBoundary from "./components/RemoteBoundary";
-import {role} from "./data.ts";
+import {useUserRole} from "./store/hooks.ts";
 
 // Kod Groups jest pobierany z jego własnego serwera dopiero po wejściu na tę stronę.
 const GroupsApp = lazy(() => import("groups/GroupsApp"));
 
 function App() {
+  const role = useUserRole();
 
   return (
     <>
