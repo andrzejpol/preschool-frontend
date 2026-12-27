@@ -2,7 +2,10 @@ FROM node:20-alpine3.20
 
 WORKDIR /app
 
-COPY package*.json .
+COPY package*.json ./
+COPY apps/shell/package.json apps/shell/
+COPY packages/ui/package.json packages/ui/
+COPY packages/auth/package.json packages/auth/
 
 RUN npm install
 

@@ -1,3 +1,17 @@
+# Preschool frontend
+
+Monorepo (npm workspaces) przygotowane pod mikrofrontendy.
+
+| Katalog | Pakiet | Zawartość |
+|---|---|---|
+| `apps/shell` | `@preschool/shell` | aplikacja: routing, layout, logowanie i na razie wszystkie domeny |
+| `packages/ui` | `@preschool/ui` | wspólne komponenty: `List`, `Pagination`, `TableSearch`, `ConfirmationPopup` |
+| `packages/auth` | `@preschool/auth` | `apiClient`, logowanie i token, dane użytkownika (slice) |
+
+Pakiety z `packages/` nie mają własnego builda: Vite kompiluje ich kod źródłowy razem z aplikacją.
+
+Komendy uruchamiaj z katalogu głównego: `npm install`, `npm run dev`, `npm test`, `npm run lint`, `npm run build`.
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
