@@ -15,21 +15,9 @@ import {role} from "../../data.ts";
 import AddTeacherModal from "../AddTeacherModal";
 import {useMemo, useState} from "react";
 import debounce from "lodash.debounce";
-import {useDispatch, useSelector} from "react-redux";
-import {removeTeacher} from "../../slices/allTeachersSlice.ts";
+import {useAppDispatch, useAppSelector} from "../../store/hooks.ts";
+import {removeTeacher, type Teacher} from "../../slices/allTeachersSlice.ts";
 import {closeModal, openModal} from "../../slices/modalsSlice.ts";
-
-type TeacherType = {
-  id: number;
-  firstName: string;
-  lastName: string;
-  email?: string;
-  photo: string;
-  phone: string;
-  subjects: string[];
-  classes: string[];
-  address: string;
-}
 
 const columns = [
   {
@@ -66,9 +54,9 @@ const TeachersPage = () => {
   const [userToRemove, setUserToRemove] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [isConfirmationModalOpen, setConfirmationModalOpen] = useState(false);
-  const teachers = useSelector((state) => state.allTeachers.teachers);
-  const isAddTeacherModalOpen = useSelector((state) => state.modals.addTeacherModal.isOpen);
-  const dispatch = useDispatch();
+  const teachers = useAppSelector((state) => state.allTeachers.teachers);
+  const isAddTeacherModalOpen = useAppSelector((state) => state.modals.addTeacherModal.isOpen);
+  const dispatch = useAppDispatch();
 
   const filteredData = teachers.filter((teacherData) =>
     teacherData.firstName.toLowerCase().includes(searchQuery.toLowerCase())
@@ -87,7 +75,7 @@ const TeachersPage = () => {
     setConfirmationModalOpen(false);
   };
 
-  const renderRow = (item: TeacherType) => (
+  const renderRow = (item: Teacher) => (
     <tr key={item.id} className={rowClass}>
       <td className={cellClass}>
         <div className="flex items-center gap-3">

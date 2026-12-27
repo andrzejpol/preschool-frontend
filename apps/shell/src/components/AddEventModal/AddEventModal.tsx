@@ -1,15 +1,10 @@
-import React from "react";
 import {Button, Field, inputClass, Modal} from "@preschool/ui";
-import {useDispatch} from "react-redux";
 import * as yup from "yup";
 import {useForm} from "react-hook-form";
 import {yupResolver} from "@hookform/resolvers/yup";
 import {v4 as uuidv4} from "uuid";
-import {closeModal} from "../../slices/modalsSlice.ts";
 
 const AddEventModal = ({onClose}: { onClose: () => void }) => {
-  const dispatch = useDispatch();
-
   const schema = yup.object({
     id: yup.string().required(),
     title: yup.string().required("Title is required"),
@@ -21,9 +16,7 @@ const AddEventModal = ({onClose}: { onClose: () => void }) => {
 
   const {
     handleSubmit,
-    setValue,
     register,
-    reset,
     formState: {errors},
   } = useForm({
     resolver: yupResolver(schema),
@@ -37,7 +30,7 @@ const AddEventModal = ({onClose}: { onClose: () => void }) => {
     },
   });
 
-  const onSubmit = (data: any) => {
+  const onSubmit = () => {
     // dispatch(addEvent(data));
     // reset();
     // dispatch(closeModal({modalName: 'addEventModal'}));

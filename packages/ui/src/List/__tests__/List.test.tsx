@@ -1,4 +1,3 @@
-import React from "react";
 import {render, screen} from "@testing-library/react";
 import List from "../List";
 
@@ -9,7 +8,7 @@ describe("List Component", () => {
     {header: "Email", accessor: "email", className: "text-right"},
   ];
 
-  const renderRow = (item) => (
+  const renderRow = (item: (typeof data)[number]) => (
     <tr key={item.id}>
       <td>{item.name}</td>
       <td>{item.age}</td>

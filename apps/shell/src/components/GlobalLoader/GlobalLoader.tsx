@@ -1,9 +1,8 @@
-import React from 'react';
-import {useSelector} from 'react-redux';
+import {useAppSelector} from "../../store/hooks.ts";
 import './GlobalLoaderStyle.css';
 
 const GlobalLoader = () => {
-  const globalLoader = useSelector((state) => state.loaders.globalLoader);
+  const globalLoader = useAppSelector((state) => state.loaders.globalLoader);
 
   if (!globalLoader) return null;
 

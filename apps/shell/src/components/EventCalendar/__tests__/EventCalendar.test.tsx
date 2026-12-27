@@ -1,9 +1,8 @@
-import React from "react";
 import {render} from "@testing-library/react";
 import EventCalendar from "../EventCalendar";
 
 vi.mock("react-calendar", () => ({
-  default: ({onChange, value}) => (
+  default: ({onChange, value}: { onChange: (date: Date) => void; value: Date }) => (
     <div>
       Mocked Calendar Component - Selected Date: {value.toDateString()}
       <button onClick={() => onChange(new Date())}>Change Date</button>

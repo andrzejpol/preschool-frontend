@@ -1,11 +1,11 @@
 import {Avatar} from "@preschool/ui";
 import {faMagnifyingGlass, faMessage} from "@fortawesome/free-solid-svg-icons";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {useSelector} from "react-redux";
+import {useAppSelector} from "../../store/hooks.ts";
 
 const Navbar = () => {
 
-  const {userFirstName, userRole} = useSelector(state => state.userData);
+  const {userFirstName, userRole} = useAppSelector(state => state.userData);
 
 
   return (

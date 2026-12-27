@@ -1,4 +1,3 @@
-import React from "react";
 import {render, screen, fireEvent} from "@testing-library/react";
 import ConfirmationPopup from "../ConfirmationPopup";
 
@@ -71,7 +70,7 @@ describe("ConfirmationPopup Component", () => {
 
     const modalContent = screen.getByText(
       `Czy na pewno chcesz ${action} tego użytkownika?`
-    ).parentElement;
+    ).parentElement!;
 
     fireEvent.click(modalContent);
 

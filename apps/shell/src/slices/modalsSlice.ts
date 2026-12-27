@@ -1,4 +1,4 @@
-import {createSlice} from '@reduxjs/toolkit';
+import {createSlice, type PayloadAction} from '@reduxjs/toolkit';
 
 const initialState = {
   addTeacherModal: {
@@ -18,17 +18,19 @@ const initialState = {
   }
 };
 
+type ModalAction = PayloadAction<{ modalName: keyof typeof initialState }>;
+
 const modalsSlice = createSlice({
   name: 'modals',
   initialState,
   reducers: {
-    openModal: (state, action) => {
+    openModal: (state, action: ModalAction) => {
       const {modalName} = action.payload;
       if (state[modalName]) {
         state[modalName].isOpen = true;
       }
     },
-    closeModal: (state, action) => {
+    closeModal: (state, action: ModalAction) => {
       const {modalName} = action.payload;
       if (state[modalName]) {
         state[modalName].isOpen = false;

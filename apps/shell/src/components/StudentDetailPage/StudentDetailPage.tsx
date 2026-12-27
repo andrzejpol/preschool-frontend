@@ -3,7 +3,7 @@ import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faPlus} from "@fortawesome/free-solid-svg-icons";
 import {Link} from "react-router-dom";
 import {closeModal, openModal} from "../../slices/modalsSlice.ts";
-import {useDispatch, useSelector} from "react-redux";
+import {useAppDispatch, useAppSelector} from "../../store/hooks.ts";
 import ProfileCard from "../ProfileCard";
 import AddOpinionModal from "../AddOpinionModal/AddOpinionModal.tsx";
 
@@ -31,8 +31,8 @@ const opinions = [
 ]
 
 const StudentDetailPage = () => {
-  const dispatch = useDispatch();
-  const isAddOpinionModalOpen = useSelector((state) => state.modals.addOpinionModal.isOpen);
+  const dispatch = useAppDispatch();
+  const isAddOpinionModalOpen = useAppSelector((state) => state.modals.addOpinionModal.isOpen);
 
   return (
     <div className="flex flex-col items-start gap-6 p-4 lg:p-8 lg:pt-4 xl:flex-row">

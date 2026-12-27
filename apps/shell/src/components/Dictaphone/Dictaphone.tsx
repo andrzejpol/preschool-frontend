@@ -1,4 +1,3 @@
-import React from "react";
 import SpeechRecognition, {useSpeechRecognition} from "react-speech-recognition";
 
 const Dictaphone = () => {
@@ -14,7 +13,7 @@ const Dictaphone = () => {
     <div>
       <h1 className="text-lg font-bold mb-4">Voice to Text</h1>
       <button
-        onClick={SpeechRecognition.startListening}
+        onClick={() => SpeechRecognition.startListening()}
         className="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 mr-2"
       >
         Start Listening

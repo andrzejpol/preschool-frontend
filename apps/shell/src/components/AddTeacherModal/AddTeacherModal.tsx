@@ -1,15 +1,15 @@
-import React from "react";
+import type {ChangeEvent} from "react";
 import {useForm} from "react-hook-form";
 import {yupResolver} from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import {v4 as uuidv4} from "uuid";
 import {Button, Field, inputClass, Modal} from "@preschool/ui";
-import {useDispatch} from "react-redux";
-import {addTeacher} from "../../slices/allTeachersSlice.ts";
+import {useAppDispatch} from "../../store/hooks.ts";
+import {addTeacher, type Teacher} from "../../slices/allTeachersSlice.ts";
 import {closeModal} from "../../slices/modalsSlice.ts";
 
 const AddTeacherModal = ({onClose}: { onClose: () => void }) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const schema = yup.object({
     // photo: yup
@@ -17,6 +17,7 @@ const AddTeacherModal = ({onClose}: { onClose: () => void }) => {
     //   .nullable()
     //   .test("required", "The photo is required.", (value) => value instanceof File),
     id: yup.string().required(),
+    photo: yup.string().defined(),
     firstName: yup.string().min(2, "The first name must have at least 2 characters.").required("First name is required."),
     lastName: yup.string().min(2, "The last name must have at least 2 characters.").required("Last name is required."),
     email: yup.string().email("Please provide a valid email address.").required("Email is required."),
@@ -27,11 +28,13 @@ const AddTeacherModal = ({onClose}: { onClose: () => void }) => {
     subjects: yup
       .array()
       .of(yup.string().required("Each subject must be a text."))
-      .min(1, "At least one subject must be assigned."),
+      .min(1, "At least one subject must be assigned.")
+      .required(),
     classes: yup
       .array()
       .of(yup.string().required("Each class must be a text."))
-      .min(1, "At least one class must be assigned."),
+      .min(1, "At least one class must be assigned.")
+      .required(),
     address: yup.string().required("Address is required"),
   });
 
@@ -56,19 +59,19 @@ const AddTeacherModal = ({onClose}: { onClose: () => void }) => {
     },
   });
 
-  const onSubmit = (data: any) => {
+  const onSubmit = (data: Teacher) => {
     dispatch(addTeacher(data));
     reset();
     dispatch(closeModal({modalName: 'addTeacherModal'}));
   };
 
-  const handleSubjectsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleSubjectsChange = (e: ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     const subjectsArray = value.split(",").map((subject) => subject.trim());
     setValue("subjects", subjectsArray);
   };
 
-  const handleClassesChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleClassesChange = (e: ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     const subjectsArray = value.split(",").map((subject) => subject.trim());
     setValue("classes", subjectsArray);

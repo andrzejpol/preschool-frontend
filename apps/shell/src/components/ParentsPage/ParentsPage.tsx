@@ -11,15 +11,7 @@ import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faEye, faTrash} from "@fortawesome/free-solid-svg-icons";
 import {parentsData, role} from "../../data.ts";
 import {Link} from "react-router-dom";
-
-type ParentType = {
-  id: number;
-  name: string;
-  email?: string;
-  students: string[];
-  phone: string;
-  address: string;
-}
+import type {Parent} from "../../slices/allParentsSlice.ts";
 
 const columns = [
   {
@@ -48,7 +40,7 @@ const columns = [
 ];
 const ParentsPage = () => {
 
-  const renderRow = (item: ParentType) => (
+  const renderRow = (item: Parent) => (
     <tr key={item.id} className={rowClass}>
       <td className={cellClass}>
         <div className="flex items-center gap-3">

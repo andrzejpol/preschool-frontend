@@ -3,15 +3,21 @@ import {Button, Field, inputClass} from "@preschool/ui";
 import AuthLayout from "../AuthLayout";
 import {Link, useNavigate} from "react-router-dom";
 import {login, setUserData} from "@preschool/auth";
-import {useDispatch} from "react-redux";
+import {useAppDispatch} from "../../store/hooks.ts";
 import {hideGlobalLoader, showGlobalLoader} from "../../slices/loaderSlice.ts";
 import {jwtDecode} from "jwt-decode";
+
+type TokenPayload = {
+  Id: string;
+  FirstName: string;
+  Role: string;
+};
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -19,7 +25,7 @@ const Login = () => {
     dispatch(showGlobalLoader());
     try {
       const response = await login(email, password);
-      const {Id, FirstName, Role} = jwtDecode(response.token);
+      const {Id, FirstName, Role} = jwtDecode<TokenPayload>(response.token);
 
       dispatch(setUserData({userId: Id, userFirstName: FirstName, userRole: Role}));
 

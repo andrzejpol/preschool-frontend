@@ -11,17 +11,7 @@ import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faEye, faTrash} from "@fortawesome/free-solid-svg-icons";
 import {role, studentsData} from "../../data.ts";
 import {Link} from "react-router-dom";
-
-type StudentType = {
-  id: number;
-  studentId: string;
-  name: string;
-  photo: string;
-  phone: string;
-  parents: string[];
-  class: string;
-  address: string;
-}
+import type {Student} from "../../slices/allStudentsSlice.ts";
 
 const columns = [
   {
@@ -55,7 +45,7 @@ const columns = [
 ];
 const StudentsPage = () => {
 
-  const renderRow = (item: StudentType) => (
+  const renderRow = (item: Student) => (
     <tr key={item.id} className={rowClass}>
       <td className={cellClass}>
         <div className="flex items-center gap-3">

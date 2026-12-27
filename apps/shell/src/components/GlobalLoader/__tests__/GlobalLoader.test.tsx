@@ -1,4 +1,3 @@
-import React from "react";
 import {render} from "@testing-library/react";
 import {Provider} from "react-redux";
 import configureStore from "redux-mock-store";
@@ -7,7 +6,7 @@ import GlobalLoader from "../GlobalLoader";
 const mockStore = configureStore([]);
 
 describe("GlobalLoader Component", () => {
-  let store;
+  let store: ReturnType<typeof mockStore>;
 
   it("matches the snapshot when loader is active", () => {
     store = mockStore({

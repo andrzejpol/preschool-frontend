@@ -1,11 +1,18 @@
-import {createSlice} from '@reduxjs/toolkit';
+import {createSlice, type PayloadAction} from '@reduxjs/toolkit';
+
+type LoaderState = {
+  globalLoader: boolean;
+  localLoaders: Record<string, boolean>;
+};
+
+const initialState: LoaderState = {
+  globalLoader: false,
+  localLoaders: {},
+};
 
 const loaderSlice = createSlice({
   name: 'loader',
-  initialState: {
-    globalLoader: false,
-    localLoaders: {},
-  },
+  initialState,
   reducers: {
     showGlobalLoader: (state) => {
       state.globalLoader = true;
@@ -13,11 +20,11 @@ const loaderSlice = createSlice({
     hideGlobalLoader: (state) => {
       state.globalLoader = false;
     },
-    showLocalLoader: (state, action) => {
+    showLocalLoader: (state, action: PayloadAction<string>) => {
       const id = action.payload;
       state.localLoaders[id] = true;
     },
-    hideLocalLoader: (state, action) => {
+    hideLocalLoader: (state, action: PayloadAction<string>) => {
       const id = action.payload;
       delete state.localLoaders[id];
     },

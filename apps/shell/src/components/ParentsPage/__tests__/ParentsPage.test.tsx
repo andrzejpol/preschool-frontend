@@ -1,4 +1,3 @@
-import React from "react";
 import {render} from "@testing-library/react";
 import {BrowserRouter as Router} from "react-router-dom";
 import {Provider} from "react-redux";
@@ -8,7 +7,7 @@ import ParentsPage from "../ParentsPage";
 const mockStore = configureStore([]);
 
 describe("ParentsPage Component", () => {
-  let store;
+  let store: ReturnType<typeof mockStore>;
 
   beforeEach(() => {
     store = mockStore({

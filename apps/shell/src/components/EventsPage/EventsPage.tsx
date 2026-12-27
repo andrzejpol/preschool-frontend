@@ -10,18 +10,10 @@ import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faEye, faTrash} from "@fortawesome/free-solid-svg-icons";
 import {eventsData, role} from "../../data.ts";
 import {Link} from "react-router-dom";
+import type {SchoolEvent} from "../../slices/eventsSlice.ts";
 import {closeModal, openModal} from "../../slices/modalsSlice.ts";
-import {useDispatch, useSelector} from "react-redux";
+import {useAppDispatch, useAppSelector} from "../../store/hooks.ts";
 import AddEventModal from "../AddEventModal";
-
-type EventType = {
-  id: number;
-  title: string;
-  class: string;
-  date: string;
-  startTime: string;
-  endTime: string;
-}
 
 const columns = [
   {
@@ -53,10 +45,10 @@ const columns = [
   },
 ];
 const EventsPage = () => {
-  const dispatch = useDispatch();
-  const isAddEventModalOpen = useSelector((state) => state.modals.addEventModal.isOpen);
+  const dispatch = useAppDispatch();
+  const isAddEventModalOpen = useAppSelector((state) => state.modals.addEventModal.isOpen);
 
-  const renderRow = (item: EventType) => (
+  const renderRow = (item: SchoolEvent) => (
     <tr key={item.id} className={rowClass}>
       <td className={`${cellClass} font-bold`}>{item.title}</td>
       <td className={cellClass}>{item.class}</td>

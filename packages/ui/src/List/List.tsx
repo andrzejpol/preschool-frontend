@@ -1,4 +1,4 @@
-import React from "react";
+import type {ReactNode} from "react";
 
 // Klasy dla wierszy, które każda strona renderuje sama w `renderRow`.
 export const rowClass = "border-t border-preschoolLine text-sm hover:bg-preschoolMist";
@@ -6,11 +6,13 @@ export const cellClass = "px-5 py-3.5 align-middle";
 export const actionClass = "flex h-9 w-9 items-center justify-center rounded-xl text-preschoolDeep hover:bg-preschoolTint focus-visible:outline focus-visible:outline-2 focus-visible:outline-preschoolDeep";
 export const dangerActionClass = "flex h-9 w-9 items-center justify-center rounded-xl text-preschoolMuted hover:bg-preschoolDangerTint hover:text-preschoolDanger focus-visible:outline focus-visible:outline-2 focus-visible:outline-preschoolDanger";
 
-const List = ({columns, renderRow, data}: {
+type ListProps<T> = {
   columns: { header: string; accessor: string; className?: string }[];
-  renderRow: (item: any) => React.ReactNode;
-  data: any[]
-}) => {
+  renderRow: (item: T) => ReactNode;
+  data: T[];
+};
+
+const List = <T, >({columns, renderRow, data}: ListProps<T>) => {
 
   const noData = data?.length == 0;
 

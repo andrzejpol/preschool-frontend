@@ -1,9 +1,8 @@
-import React from "react";
 import {render} from "@testing-library/react";
 import Dashboard from "../Dashboard";
 
 vi.mock("../UserCard", () => ({
-  default: ({type}) => <div>Mocked UserCard: {type}</div>,
+  default: ({type}: { type: string }) => <div>Mocked UserCard: {type}</div>,
 }));
 
 vi.mock("../CountChart", () => ({

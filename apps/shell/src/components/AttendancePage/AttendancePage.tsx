@@ -77,7 +77,7 @@ const AttendancePage = () => {
   return (
     <section className="p-4 lg:p-8 lg:pt-4">
       <div className="mb-5 flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-extrabold">Attendance {value?.toLocaleDateString()}</h1>
+        <h1 className="text-2xl font-extrabold">Attendance {value instanceof Date && value.toLocaleDateString()}</h1>
         <Button className="shrink-0">Save it</Button>
       </div>
       <div className="flex flex-col items-start gap-6 lg:flex-row">
