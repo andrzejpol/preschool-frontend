@@ -9,6 +9,7 @@ import TeachersPage from "./components/TeachersPage";
 import StudentsPage from "./components/StudentsPage";
 import ParentsPage from "./components/ParentsPage";
 import EventsPage from "./components/EventsPage";
+import UsersPage from "./components/UsersPage";
 import TeacherDetailPage from "./components/TeacherDetailPage";
 import AttendancePage from "./components/AttendancePage";
 import StudentDetailPage from "./components/StudentDetailPage";
@@ -56,6 +57,9 @@ function App() {
           <Route path="parents/:id" element={<ParentDetailPage/>}/>
           <Route path="attendance" element={<AttendancePage/>}/>
           <Route path="events" element={<EventsPage/>}/>
+          <Route path="users" element={<RoleBasedRoute allowedRoles={['Admin']}>
+            <UsersPage/>
+          </RoleBasedRoute>}/>
           <Route path="messages" element={<p>Messages</p>}/>
           <Route path="not-authorized" element={<NotAuthorizedPage/>}/>
         </Route>

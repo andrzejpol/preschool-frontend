@@ -2,6 +2,12 @@
 export default {
     theme: {
         extend: {
+            keyframes: {
+                appear: {from: {opacity: "0"}, to: {opacity: "1"}},
+            },
+            animation: {
+                appear: "appear 150ms ease-out 200ms both",
+            },
             colors: {
                 preschoolPrimary: "#00B7A6",
                 preschoolPrimaryLight: "#1CF6E2",

@@ -22,9 +22,20 @@ describe("GroupsApp", () => {
     });
   });
 
-  it("shows groups from the API", async () => {
+  // Store Groups żyje przez cały plik, więc ten test musi być przed pierwszym udanym pobraniem.
+  it("says when the list cannot be loaded", async () => {
+    vi.mocked(apiClient.get).mockRejectedValue(new Error("Network Error"));
     renderApp();
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Could not load the groups");
+    expect(screen.queryByText("There is no data")).not.toBeInTheDocument();
+  });
+
+  it("shows a spinner, then groups from the API", async () => {
+    renderApp();
+    expect(screen.getByRole("status")).toHaveTextContent("Loading groups...");
     expect(await screen.findByText("Motylki")).toBeInTheDocument();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
     expect(apiClient.get).toHaveBeenCalledWith("/groups");
   });
 

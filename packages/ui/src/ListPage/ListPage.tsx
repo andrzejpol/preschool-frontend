@@ -7,28 +7,31 @@ import TableSearch from "../TableSearch";
 
 type ListPageProps = {
   title: string;
-  addLabel: string;
+  addLabel?: string;
   onAdd?: () => void;
   onSearch?: (query: string) => void;
+  paginated?: boolean;
   children: ReactNode;
 };
 
 // Wspólny układ stron z listą: tytuł, wyszukiwarka, dodawanie, tabela, stronicowanie.
-const ListPage = ({title, addLabel, onAdd, onSearch, children}: ListPageProps) => (
+const ListPage = ({title, addLabel, onAdd, onSearch, paginated = true, children}: ListPageProps) => (
   <section className="p-4 text-preschoolInk lg:p-8 lg:pt-4">
     <div className="mb-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
       <h1 className="text-2xl font-extrabold">{title}</h1>
       <div className="flex items-center gap-3">
         <TableSearch onSearch={onSearch}/>
-        <Button onClick={onAdd} className="shrink-0">
-          <FontAwesomeIcon icon={faPlus}/>
-          {addLabel}
-        </Button>
+        {addLabel && (
+          <Button onClick={onAdd} className="shrink-0">
+            <FontAwesomeIcon icon={faPlus}/>
+            {addLabel}
+          </Button>
+        )}
       </div>
     </div>
     <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-preschoolLine">
       {children}
-      <Pagination/>
+      {paginated && <Pagination/>}
     </div>
   </section>
 );

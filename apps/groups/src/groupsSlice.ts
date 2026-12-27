@@ -15,12 +15,15 @@ export type NewGroup = {
 
 type GroupsState = {
   groups: Group[];
+  // Osobno od `status`, żeby dodawanie i usuwanie nie chowało listy za spinnerem.
+  listStatus: 'loading' | 'ready' | 'failed';
   status: 'idle' | 'loading' | 'succeeded' | 'failed';
   error: unknown;
 };
 
 const initialState: GroupsState = {
   groups: [],
+  listStatus: 'loading',
   status: 'idle',
   error: null,
 };
@@ -127,13 +130,17 @@ const groupsSlice = createSlice({
       })
 
       .addCase(fetchGroupsAsync.pending, (state) => {
+        // Raz pobrana lista zostaje na ekranie podczas odświeżania.
+        if (state.listStatus !== 'ready') state.listStatus = 'loading';
         state.status = 'loading';
       })
       .addCase(fetchGroupsAsync.fulfilled, (state, action) => {
         state.status = 'succeeded';
+        state.listStatus = 'ready';
         state.groups = action.payload;
       })
       .addCase(fetchGroupsAsync.rejected, (state, action) => {
+        if (state.listStatus !== 'ready') state.listStatus = 'failed';
         state.status = 'failed';
         state.error = action.payload;
       });

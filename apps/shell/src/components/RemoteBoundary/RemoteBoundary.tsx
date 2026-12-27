@@ -1,4 +1,4 @@
-import {Button} from "@preschool/ui";
+import {Button, Spinner} from "@preschool/ui";
 import {Component, type ReactNode, Suspense} from "react";
 
 type Props = {
@@ -31,7 +31,7 @@ class RemoteBoundary extends Component<Props, { hasError: boolean }> {
       );
     }
 
-    return <Suspense fallback={<p className="p-8 text-preschoolMuted">Loading {name}...</p>}>{children}</Suspense>;
+    return <Suspense fallback={<Spinner label={`Loading ${name}...`}/>}>{children}</Suspense>;
   }
 }
 

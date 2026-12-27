@@ -9,6 +9,7 @@ import {
   faPersonBreastfeeding,
   faRightFromBracket,
   faUser,
+  faUserGear,
   type IconDefinition
 } from "@fortawesome/free-solid-svg-icons";
 import type {UserRole} from "@preschool/auth";
@@ -71,6 +72,12 @@ const menuItems: { title: string; items: MenuItem[] }[] = [
         icon: faCalendarDays,
         label: "Events",
         href: "/dashboard/events",
+        visible: ["Admin"],
+      },
+      {
+        icon: faUserGear,
+        label: "Users",
+        href: "/dashboard/users",
         visible: ["Admin"],
       },
       {

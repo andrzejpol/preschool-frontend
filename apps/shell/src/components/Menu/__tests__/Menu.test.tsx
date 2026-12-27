@@ -22,7 +22,7 @@ const shared = ["Profile", "Settings", "Logout"];
 describe("Menu Component", () => {
   it("shows every section to an admin", () => {
     expect(renderMenu("Admin")).toEqual([
-      "Home", "Teachers", "Students", "Parents", "Groups", "Attendance", "Events", "Messages", ...shared,
+      "Home", "Teachers", "Students", "Parents", "Groups", "Attendance", "Events", "Users", "Messages", ...shared,
     ]);
   });
 

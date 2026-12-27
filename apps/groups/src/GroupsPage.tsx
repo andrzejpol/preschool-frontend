@@ -6,6 +6,7 @@ import {
   List,
   ListPage,
   rowClass,
+  Spinner,
 } from "@preschool/ui";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faEye, faTrash} from "@fortawesome/free-solid-svg-icons";
@@ -35,7 +36,7 @@ const columns = [
 const GroupsPage = ({role}: { role: UserData["userRole"] }) => {
   const dispatch = useAppDispatch();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const groups = useAppSelector((state) => state.groups.groups);
+  const {groups, listStatus} = useAppSelector((state) => state.groups);
 
   useEffect(() => {
     dispatch(fetchGroupsAsync());
@@ -69,7 +70,13 @@ const GroupsPage = ({role}: { role: UserData["userRole"] }) => {
   return (
     <>
       <ListPage title="All Groups" addLabel="Add group" onAdd={() => setIsAddModalOpen(true)}>
-        <List columns={columns} renderRow={renderRow} data={groups}/>
+        {listStatus === "loading" && <Spinner label="Loading groups..."/>}
+        {listStatus === "failed" && (
+          <p role="alert" className="p-5 text-sm font-semibold text-preschoolDanger">
+            Could not load the groups. Please try again later.
+          </p>
+        )}
+        {listStatus === "ready" && <List columns={columns} renderRow={renderRow} data={groups}/>}
       </ListPage>
       {isAddModalOpen && <AddGroupModal onClose={() => setIsAddModalOpen(false)}/>}
     </>
