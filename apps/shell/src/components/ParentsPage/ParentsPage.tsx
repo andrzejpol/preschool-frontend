@@ -1,69 +1,42 @@
-import {
-  actionClass,
-  Avatar,
-  cellClass,
-  List,
-  ListPage,
-  rowClass,
-} from "@preschool/ui";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faEye} from "@fortawesome/free-solid-svg-icons";
-import {parentsData} from "../../data.ts";
-import {Link} from "react-router-dom";
-import type {Parent} from "../../slices/allParentsSlice.ts";
+import {useEffect, useState} from "react";
+import {apiClient} from "@preschool/auth";
+import PeopleList, {type LoadStatus, type Person} from "../PeopleList";
 
-const columns = [
-  {
-    header: "Info",
-    accessor: "info"
-  },
-  {
-    header: "Student Names",
-    accessor: "students",
-    className: "hidden md:table-cell"
-  },
-  {
-    header: "Phone",
-    accessor: "phone",
-    className: "hidden lg:table-cell"
-  },
-  {
-    header: "Address",
-    accessor: "address",
-    className: "hidden lg:table-cell"
-  },
-  {
-    header: "Actions",
-    accessor: "actions",
-  },
-];
+type Parent = Person & {
+  children: { id: number; firstName: string; lastName: string; age: number }[];
+};
+
+const formatAge = (age: number) => age === 1 ? "1 year old" : `${age} years old`;
+
 const ParentsPage = () => {
-  const renderRow = (item: Parent) => (
-    <tr key={item.id} className={rowClass}>
-      <td className={cellClass}>
-        <div className="flex items-center gap-3">
-          <Avatar name={item.name}/>
-          <div>
-            <h3 className="font-bold">{item.name}</h3>
-            <p className="text-xs text-preschoolMuted">{item?.email}</p>
-          </div>
-        </div>
-      </td>
-      <td className={`${cellClass} hidden md:table-cell`}>{item.students.join(", ")}</td>
-      <td className={`${cellClass} hidden lg:table-cell`}>{item.phone}</td>
-      <td className={`${cellClass} hidden lg:table-cell`}>{item.address}</td>
-      <td className={cellClass}>
-        <Link to={`/dashboard/parents/${item.id}`} aria-label="View details" title="View details" className={actionClass}>
-          <FontAwesomeIcon icon={faEye}/>
-        </Link>
-      </td>
-    </tr>
-  )
+  const [parents, setParents] = useState<Parent[]>([]);
+  const [status, setStatus] = useState<LoadStatus>("loading");
+
+  useEffect(() => {
+    apiClient.get<Parent[]>("/parents")
+      .then(({data}) => {
+        setParents(data);
+        setStatus("ready");
+      })
+      .catch(() => setStatus("failed"));
+  }, []);
 
   return (
-    <ListPage title="All Parents">
-      <List columns={columns} renderRow={renderRow} data={parentsData}/>
-    </ListPage>
+    <PeopleList title="Parents" role="Parent" people={parents} status={status}
+                searchTexts={(parent) => parent.children.map((child) => `${child.firstName} ${child.lastName}`)}>
+      {(parent) => parent.children.length === 0 ? (
+        <p className="text-sm text-preschoolMuted">No children yet</p>
+      ) : (
+        <ul aria-label="Children" className="flex flex-col gap-2">
+          {parent.children.map((child) => (
+            <li key={child.id} className="flex items-baseline justify-between gap-4 rounded-xl bg-preschoolMist px-4 py-2.5">
+              <span className="font-bold">{child.firstName} {child.lastName}</span>
+              <span className="shrink-0 text-sm text-preschoolMuted">{formatAge(child.age)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </PeopleList>
   );
 };
 

@@ -7,9 +7,6 @@ const initialState = {
   addStudentModal: {
     isOpen: false,
   },
-  addParentModal: {
-    isOpen: false,
-  },
   addOpinionModal: {
     isOpen: false,
   }

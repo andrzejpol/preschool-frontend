@@ -36,7 +36,7 @@ const forbidden = () => screen.queryByText("403 - Not Authorized");
 
 const adminPages = [
   "/dashboard/teachers",
-  "/dashboard/parents", "/dashboard/parents/1",
+  "/dashboard/parents",
   "/dashboard/groups", "/dashboard/attendance", "/dashboard/events",
   "/dashboard/users", "/dashboard/messages",
 ];

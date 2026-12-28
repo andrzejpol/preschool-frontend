@@ -12,7 +12,6 @@ import EventsPage from "./components/EventsPage";
 import UsersPage from "./components/UsersPage";
 import AttendancePage from "./components/AttendancePage";
 import StudentDetailPage from "./components/StudentDetailPage";
-import ParentDetailPage from "./components/ParentDetailPage";
 import Logout from "./components/Logout";
 import {lazy} from "react";
 import {ToastContainer} from "react-toastify";
@@ -49,10 +48,9 @@ function App() {
           <Route path="teachers" element={
             <RoleBasedRoute allowedRoles={pageRoles.teachers}><TeachersPage/></RoleBasedRoute>
           }/>
-          <Route path="parents" element={<RoleBasedRoute allowedRoles={pageRoles.parents}/>}>
-            <Route index element={<ParentsPage/>}/>
-            <Route path=":id" element={<ParentDetailPage/>}/>
-          </Route>
+          <Route path="parents" element={
+            <RoleBasedRoute allowedRoles={pageRoles.parents}><ParentsPage/></RoleBasedRoute>
+          }/>
           <Route path="groups" element={
             <RoleBasedRoute allowedRoles={pageRoles.groups}>
               <RemoteBoundary name="Groups">

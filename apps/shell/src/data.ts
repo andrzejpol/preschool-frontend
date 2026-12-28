@@ -52,50 +52,6 @@ export const studentsData = [
 
 ];
 
-export const parentsData = [
-  {
-    id: 1,
-    name: "Steven Cherry",
-    email: "steven@cherry.com",
-    students: ["Hellen Cherry", "John Cherry"],
-    phone: "34534545",
-    address: "Nowhere City, USA",
-  },
-  {
-    id: 2,
-    name: "Steven Cherry",
-    email: "steven@cherry.com",
-    students: ["Hellen Cherry", "John Cherry"],
-    phone: "34534545",
-    address: "Nowhere City, USA",
-  },
-  {
-    id: 3,
-    name: "Steven Cherry",
-    email: "steven@cherry.com",
-    students: ["Hellen Cherry", "John Cherry"],
-    phone: "34534545",
-    address: "Nowhere City, USA",
-  },
-  {
-    id: 4,
-    name: "Steven Cherry",
-    email: "steven@cherry.com",
-    students: ["Hellen Cherry", "John Cherry"],
-    phone: "34534545",
-    address: "Nowhere City, USA",
-  },
-  {
-    id: 5,
-    name: "Steven Cherry",
-    email: "steven@cherry.com",
-    students: ["Hellen Cherry", "John Cherry"],
-    phone: "34534545",
-    address: "Nowhere City, USA",
-  },
-
-];
-
 export const classesData = [
   {
     id: 1,
