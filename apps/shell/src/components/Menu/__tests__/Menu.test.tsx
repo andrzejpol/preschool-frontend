@@ -27,7 +27,7 @@ describe("Menu Component", () => {
   });
 
   it("limits the menu for teachers", () => {
-    expect(renderMenu("Teacher")).toEqual(["Home", "Students", ...shared]);
+    expect(renderMenu("Teacher")).toEqual(["Home", "Students", "Attendance", ...shared]);
   });
 
   it("limits the menu for parents", () => {

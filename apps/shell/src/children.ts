@@ -1,6 +1,6 @@
 import type {Group} from "./components/GroupsModal";
 
-// Typy zgodne z odpowiedziami backendu: ChildResponse i StudentResponse.
+// Typy zgodne z odpowiedziami backendu: ChildResponse, MyChildResponse i StudentResponse.
 export type EnrollmentStatus = "Pending" | "Approved" | "Rejected";
 
 export type Child = {
@@ -9,6 +9,11 @@ export type Child = {
   lastName: string;
   age: number;
   status: EnrollmentStatus;
+};
+
+// Dziecko widziane przez swojego rodzica, ze zgłoszonymi nieobecnościami od dziś (RRRR-MM-DD).
+export type MyChild = Child & {
+  absences: string[];
 };
 
 export type Student = {

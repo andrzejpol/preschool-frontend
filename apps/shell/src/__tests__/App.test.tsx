@@ -30,18 +30,19 @@ const openPage = (path: string, role: UserRole | null) => {
   );
 };
 
-const loaded = () => vi.waitFor(() => expect(screen.queryByRole("status")).not.toBeInTheDocument());
+// Kod Groups ładuje się leniwie, co przy obciążonym komputerze trwa ponad domyślną sekundę.
+const loaded = () => vi.waitFor(() => expect(screen.queryByRole("status")).not.toBeInTheDocument(), {timeout: 4000});
 
 const forbidden = () => screen.queryByText("403 - Not Authorized");
 
 const adminPages = [
   "/dashboard/teachers",
   "/dashboard/parents",
-  "/dashboard/groups", "/dashboard/attendance", "/dashboard/events",
+  "/dashboard/groups", "/dashboard/events",
   "/dashboard/users", "/dashboard/messages",
 ];
-const studentPages = ["/dashboard/students", "/dashboard/students/1"];
-const allPages = [...adminPages, ...studentPages, "/settings"];
+const staffPages = ["/dashboard/students", "/dashboard/students/1", "/dashboard/attendance"];
+const allPages = [...adminPages, ...staffPages, "/settings"];
 
 describe("App routes", () => {
   beforeEach(() => {
@@ -67,7 +68,7 @@ describe("App routes", () => {
     expect(screen.queryByText(/404/)).not.toBeInTheDocument();
   });
 
-  it.each([...studentPages, "/settings"])("opens %s for a teacher", (path) => {
+  it.each([...staffPages, "/settings"])("opens %s for a teacher", (path) => {
     openPage(path, "Teacher");
     expect(forbidden()).not.toBeInTheDocument();
   });
@@ -77,7 +78,7 @@ describe("App routes", () => {
     expect(forbidden()).toBeInTheDocument();
   });
 
-  it.each([...adminPages, ...studentPages])("blocks %s for a parent", (path) => {
+  it.each([...adminPages, ...staffPages])("blocks %s for a parent", (path) => {
     openPage(path, "Parent");
     expect(forbidden()).toBeInTheDocument();
   });

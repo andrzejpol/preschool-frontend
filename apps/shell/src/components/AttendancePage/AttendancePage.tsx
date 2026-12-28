@@ -1,89 +1,155 @@
-import Calendar from "react-calendar";
-import {useState} from "react";
-import {Avatar, cellClass, List, rowClass} from "@preschool/ui";
+import {useEffect, useState} from "react";
+import {Link} from "react-router-dom";
+import {toast} from "react-toastify";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faCheck, faXmark} from "@fortawesome/free-solid-svg-icons";
+import {apiClient} from "@preschool/auth";
+import {Avatar, inputClass, Spinner} from "@preschool/ui";
+import {useUserRole} from "../../store/hooks.ts";
+import {today} from "../../today.ts";
 
 type Child = {
   id: number;
-  name: string;
-  studentId: string;
-  class: string;
-  isPresent: boolean;
+  firstName: string;
+  lastName: string;
+  // null: tego dnia nikt jeszcze nie zaznaczył dziecka.
+  isPresent: boolean | null;
+  // Rodzic uprzedził, że dziecka nie będzie. Obecność i tak zaznacza nauczyciel.
+  absenceReported: boolean;
 };
 
-const columns = [
-  {
-    header: "Name",
-    accessor: "name"
-  },
-  {
-    header: "Student ID",
-    accessor: "studentId",
-    className: "hidden md:table-cell"
-  },
-  {
-    header: "Actions",
-    accessor: "actions",
-  },
+type AttendanceGroup = {
+  id: number;
+  name: string;
+  children: Child[];
+};
+
+const panelClass = "rounded-3xl bg-white p-6 ring-1 ring-preschoolLine";
+
+const options = [
+  {value: true, label: "Present", icon: faCheck, activeClass: "bg-preschoolDeep text-white"},
+  {value: false, label: "Absent", icon: faXmark, activeClass: "bg-preschoolDangerTint text-preschoolDanger ring-1 ring-inset ring-preschoolDanger"},
 ];
 
-type ValuePiece = Date | null;
-type Value = ValuePiece | [ValuePiece, ValuePiece];
+const summary = (children: Child[]) => {
+  const present = children.filter((child) => child.isPresent).length;
+  const unmarked = children.filter((child) => child.isPresent === null).length;
+  return `${present} of ${children.length} present${unmarked ? `, ${unmarked} not marked` : ""}`;
+};
 
 const AttendancePage = () => {
-  const [value, setValue] = useState<Value>(new Date());
+  const isAdmin = useUserRole() === "Admin";
+  const [date, setDate] = useState(today);
+  // Wynik pamięta swój dzień, więc spóźniona odpowiedź nie podmieni innej daty.
+  const [loaded, setLoaded] = useState<{ date: string; groups: AttendanceGroup[] } | null>(null);
+  const [failedDate, setFailedDate] = useState("");
+  const [savingIds, setSavingIds] = useState<number[]>([]);
 
-  const [children, setChildren] = useState<Child[]>([
-    {id: 1, studentId: "123", name: 'John Doe', class: "Older", isPresent: false},
-    {id: 2, studentId: "1233", name: 'Jane Smith', class: "Younger", isPresent: false},
-    {id: 3, studentId: "1234", name: 'Sam Green', class: "Older", isPresent: false},
-  ]);
+  useEffect(() => {
+    let isCurrent = true;
+    apiClient.get<AttendanceGroup[]>(`/attendance/${date}`)
+      .then(({data}) => {
+        if (!isCurrent) return;
+        setLoaded({date, groups: data});
+        setFailedDate("");
+      })
+      .catch(() => {
+        if (isCurrent) setFailedDate(date);
+      });
+    return () => {
+      isCurrent = false;
+    };
+  }, [date]);
 
-  const toggleAttendance = (id: number) => {
-    setChildren(prevChildren =>
-      prevChildren.map(child =>
-        child.id === id ? {...child, isPresent: !child.isPresent} : child
-      )
+  const groups = loaded?.date === date ? loaded.groups : null;
+  const hasFailed = !groups && failedDate === date;
+
+  const mark = async (child: Child, isPresent: boolean) => {
+    setSavingIds((current) => [...current, child.id]);
+    try {
+      await apiClient.put(`/attendance/${date}`, [{childId: child.id, isPresent}]);
+      // Dziecko może być w kilku grupach, a obecność ma jedną.
+      setLoaded((current) => current?.date !== date ? current : {
+        date,
+        groups: current.groups.map((group) => ({
+          ...group,
+          children: group.children.map((item) => item.id === child.id ? {...item, isPresent} : item),
+        })),
+      });
+    } catch {
+      toast.error(`Could not save the attendance of ${child.firstName} ${child.lastName}.`);
+    } finally {
+      setSavingIds((current) => current.filter((id) => id !== child.id));
+    }
+  };
+
+  const renderChild = (child: Child) => {
+    const name = `${child.firstName} ${child.lastName}`;
+
+    return (
+      <li key={child.id} className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3">
+          <Avatar name={name}/>
+          <div>
+            <p className="font-bold">{name}</p>
+            {child.absenceReported && <p className="text-sm font-semibold text-preschoolDanger">Parent reported absence</p>}
+          </div>
+        </div>
+        <div role="group" aria-label={`Attendance of ${name}`} className="flex shrink-0 gap-2">
+          {options.map(({value, label, icon, activeClass}) => (
+            <button key={label} type="button" aria-pressed={child.isPresent === value}
+                    disabled={savingIds.includes(child.id)} onClick={() => mark(child, value)}
+                    className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-preschoolDeep sm:w-28 ${
+                      child.isPresent === value
+                        ? activeClass
+                        : "text-preschoolMuted ring-1 ring-inset ring-preschoolLine hover:bg-preschoolMist"
+                    }`}>
+              <FontAwesomeIcon icon={icon}/>
+              {label}
+            </button>
+          ))}
+        </div>
+      </li>
     );
   };
 
-  const renderRow = (item: Child) => (
-    <tr key={item.id} className={rowClass}>
-      <td className={cellClass}>
-        <div className="flex items-center gap-3">
-          <Avatar name={item.name}/>
-          <div>
-            <h3 className="font-bold">{item.name}</h3>
-            <p className="text-xs text-preschoolMuted">{item.class}</p>
-          </div>
-        </div>
-      </td>
-      <td className={`${cellClass} hidden md:table-cell`}>{item.studentId}</td>
-      <td className={cellClass}>
-        <button type="button" onClick={() => toggleAttendance(item.id)}
-                className={`flex w-28 items-center justify-center gap-2 rounded-xl px-3 py-2 font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-preschoolDeep ${
-                  item.isPresent
-                    ? "bg-preschoolDeep text-white"
-                    : "text-preschoolMuted ring-1 ring-inset ring-preschoolLine hover:bg-preschoolMist"
-                }`}>
-          <FontAwesomeIcon icon={item.isPresent ? faCheck : faXmark}/>
-          {item.isPresent ? "Present" : "Absent"}
-        </button>
-      </td>
-    </tr>
-  );
-
   return (
-    <section className="p-4 lg:p-8 lg:pt-4">
-      <h1 className="mb-5 text-2xl font-extrabold">Attendance {value instanceof Date && value.toLocaleDateString()}</h1>
-      <div className="flex flex-col items-start gap-6 lg:flex-row">
-        <div className="order-2 w-full overflow-hidden rounded-2xl bg-white ring-1 ring-preschoolLine lg:order-1 lg:flex-1">
-          <List columns={columns} renderRow={renderRow} data={children}/>
-        </div>
-        <div className="order-1 w-full rounded-2xl bg-white p-5 ring-1 ring-preschoolLine lg:order-2 lg:w-80">
-          <Calendar onChange={setValue} value={value} locale="en"/>
-        </div>
+    <section className="max-w-4xl p-4 lg:p-8 lg:pt-4">
+      <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="text-2xl font-extrabold">Attendance</h1>
+        <label className="flex items-center gap-3 text-sm font-bold">
+          Day
+          <input type="date" value={date} max={today()} className={`${inputClass} max-w-44`}
+                 onChange={(e) => e.target.value && e.target.value <= today() && setDate(e.target.value)}/>
+        </label>
+      </div>
+
+      {!groups && !hasFailed && <div className={panelClass}><Spinner label="Loading attendance..."/></div>}
+      {hasFailed && (
+        <p role="alert" className={`${panelClass} text-sm font-semibold text-preschoolDanger`}>
+          Could not load the attendance. Please try again later.
+        </p>
+      )}
+      {groups?.length === 0 && (
+        <p className={`${panelClass} text-preschoolMuted`}>
+          {isAdmin
+            ? <>There are no groups yet. Add the first one in <Link to="/dashboard/groups" className="font-bold text-preschoolDeep underline">Groups</Link>.</>
+            : "You have no groups yet. Ask an admin to assign you one."}
+        </p>
+      )}
+
+      <div className="flex flex-col gap-6">
+        {groups?.map((group) => (
+          <section key={group.id} aria-labelledby={`group-${group.id}`} className={panelClass}>
+            <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4">
+              <h2 id={`group-${group.id}`} className="text-lg font-extrabold">{group.name}</h2>
+              {group.children.length > 0 && <p className="text-sm text-preschoolMuted">{summary(group.children)}</p>}
+            </div>
+            {group.children.length === 0
+              ? <p className="text-sm text-preschoolMuted">No children in this group yet.</p>
+              : <ul className="divide-y divide-preschoolLine">{group.children.map(renderChild)}</ul>}
+          </section>
+        ))}
       </div>
     </section>
   );

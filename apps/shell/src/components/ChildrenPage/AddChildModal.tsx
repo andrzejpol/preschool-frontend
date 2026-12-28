@@ -4,15 +4,13 @@ import {yupResolver} from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import {apiClient} from "@preschool/auth";
 import {Button, Field, inputClass, Modal} from "@preschool/ui";
-import type {Child} from "../../children.ts";
+import type {MyChild} from "../../children.ts";
+import {today} from "../../today.ts";
 
 type AddChildModalProps = {
-  onAdded: (child: Child) => void;
+  onAdded: (child: MyChild) => void;
   onClose: () => void;
 };
-
-// Format "en-CA" to RRRR-MM-DD, czyli taki, jakiego używa <input type="date">.
-const today = () => new Date().toLocaleDateString("en-CA");
 
 const schema = yup.object({
   firstName: yup.string().trim().required("First name is required").max(50, "Use up to 50 characters"),
@@ -31,7 +29,7 @@ const AddChildModal = ({onAdded, onClose}: AddChildModalProps) => {
   const onSubmit = async (values: yup.InferType<typeof schema>) => {
     setFailed(false);
     try {
-      const {data} = await apiClient.post<Child>("/children", values);
+      const {data} = await apiClient.post<MyChild>("/children", values);
       onAdded(data);
     } catch {
       setFailed(true);
