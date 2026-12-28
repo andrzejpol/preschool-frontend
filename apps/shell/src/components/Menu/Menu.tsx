@@ -1,4 +1,5 @@
-import {Link, NavLink} from "react-router-dom";
+import {useEffect} from "react";
+import {Link, NavLink, useLocation} from "react-router-dom";
 import Wordmark from "../Wordmark";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {
@@ -13,7 +14,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import type {UserRole} from "@preschool/auth";
 import {pageRoles} from "../../pageRoles.ts";
-import {useUserRole} from "../../store/hooks.ts";
+import {useAppSelector, useRefreshUnreadMessages, useUserRole} from "../../store/hooks.ts";
 
 type MenuItem = {
   icon: IconDefinition;
@@ -102,6 +103,15 @@ const menuItems: { title: string; items: MenuItem[] }[] = [
 ]
 const Menu = () => {
   const role = useUserRole();
+  const {pathname} = useLocation();
+  const unreadMessages = useAppSelector((state) => state.unreadMessages);
+  const refreshUnreadMessages = useRefreshUnreadMessages();
+  const hasMessages = pageRoles.messages.some((allowed) => allowed === role);
+
+  // Odświeżamy licznik przy każdej zmianie strony.
+  useEffect(() => {
+    if (hasMessages) refreshUnreadMessages();
+  }, [hasMessages, pathname, refreshUnreadMessages]);
 
   return (
     <>
@@ -117,7 +127,7 @@ const Menu = () => {
             {menuItem.items.filter((item) => role && item.visible.includes(role)).map((item) => (
               <NavLink to={item.href} end={item.href === "/dashboard"} key={item.label} title={item.label}
                        className={({isActive}) =>
-                         `flex items-center justify-center gap-3 rounded-xl px-3 py-2.5 font-semibold transition-colors lg:justify-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-preschoolDeep ${
+                         `relative flex items-center justify-center gap-3 rounded-xl px-3 py-2.5 font-semibold transition-colors lg:justify-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-preschoolDeep ${
                            isActive
                              ? "bg-preschoolTint text-preschoolDeep"
                              : "text-preschoolMuted hover:bg-preschoolMist hover:text-preschoolInk"
@@ -125,6 +135,11 @@ const Menu = () => {
               >
                 <FontAwesomeIcon icon={item.icon} fixedWidth className="text-base"/>
                 <span className="sr-only lg:not-sr-only">{item.label}</span>
+                {item.href === "/dashboard/messages" && unreadMessages > 0 && (
+                  <span className="absolute right-0.5 top-0.5 rounded-full bg-preschoolDeep px-1.5 py-0.5 text-[11px] font-bold leading-none text-white lg:static lg:ml-auto lg:px-2 lg:py-1">
+                    {unreadMessages > 99 ? "99+" : unreadMessages}<span className="sr-only"> unread</span>
+                  </span>
+                )}
               </NavLink>
             ))}
           </div>

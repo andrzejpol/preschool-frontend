@@ -6,14 +6,15 @@ Monorepo (npm workspaces) przygotowane pod mikrofrontendy.
 |---|---|---|
 | `apps/shell` | `@preschool/shell` | aplikacja: routing, layout, logowanie i pozostałe domeny (port 5173) |
 | `apps/groups` | `@preschool/groups` | mikrofrontend Groups, ładowany przez shell w przeglądarce (port 5174) |
+| `apps/messages` | `@preschool/messages` | mikrofrontend Messages: rozmowy rodziców z nauczycielami (port 5175) |
 | `packages/ui` | `@preschool/ui` | wspólne komponenty: `List`, `ListPage`, `TableSearch`, `ConfirmationPopup` |
 | `packages/auth` | `@preschool/auth` | `apiClient`, logowanie i token, dane użytkownika (slice) |
 
 Pakiety z `packages/` nie mają własnego builda: Vite kompiluje ich kod źródłowy razem z aplikacją.
 
-Shell pobiera Groups spod adresu `VITE_GROUPS_URL` (domyślnie `http://localhost:5174`), ustalanego podczas builda shella.
+Shell pobiera mikrofrontendy spod adresów `VITE_GROUPS_URL` (domyślnie `http://localhost:5174`) i `VITE_MESSAGES_URL` (domyślnie `http://localhost:5175`), ustalanych podczas builda shella.
 
-Komendy uruchamiaj z katalogu głównego: `npm install`, `npm run dev` (shell i Groups razem), `npm test`, `npm run lint`, `npm run build`.
+Komendy uruchamiaj z katalogu głównego: `npm install`, `npm run dev` (shell i mikrofrontendy razem), `npm test`, `npm run lint`, `npm run build`.
 
 # React + TypeScript + Vite
 

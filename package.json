@@ -8,9 +8,9 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "concurrently -k -n shell,groups \"npm run dev -w @preschool/shell\" \"npm run dev -w @preschool/groups\"",
-    "build": "npm run build -w @preschool/groups && npm run build -w @preschool/shell",
-    "preview": "concurrently -k -n shell,groups \"npm run preview -w @preschool/shell\" \"npm run preview -w @preschool/groups\"",
+    "dev": "concurrently -k -n shell,groups,messages \"npm run dev -w @preschool/shell\" \"npm run dev -w @preschool/groups\" \"npm run dev -w @preschool/messages\"",
+    "build": "npm run build -w @preschool/groups && npm run build -w @preschool/messages && npm run build -w @preschool/shell",
+    "preview": "concurrently -k -n shell,groups,messages \"npm run preview -w @preschool/shell\" \"npm run preview -w @preschool/groups\" \"npm run preview -w @preschool/messages\"",
     "lint": "eslint .",
     "test": "vitest"
   },

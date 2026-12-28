@@ -2,11 +2,11 @@ import {render, screen} from "@testing-library/react";
 import {Provider} from "react-redux";
 import {MemoryRouter, Route, Routes} from "react-router-dom";
 import configureStore from "redux-mock-store";
-import type {UserRole} from "@preschool/auth";
+import {apiClient, type UserRole} from "@preschool/auth";
 import DashboardLayout from "../DashboardLayout";
 
 const renderLayout = (userRole: UserRole) => render(
-  <Provider store={configureStore([])({userData: {userFirstName: "Anna", userRole}})}>
+  <Provider store={configureStore([])({userData: {userFirstName: "Anna", userRole}, unreadMessages: 0})}>
     <MemoryRouter initialEntries={["/dashboard/teachers"]}>
       <Routes>
         <Route path="/dashboard" element={<DashboardLayout/>}>
@@ -18,6 +18,12 @@ const renderLayout = (userRole: UserRole) => render(
 );
 
 describe("DashboardLayout", () => {
+  beforeEach(() => {
+    vi.spyOn(apiClient, "get").mockResolvedValue({data: {count: 0}});
+  });
+
+  afterEach(() => vi.restoreAllMocks());
+
   it("shows the page to users with a role", () => {
     renderLayout("Parent");
     expect(screen.getByText("Teachers list")).toBeInTheDocument();

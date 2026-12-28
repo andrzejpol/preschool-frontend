@@ -5,8 +5,9 @@ import {render, screen} from "@testing-library/react";
 import {Provider} from "react-redux";
 import {MemoryRouter} from "react-router-dom";
 import {apiClient, type UserRole} from "@preschool/auth";
-// App ładuje Groups leniwie. Wczytanie modułu już tutaj nie zużywa limitu czasu pierwszego testu, który go otwiera.
+// App ładuje mikrofrontendy leniwie. Wczytanie ich już tutaj nie zużywa limitu czasu pierwszego testu, który je otwiera.
 import "groups/GroupsApp";
+import "messages/MessagesApp";
 import App from "../App";
 import store from "../store/store";
 
@@ -40,9 +41,10 @@ const adminPages = [
   "/dashboard/teachers",
   "/dashboard/parents",
   "/dashboard/groups", "/dashboard/events",
-  "/dashboard/users", "/dashboard/messages",
+  "/dashboard/users",
 ];
 const staffPages = ["/dashboard/students", "/dashboard/students/1", "/dashboard/attendance"];
+const messagesPage = "/dashboard/messages";
 const allPages = [...adminPages, ...staffPages, "/settings"];
 
 describe("App routes", () => {
@@ -60,6 +62,16 @@ describe("App routes", () => {
   });
 
   afterEach(() => vi.restoreAllMocks());
+
+  it.each<UserRole>(["Teacher", "Parent"])("opens messages for the role %s", async (role) => {
+    openPage(messagesPage, role);
+    expect(await screen.findByText(/There are no conversations yet/)).toBeInTheDocument();
+  });
+
+  it("blocks messages for an admin", () => {
+    openPage(messagesPage, "Admin");
+    expect(forbidden()).toBeInTheDocument();
+  });
 
   it.each(allPages)("opens %s for an admin", async (path) => {
     openPage(path, "Admin");

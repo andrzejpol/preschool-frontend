@@ -5,8 +5,10 @@ import {loadEnv} from 'vite'
 import {defineConfig} from 'vitest/config'
 
 export default defineConfig(({mode}) => {
-  // Adres, pod którym działa mikrofrontend Groups.
-  const groupsUrl = loadEnv(mode, process.cwd()).VITE_GROUPS_URL ?? 'http://localhost:5174';
+  // Adresy, pod którymi działają mikrofrontendy.
+  const env = loadEnv(mode, process.cwd());
+  const groupsUrl = env.VITE_GROUPS_URL ?? 'http://localhost:5174';
+  const messagesUrl = env.VITE_MESSAGES_URL ?? 'http://localhost:5175';
 
   return {
     plugins: [
@@ -18,6 +20,11 @@ export default defineConfig(({mode}) => {
             type: 'module',
             name: 'groups',
             entry: `${groupsUrl}/remoteEntry.js`,
+          },
+          messages: {
+            type: 'module',
+            name: 'messages',
+            entry: `${messagesUrl}/remoteEntry.js`,
           },
         },
         // Jedna kopia dla shella i remote'ów. Dwa Reacty zepsułyby hooki,
@@ -44,9 +51,10 @@ export default defineConfig(({mode}) => {
       globals: true,
       environment: 'jsdom',
       setupFiles: './src/setupTests.js',
-      // W testach nie ma serwera Groups, więc import prowadzi wprost do kodu.
+      // W testach nie ma serwerów mikrofrontendów, więc importy prowadzą wprost do kodu.
       alias: {
         'groups/GroupsApp': fileURLToPath(new URL('../groups/src/GroupsApp.tsx', import.meta.url)),
+        'messages/MessagesApp': fileURLToPath(new URL('../messages/src/MessagesApp.tsx', import.meta.url)),
       },
     },
   };

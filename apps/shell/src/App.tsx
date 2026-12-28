@@ -22,13 +22,16 @@ import RoleBasedRoute from "./components/RoleBasedRoute";
 import NotAuthorizedPage from "./components/NonAuthorizedPage";
 import RemoteBoundary from "./components/RemoteBoundary";
 import {pageRoles} from "./pageRoles.ts";
-import {useUserRole} from "./store/hooks.ts";
+import {useAppSelector, useRefreshUnreadMessages, useUserRole} from "./store/hooks.ts";
 
-// Kod Groups jest pobierany z jego własnego serwera dopiero po wejściu na tę stronę.
+// Kod mikrofrontendu jest pobierany z jego własnego serwera dopiero po wejściu na daną stronę.
 const GroupsApp = lazy(() => import("groups/GroupsApp"));
+const MessagesApp = lazy(() => import("messages/MessagesApp"));
 
 function App() {
   const role = useUserRole();
+  const userId = useAppSelector((state) => state.userData.userId);
+  const refreshUnreadMessages = useRefreshUnreadMessages();
 
   return (
     <>
@@ -70,7 +73,11 @@ function App() {
             <RoleBasedRoute allowedRoles={pageRoles.users}><UsersPage/></RoleBasedRoute>
           }/>
           <Route path="messages" element={
-            <RoleBasedRoute allowedRoles={pageRoles.messages}><p>Messages</p></RoleBasedRoute>
+            <RoleBasedRoute allowedRoles={pageRoles.messages}>
+              <RemoteBoundary name="Messages">
+                <MessagesApp userId={userId} onUnreadChange={refreshUnreadMessages}/>
+              </RemoteBoundary>
+            </RoleBasedRoute>
           }/>
           <Route path="not-authorized" element={<NotAuthorizedPage/>}/>
         </Route>
