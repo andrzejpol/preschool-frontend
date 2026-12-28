@@ -1,6 +1,6 @@
 import Calendar from "react-calendar";
 import {useState} from "react";
-import {Avatar, Button, cellClass, List, rowClass} from "@preschool/ui";
+import {Avatar, cellClass, List, rowClass} from "@preschool/ui";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faCheck, faXmark} from "@fortawesome/free-solid-svg-icons";
 
@@ -76,10 +76,7 @@ const AttendancePage = () => {
 
   return (
     <section className="p-4 lg:p-8 lg:pt-4">
-      <div className="mb-5 flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-extrabold">Attendance {value instanceof Date && value.toLocaleDateString()}</h1>
-        <Button className="shrink-0">Save it</Button>
-      </div>
+      <h1 className="mb-5 text-2xl font-extrabold">Attendance {value instanceof Date && value.toLocaleDateString()}</h1>
       <div className="flex flex-col items-start gap-6 lg:flex-row">
         <div className="order-2 w-full overflow-hidden rounded-2xl bg-white ring-1 ring-preschoolLine lg:order-1 lg:flex-1">
           <List columns={columns} renderRow={renderRow} data={children}/>

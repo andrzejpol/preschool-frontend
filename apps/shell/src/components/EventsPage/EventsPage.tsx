@@ -1,16 +1,13 @@
 import {
   cellClass,
-  dangerActionClass,
   List,
   ListPage,
   rowClass,
 } from "@preschool/ui";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faTrash} from "@fortawesome/free-solid-svg-icons";
 import {eventsData} from "../../data.ts";
 import type {SchoolEvent} from "../../slices/eventsSlice.ts";
 import {closeModal, openModal} from "../../slices/modalsSlice.ts";
-import {useAppDispatch, useAppSelector, useUserRole} from "../../store/hooks.ts";
+import {useAppDispatch, useAppSelector} from "../../store/hooks.ts";
 import AddEventModal from "../AddEventModal";
 
 const columns = [
@@ -37,13 +34,8 @@ const columns = [
     accessor: "endTime",
     className: "hidden md:table-cell"
   },
-  {
-    header: "Actions",
-    accessor: "actions",
-  },
 ];
 const EventsPage = () => {
-  const role = useUserRole();
   const dispatch = useAppDispatch();
   const isAddEventModalOpen = useAppSelector((state) => state.modals.addEventModal.isOpen);
 
@@ -54,15 +46,6 @@ const EventsPage = () => {
       <td className={`${cellClass} hidden md:table-cell`}>{item.date}</td>
       <td className={`${cellClass} hidden md:table-cell`}>{item.startTime}</td>
       <td className={`${cellClass} hidden md:table-cell`}>{item.endTime}</td>
-      <td className={cellClass}>
-        <div className="flex items-center gap-1">
-          {role === "Admin" && (
-            <button type="button" aria-label="Delete" title="Delete" className={dangerActionClass}>
-              <FontAwesomeIcon icon={faTrash}/>
-            </button>
-          )}
-        </div>
-      </td>
     </tr>
   )
 

@@ -2,16 +2,14 @@ import {
   actionClass,
   Avatar,
   cellClass,
-  dangerActionClass,
   List,
   ListPage,
   rowClass,
 } from "@preschool/ui";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faEye, faTrash} from "@fortawesome/free-solid-svg-icons";
+import {faEye} from "@fortawesome/free-solid-svg-icons";
 import {parentsData} from "../../data.ts";
 import {Link} from "react-router-dom";
-import {useUserRole} from "../../store/hooks.ts";
 import type {Parent} from "../../slices/allParentsSlice.ts";
 
 const columns = [
@@ -40,7 +38,6 @@ const columns = [
   },
 ];
 const ParentsPage = () => {
-  const role = useUserRole();
   const renderRow = (item: Parent) => (
     <tr key={item.id} className={rowClass}>
       <td className={cellClass}>
@@ -56,22 +53,15 @@ const ParentsPage = () => {
       <td className={`${cellClass} hidden lg:table-cell`}>{item.phone}</td>
       <td className={`${cellClass} hidden lg:table-cell`}>{item.address}</td>
       <td className={cellClass}>
-        <div className="flex items-center gap-1">
-          <Link to={`/dashboard/parents/${item.id}`} aria-label="View details" title="View details" className={actionClass}>
-            <FontAwesomeIcon icon={faEye}/>
-          </Link>
-          {role === "Admin" && (
-            <button type="button" aria-label="Delete" title="Delete" className={dangerActionClass}>
-              <FontAwesomeIcon icon={faTrash}/>
-            </button>
-          )}
-        </div>
+        <Link to={`/dashboard/parents/${item.id}`} aria-label="View details" title="View details" className={actionClass}>
+          <FontAwesomeIcon icon={faEye}/>
+        </Link>
       </td>
     </tr>
   )
 
   return (
-    <ListPage title="All Parents" addLabel="Add parent">
+    <ListPage title="All Parents">
       <List columns={columns} renderRow={renderRow} data={parentsData}/>
     </ListPage>
   );

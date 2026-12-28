@@ -44,7 +44,6 @@ describe("EventsPage Component", () => {
     expect(screen.getByText("Date")).toBeInTheDocument();
     expect(screen.getByText("Start time")).toBeInTheDocument();
     expect(screen.getByText("End time")).toBeInTheDocument();
-    expect(screen.getByText("Actions")).toBeInTheDocument();
   });
 
   it("renders the List component with data", () => {

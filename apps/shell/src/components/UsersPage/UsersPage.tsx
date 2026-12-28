@@ -95,7 +95,7 @@ const UsersPage = () => {
   };
 
   return (
-    <ListPage title="Users" onSearch={setSearchQuery} paginated={false}>
+    <ListPage title="Users" onSearch={setSearchQuery}>
       {status === "loading" && <Spinner label="Loading users..."/>}
       {status === "failed" && (
         <p role="alert" className="p-5 text-sm font-semibold text-preschoolDanger">

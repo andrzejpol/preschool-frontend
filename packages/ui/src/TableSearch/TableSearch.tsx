@@ -2,13 +2,13 @@ import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faMagnifyingGlass} from "@fortawesome/free-solid-svg-icons";
 import {type ChangeEvent, useState} from "react";
 
-const TableSearch = ({onSearch}: { onSearch?: (query: string) => void }) => {
+const TableSearch = ({onSearch}: { onSearch: (query: string) => void }) => {
   const [inputValue, setInputValue] = useState("");
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const query = e.target.value;
     setInputValue(query);
-    onSearch?.(query);
+    onSearch(query);
   };
 
   return (

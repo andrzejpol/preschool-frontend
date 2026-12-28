@@ -6,7 +6,7 @@ Monorepo (npm workspaces) przygotowane pod mikrofrontendy.
 |---|---|---|
 | `apps/shell` | `@preschool/shell` | aplikacja: routing, layout, logowanie i pozostałe domeny (port 5173) |
 | `apps/groups` | `@preschool/groups` | mikrofrontend Groups, ładowany przez shell w przeglądarce (port 5174) |
-| `packages/ui` | `@preschool/ui` | wspólne komponenty: `List`, `Pagination`, `TableSearch`, `ConfirmationPopup` |
+| `packages/ui` | `@preschool/ui` | wspólne komponenty: `List`, `ListPage`, `TableSearch`, `ConfirmationPopup` |
 | `packages/auth` | `@preschool/auth` | `apiClient`, logowanie i token, dane użytkownika (slice) |
 
 Pakiety z `packages/` nie mają własnego builda: Vite kompiluje ich kod źródłowy razem z aplikacją.

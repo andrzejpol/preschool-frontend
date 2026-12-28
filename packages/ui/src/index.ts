@@ -6,6 +6,5 @@ export {default as List} from "./List";
 export {actionClass, cellClass, dangerActionClass, rowClass} from "./List/List.tsx";
 export {default as ListPage} from "./ListPage/ListPage.tsx";
 export {default as Modal} from "./Modal/Modal.tsx";
-export {default as Pagination} from "./Pagination";
 export {default as Spinner} from "./Spinner/Spinner.tsx";
 export {default as TableSearch} from "./TableSearch";
