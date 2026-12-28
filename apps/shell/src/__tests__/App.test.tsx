@@ -96,6 +96,20 @@ describe("App routes", () => {
     expect(screen.queryByRole("heading", {name: "My children"})).not.toBeInTheDocument();
   });
 
+  it("shows the public page at / and leads to the right place", () => {
+    const link = (name: string) => screen.queryByRole("link", {name});
+    const {unmount} = openPage("/", null);
+    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Staying home today?");
+    expect(link("Log in")).toHaveAttribute("href", "/login");
+    expect(link("Create an account")).toHaveAttribute("href", "/register");
+    unmount();
+
+    openPage("/", "Parent");
+    expect(link("Go to your home page")).toHaveAttribute("href", "/dashboard");
+    expect(link("Log in")).not.toBeInTheDocument();
+    expect(link("Create an account")).not.toBeInTheDocument();
+  });
+
   it("opens /settings for a parent", () => {
     openPage("/settings", "Parent");
     expect(forbidden()).not.toBeInTheDocument();

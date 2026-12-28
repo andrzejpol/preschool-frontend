@@ -2,6 +2,7 @@ import {Route, Routes} from "react-router-dom";
 import DashboardLayout from "./components/DashboardLayout";
 import Dashboard from "./components/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
+import HomePage from "./components/HomePage";
 import Login from "./components/Login";
 import Register from "./components/Register";
 import NotFoundPage from "./components/NotFoundPage";
@@ -34,6 +35,7 @@ function App() {
       <GlobalLoader/>
       <Notifications/>
       <Routes>
+        <Route path="/" element={<HomePage/>}/>
         <Route path="/dashboard" element={
           <ProtectedRoute>
             <DashboardLayout/>
