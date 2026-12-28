@@ -1,10 +1,9 @@
 import {fireEvent, render, screen, waitFor, within} from "@testing-library/react";
-import {toast} from "react-toastify";
 import {apiClient} from "@preschool/auth";
-import {today} from "../../../today.ts";
+import {today} from "../../../dates.ts";
 import ChildrenPage from "../ChildrenPage";
 
-const ola = {id: 1, firstName: "Ola", lastName: "Lis", age: 4, status: "Approved", absences: ["2998-05-04"]};
+const ola = {id: 1, firstName: "Ola", lastName: "Lis", age: 4, status: "Approved", absences: ["2998-05-04", "2998-05-05", "2998-05-06"]};
 const kuba = {id: 2, firstName: "Kuba", lastName: "Lis", age: 1, status: "Pending", absences: []};
 
 const fill = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), {target: {value}});
@@ -62,54 +61,73 @@ describe("ChildrenPage", () => {
   });
 
   const openAbsenceForm = async () => fireEvent.click(await screen.findByRole("button", {name: "Report absence of Ola"}));
-  const report = () => fireEvent.click(screen.getByRole("button", {name: "Report"}));
-  const reportedDays = () => within(screen.getByRole("list", {name: "Reported absences of Ola"}))
-    .getAllByRole("listitem").map((item) => item.querySelector("span")!.textContent);
+  const submit = (name: string) => fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", {name}));
+  const chooseDays = (from: string, to: string) => {
+    fill("First day", from);
+    fill("Last day", to);
+  };
+  // Same liczby dni i miesiące, bo przecinek po dniu tygodnia zależy od wersji Node.
+  const reported = () => within(screen.getByRole("list", {name: "Reported absences of Ola"}))
+    .getAllByRole("listitem").map((item) => item.querySelector("span")!.textContent!.match(/\d+ [A-Z][a-z]+/g)!.join("-"));
 
-  it("reports an absence", async () => {
+  it("reports several days at once and joins them with the neighbouring ones", async () => {
     const put = vi.spyOn(apiClient, "put").mockResolvedValue({});
     render(<ChildrenPage/>);
     await openAbsenceForm();
-    expect(screen.getByLabelText("Day")).toHaveValue(today());
-    fill("Day", "2998-01-02");
-    report();
+    expect(screen.getByLabelText("First day")).toHaveValue(today());
+    expect(screen.getByLabelText("Last day")).toHaveValue(today());
+    chooseDays("2998-04-30", "2998-05-04");
+    submit("Report");
 
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
-    expect(put).toHaveBeenCalledWith("/children/1/absences/2998-01-02");
-    expect(reportedDays()).toEqual([expect.stringContaining("2 January 2998"), expect.stringContaining("4 May 2998")]);
+    expect(put).toHaveBeenCalledWith("/children/1/absences", {from: "2998-04-30", to: "2998-05-04"});
+    expect(reported()).toEqual(["30 Apr-6 May"]);
   });
 
-  it("refuses a past or an already reported day and shows a failure", async () => {
+  it("refuses wrong days and shows a failure", async () => {
     const put = vi.spyOn(apiClient, "put").mockRejectedValue(new Error("Network Error"));
     render(<ChildrenPage/>);
     await openAbsenceForm();
 
-    fill("Day", "2020-01-01");
-    report();
-    expect(screen.getByText("Choose today or a later day")).toBeInTheDocument();
-    fill("Day", "2998-05-04");
-    report();
-    expect(screen.getByText("You have already reported this day")).toBeInTheDocument();
+    for (const [from, to, message] of [
+      ["", "2998-01-01", "Choose both days"],
+      ["2998-01-02", "2998-01-01", "The last day cannot be before the first one"],
+      ["2020-01-01", "2998-01-01", "Choose today or a later day"],
+      ["2998-01-01", "2998-03-04", "Report up to 62 days at once"],
+      ["2998-05-04", "2998-05-05", "You have already reported these days"],
+    ]) {
+      chooseDays(from, to);
+      submit("Report");
+      expect(screen.getByRole("alert")).toHaveTextContent(message);
+    }
     expect(put).not.toHaveBeenCalled();
 
-    fill("Day", "2998-05-05");
-    report();
-    expect(await screen.findByText(/Could not report the absence/)).toBeInTheDocument();
-    expect(reportedDays()).toHaveLength(1);
+    chooseDays("2998-05-06", "2998-05-07");
+    submit("Report");
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Could not save the change"));
+    expect(reported()).toEqual(["4 May-6 May"]);
   });
 
-  it("withdraws an absence, and keeps it when that fails", async () => {
-    const remove = vi.spyOn(apiClient, "delete").mockRejectedValueOnce(new Error("Network Error")).mockResolvedValue({});
-    const error = vi.spyOn(toast, "error").mockReturnValue(1);
+  it("withdraws the whole period or a part of it", async () => {
+    const remove = vi.spyOn(apiClient, "delete").mockResolvedValue({});
     render(<ChildrenPage/>);
-    const withdraw = await screen.findByRole("button", {name: /Withdraw absence of Ola on .*4 May 2998/});
+    const openWithdrawal = async () => fireEvent.click((await screen.findAllByRole("button", {name: /Withdraw absence of Ola/}))[0]);
 
-    fireEvent.click(withdraw);
-    await waitFor(() => expect(error).toHaveBeenCalled());
-    await waitFor(() => expect(withdraw).toBeEnabled());
-    fireEvent.click(withdraw);
-    await waitFor(() => expect(withdraw).not.toBeInTheDocument());
-    expect(remove).toHaveBeenCalledWith("/children/1/absences/2998-05-04");
+    await openWithdrawal();
+    chooseDays("2998-05-05", "2998-05-07");
+    submit("Withdraw");
+    expect(screen.getByRole("alert")).toHaveTextContent("Choose days within");
+    expect(remove).not.toHaveBeenCalled();
+
+    chooseDays("2998-05-05", "2998-05-05");
+    submit("Withdraw");
+    await waitFor(() => expect(reported()).toEqual(["4 May", "6 May"]));
+    expect(remove).toHaveBeenCalledWith("/children/1/absences", {params: {from: "2998-05-05", to: "2998-05-05"}});
+
+    // Okno od razu proponuje cały okres.
+    await openWithdrawal();
+    submit("Withdraw");
+    await waitFor(() => expect(reported()).toEqual(["6 May"]));
   });
 
   it("does not offer reporting for a child who is not accepted", async () => {

@@ -5,7 +5,7 @@ import * as yup from "yup";
 import {apiClient} from "@preschool/auth";
 import {Button, Field, inputClass, Modal} from "@preschool/ui";
 import type {MyChild} from "../../children.ts";
-import {today} from "../../today.ts";
+import {today} from "../../dates.ts";
 
 type AddChildModalProps = {
   onAdded: (child: MyChild) => void;

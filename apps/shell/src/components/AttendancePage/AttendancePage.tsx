@@ -6,7 +6,7 @@ import {faCheck, faXmark} from "@fortawesome/free-solid-svg-icons";
 import {apiClient} from "@preschool/auth";
 import {Avatar, inputClass, Spinner} from "@preschool/ui";
 import {useUserRole} from "../../store/hooks.ts";
-import {today} from "../../today.ts";
+import {today} from "../../dates.ts";
 
 type Child = {
   id: number;

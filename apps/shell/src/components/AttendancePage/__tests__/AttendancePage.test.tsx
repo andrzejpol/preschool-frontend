@@ -4,7 +4,7 @@ import {MemoryRouter} from "react-router-dom";
 import {toast} from "react-toastify";
 import configureStore from "redux-mock-store";
 import {apiClient, type UserRole} from "@preschool/auth";
-import {today} from "../../../today.ts";
+import {today} from "../../../dates.ts";
 import AttendancePage from "../AttendancePage";
 
 const ola = {id: 1, firstName: "Ola", lastName: "Lis", isPresent: null, absenceReported: false};
