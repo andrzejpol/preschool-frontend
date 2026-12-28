@@ -1,5 +1,4 @@
 import {
-  actionClass,
   Avatar,
   cellClass,
   dangerActionClass,
@@ -9,9 +8,8 @@ import {
   Spinner,
 } from "@preschool/ui";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faEye, faTrash} from "@fortawesome/free-solid-svg-icons";
+import {faTrash} from "@fortawesome/free-solid-svg-icons";
 import type {UserData} from "@preschool/auth";
-import {Link} from "react-router-dom";
 import {useEffect, useState} from "react";
 import AddGroupModal from "./AddGroupModal.tsx";
 import {fetchGroupsAsync, type Group, removeGroupAsync} from "./groupsSlice.ts";
@@ -53,9 +51,6 @@ const GroupsPage = ({role}: { role: UserData["userRole"] }) => {
       <td className={`${cellClass} hidden md:table-cell`}>{item.supervisor}</td>
       <td className={cellClass}>
         <div className="flex items-center gap-1">
-          <Link to={`/dashboard/classes/${item.id}`} aria-label="View details" title="View details" className={actionClass}>
-            <FontAwesomeIcon icon={faEye}/>
-          </Link>
           {role === "Admin" && (
             <button type="button" aria-label="Delete" title="Delete" className={dangerActionClass}
                     onClick={() => dispatch(removeGroupAsync(item.id))}>

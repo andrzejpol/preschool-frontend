@@ -1,5 +1,4 @@
 import {
-  actionClass,
   cellClass,
   dangerActionClass,
   List,
@@ -7,9 +6,8 @@ import {
   rowClass,
 } from "@preschool/ui";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faEye, faTrash} from "@fortawesome/free-solid-svg-icons";
+import {faTrash} from "@fortawesome/free-solid-svg-icons";
 import {eventsData} from "../../data.ts";
-import {Link} from "react-router-dom";
 import type {SchoolEvent} from "../../slices/eventsSlice.ts";
 import {closeModal, openModal} from "../../slices/modalsSlice.ts";
 import {useAppDispatch, useAppSelector, useUserRole} from "../../store/hooks.ts";
@@ -58,9 +56,6 @@ const EventsPage = () => {
       <td className={`${cellClass} hidden md:table-cell`}>{item.endTime}</td>
       <td className={cellClass}>
         <div className="flex items-center gap-1">
-          <Link to={`/dashboard/events/${item.id}`} aria-label="View details" title="View details" className={actionClass}>
-            <FontAwesomeIcon icon={faEye}/>
-          </Link>
           {role === "Admin" && (
             <button type="button" aria-label="Delete" title="Delete" className={dangerActionClass}>
               <FontAwesomeIcon icon={faTrash}/>

@@ -31,10 +31,15 @@ const opinions = [
   },
 ]
 
+const allShortcuts = [
+  {label: "Groups", href: "/dashboard/groups", roles: pageRoles.groups},
+  {label: "Parents", href: "/dashboard/parents", roles: pageRoles.parents},
+];
+
 const StudentDetailPage = () => {
   const dispatch = useAppDispatch();
   const role = useUserRole();
-  const canSeeParents = pageRoles.parents.some((allowed) => allowed === role);
+  const shortcuts = allShortcuts.filter(({roles}) => roles.some((allowed) => allowed === role));
   const isAddOpinionModalOpen = useAppSelector((state) => state.modals.addOpinionModal.isOpen);
 
   return (
@@ -72,17 +77,17 @@ const StudentDetailPage = () => {
         </div>
       </div>
       <div className="flex w-full flex-col gap-6 xl:w-80">
-        <section className="rounded-2xl bg-white p-6 ring-1 ring-preschoolLine">
-          <h2 className="text-lg font-extrabold">Shortcuts</h2>
-          <div className="mt-4 flex flex-wrap gap-2 text-sm font-bold text-preschoolDeep">
-            <Link to={"/dashboard/classes"}
-                  className="rounded-xl bg-preschoolTint px-3 py-2 hover:bg-preschoolSecondaryLight hover:text-preschoolInk">Student&apos;s Classes</Link>
-            {canSeeParents && (
-              <Link to={"/dashboard/parents"}
-                    className="rounded-xl bg-preschoolTint px-3 py-2 hover:bg-preschoolSecondaryLight hover:text-preschoolInk">Student&apos;s Parents</Link>
-            )}
-          </div>
-        </section>
+        {shortcuts.length > 0 && (
+          <section className="rounded-2xl bg-white p-6 ring-1 ring-preschoolLine">
+            <h2 className="text-lg font-extrabold">Shortcuts</h2>
+            <div className="mt-4 flex flex-wrap gap-2 text-sm font-bold text-preschoolDeep">
+              {shortcuts.map(({label, href}) => (
+                <Link key={href} to={href}
+                      className="rounded-xl bg-preschoolTint px-3 py-2 hover:bg-preschoolSecondaryLight hover:text-preschoolInk">{label}</Link>
+              ))}
+            </div>
+          </section>
+        )}
         <section className="rounded-2xl bg-white p-6 ring-1 ring-preschoolLine">
           <h2 className="text-lg font-extrabold">Parents</h2>
         </section>

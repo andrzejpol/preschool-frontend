@@ -11,11 +11,9 @@ import store from "../store/store";
 // Store czyta token już przy imporcie, więc zastępnik musi powstać przed importami.
 const session = vi.hoisted(() => {
   const session = {token: null as string | null};
-  vi.stubGlobal("localStorage", {getItem: () => session.token});
+  vi.stubGlobal("localStorage", {getItem: () => session.token, removeItem: () => {}});
   return session;
 });
-
-vi.mock("groups/GroupsApp", () => ({default: () => <h1>All Groups</h1>}));
 
 const encode = (value: object) => btoa(JSON.stringify(value));
 
@@ -23,7 +21,7 @@ const openPage = (path: string, role: UserRole | null) => {
   session.token = role && `${encode({alg: "none"})}.${encode({Id: "1", FirstName: "Ewa", Role: role})}.x`;
   const state = {...store.getState(), userData: {userId: "1", userFirstName: "Ewa", userRole: role ?? ""}};
 
-  render(
+  return render(
     <Provider store={configureStore({reducer: () => state})}>
       <MemoryRouter initialEntries={[path]}>
         <App/>
@@ -31,6 +29,8 @@ const openPage = (path: string, role: UserRole | null) => {
     </Provider>
   );
 };
+
+const loaded = () => vi.waitFor(() => expect(screen.queryByRole("status")).not.toBeInTheDocument());
 
 const forbidden = () => screen.queryByText("403 - Not Authorized");
 
@@ -45,7 +45,9 @@ const allPages = [...adminPages, ...studentPages, "/settings"];
 
 describe("App routes", () => {
   beforeEach(() => {
-    vi.spyOn(apiClient, "get").mockResolvedValue({data: []});
+    vi.spyOn(apiClient, "get").mockImplementation(async (url) => ({
+      data: url === "/groups" ? [{id: 1, name: "Motylki", supervisor: "Anna"}] : [],
+    }));
   });
 
   afterEach(() => vi.restoreAllMocks());
@@ -53,7 +55,7 @@ describe("App routes", () => {
   it.each(allPages)("opens %s for an admin", async (path) => {
     openPage(path, "Admin");
     // Users i Groups doczytują się po pierwszym renderze.
-    await vi.waitFor(() => expect(screen.queryByRole("status")).not.toBeInTheDocument());
+    await loaded();
     expect(forbidden()).not.toBeInTheDocument();
     expect(screen.queryByText(/404/)).not.toBeInTheDocument();
   });
@@ -88,9 +90,35 @@ describe("App routes", () => {
     expect(screen.getByRole("button", {name: "Log In"})).toBeInTheDocument();
   });
 
-  it("links a student to the parents page only for an admin", () => {
+  it("hides student shortcuts a teacher cannot open", () => {
     openPage("/dashboard/students/1", "Teacher");
-    expect(screen.getByText("Shortcuts")).toBeInTheDocument();
-    expect(screen.queryByText("Student's Parents")).not.toBeInTheDocument();
+    expect(screen.getByText("Opinions")).toBeInTheDocument();
+    expect(screen.queryByText("Shortcuts")).not.toBeInTheDocument();
   });
+
+  // Przechodzi po linkach od strony głównej, więc nowy link donikąd od razu tu wyjdzie.
+  it.each<UserRole>(["Admin", "Teacher", "Parent", "Guest"])("has no dead links for the role %s", async (role) => {
+    const queue = ["/dashboard"];
+    const seen = new Set(queue);
+    const dead: string[] = [];
+
+    for (const path of queue) {
+      const {container, unmount} = openPage(path, role);
+      await loaded();
+      if (forbidden() || screen.queryByText(/404/)) dead.push(path);
+
+      container.querySelectorAll('a[href^="/"]').forEach((link) => {
+        // Wystarczy jedna strona szczegółów z każdej listy.
+        const href = link.getAttribute("href")!;
+        const pattern = href.replace(/\d+$/, ":id");
+        if (seen.has(pattern)) return;
+        seen.add(pattern);
+        queue.push(href);
+      });
+      unmount();
+    }
+
+    expect(dead).toEqual([]);
+    expect(queue.length).toBeGreaterThan(1);
+  }, 20_000);
 });

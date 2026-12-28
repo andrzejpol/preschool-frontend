@@ -3,12 +3,11 @@ import Wordmark from "../Wordmark";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {
   faCalendarDays,
-  faChalkboardUser, faChild, faClipboardUser,
+  faChalkboardUser, faClipboardUser,
   faGear, faGraduationCap,
   faHouse, faMessage, faPeopleGroup,
   faPersonBreastfeeding,
   faRightFromBracket,
-  faUser,
   faUserGear,
   type IconDefinition
 } from "@fortawesome/free-solid-svg-icons";
@@ -38,12 +37,6 @@ const menuItems: { title: string; items: MenuItem[] }[] = [
         label: "Teachers",
         href: "/dashboard/teachers",
         visible: pageRoles.teachers,
-      },
-      {
-        icon: faChild,
-        label: "My kids",
-        href: "/my-kids",
-        visible: ["Parent"],
       },
       {
         icon: faGraduationCap,
@@ -86,24 +79,12 @@ const menuItems: { title: string; items: MenuItem[] }[] = [
         label: "Messages",
         href: "/dashboard/messages",
         visible: pageRoles.messages,
-      },
-      {
-        icon: faMessage,
-        label: "My Messages",
-        href: "/messages",
-        visible: ["Parent", "Teacher"],
       }
     ]
   },
   {
     title: "Other",
     items: [
-      {
-        icon: faUser,
-        label: "Profile",
-        href: "/profile",
-        visible: ["Admin", "Teacher", "Parent"],
-      },
       {
         icon: faGear,
         label: "Settings",
