@@ -1,3 +1,5 @@
+import type {Group} from "./components/GroupsModal";
+
 // Typy zgodne z odpowiedziami backendu: ChildResponse i StudentResponse.
 export type EnrollmentStatus = "Pending" | "Approved" | "Rejected";
 
@@ -17,6 +19,7 @@ export type Student = {
   age: number;
   parent: { id: number; firstName: string; lastName: string };
   status: EnrollmentStatus;
+  groups: Group[];
 };
 
 export const formatAge = (age: number) => age === 1 ? "1 year old" : `${age} years old`;

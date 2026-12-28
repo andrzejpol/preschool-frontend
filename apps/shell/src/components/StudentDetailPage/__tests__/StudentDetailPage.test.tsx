@@ -6,7 +6,7 @@ import StudentDetailPage from "../StudentDetailPage";
 
 const student = {
   studentId: 7, firstName: "Ola", lastName: "Lis", dateOfBirth: "2022-03-10", age: 4, status: "Approved",
-  parent: {id: 3, firstName: "Maria", lastName: "Lis"},
+  parent: {id: 3, firstName: "Maria", lastName: "Lis"}, groups: [{id: 1, name: "Motylki"}],
 };
 const opinion = (id: number, content: string) => ({
   id, content, createdAt: "2026-12-20T12:00:00Z", author: {id: 2, firstName: "Anna", lastName: "Kowal"},
@@ -33,6 +33,7 @@ describe("StudentDetailPage", () => {
     renderPage();
     expect(await screen.findByRole("heading", {name: "Ola Lis"})).toBeInTheDocument();
     expect(screen.getByText("Parent: Maria Lis")).toBeInTheDocument();
+    expect(screen.getByText("Motylki")).toBeInTheDocument();
     expect(screen.getByText("Shares toys")).toBeInTheDocument();
     expect(screen.getByText("20/12/2026")).toBeInTheDocument();
     expect(apiClient.get).toHaveBeenCalledWith("/reviews/student/7");

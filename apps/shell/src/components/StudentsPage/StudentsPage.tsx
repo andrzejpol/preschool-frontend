@@ -5,12 +5,15 @@ import {apiClient} from "@preschool/auth";
 import {Avatar, Button, cellClass, List, ListPage, rowClass, Spinner} from "@preschool/ui";
 import {type EnrollmentStatus, formatAge, type Student} from "../../children.ts";
 import {useUserRole} from "../../store/hooks.ts";
+import GroupChips from "../GroupChips";
+import GroupsModal, {type Group} from "../GroupsModal";
 import type {LoadStatus} from "../PeopleList";
 
 const columns = [
   {header: "Child", accessor: "child"},
   {header: "Age", accessor: "age", className: "hidden sm:table-cell"},
   {header: "Parent", accessor: "parent", className: "hidden md:table-cell"},
+  {header: "Groups", accessor: "groups"},
 ];
 
 const fullName = ({firstName, lastName}: { firstName: string; lastName: string }) => `${firstName} ${lastName}`;
@@ -18,18 +21,25 @@ const fullName = ({firstName, lastName}: { firstName: string; lastName: string }
 const StudentsPage = () => {
   const isAdmin = useUserRole() === "Admin";
   const [students, setStudents] = useState<Student[]>([]);
+  const [groups, setGroups] = useState<Group[]>([]);
+  const [editedStudent, setEditedStudent] = useState<Student | null>(null);
   const [status, setStatus] = useState<LoadStatus>("loading");
   const [savingId, setSavingId] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
-    apiClient.get<Student[]>("/students")
-      .then(({data}) => {
-        setStudents(data);
+    // Lista wszystkich grup jest potrzebna tylko do przypisywania, a to robi admin.
+    Promise.all([
+      apiClient.get<Student[]>("/students"),
+      isAdmin ? apiClient.get<Group[]>("/groups") : null,
+    ])
+      .then(([studentsResponse, groupsResponse]) => {
+        setStudents(studentsResponse.data);
+        setGroups(groupsResponse?.data ?? []);
         setStatus("ready");
       })
       .catch(() => setStatus("failed"));
-  }, []);
+  }, [isAdmin]);
 
   const decide = async (student: Student, decision: EnrollmentStatus) => {
     setSavingId(student.studentId);
@@ -45,12 +55,25 @@ const StudentsPage = () => {
     }
   };
 
+  const saveGroups = async (student: Student, groupIds: number[]) => {
+    try {
+      await apiClient.put(`/students/${student.studentId}/groups`, {groupIds});
+      const newGroups = groups.filter((group) => groupIds.includes(group.id));
+      setStudents((current) => current.map((item) =>
+        item.studentId === student.studentId ? {...item, groups: newGroups} : item));
+      setEditedStudent(null);
+      toast.success(`Groups of ${fullName(student)} saved.`);
+    } catch {
+      toast.error(`Could not save the groups of ${fullName(student)}.`);
+    }
+  };
+
   const withStatus = (wanted: EnrollmentStatus) => students.filter((student) => student.status === wanted);
   const pending = withStatus("Pending");
   const rejected = withStatus("Rejected");
   const query = searchQuery.trim().toLowerCase();
   const accepted = withStatus("Approved").filter((student) =>
-    [fullName(student), fullName(student.parent)].some((text) => text.toLowerCase().includes(query)));
+    [fullName(student), fullName(student.parent), ...student.groups.map((group) => group.name)].some((text) => text.toLowerCase().includes(query)));
 
   const renderRow = (student: Student) => (
     <tr key={student.studentId} className={rowClass}>
@@ -64,6 +87,18 @@ const StudentsPage = () => {
       </td>
       <td className={`${cellClass} hidden sm:table-cell`}>{formatAge(student.age)}</td>
       <td className={`${cellClass} hidden md:table-cell`}>{fullName(student.parent)}</td>
+      <td className={cellClass}>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          {(student.groups.length > 0 || !isAdmin) && <GroupChips groups={student.groups}/>}
+          {isAdmin && (
+            <button type="button" onClick={() => setEditedStudent(student)}
+                    aria-label={`${student.groups.length ? "Edit" : "Assign"} groups of ${fullName(student)}`}
+                    className="rounded-lg py-1.5 font-bold text-preschoolDeep underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-preschoolDeep">
+              {student.groups.length ? "Edit" : "Assign group"}
+            </button>
+          )}
+        </div>
+      </td>
     </tr>
   );
 
@@ -114,6 +149,15 @@ const StudentsPage = () => {
             {rejected.map(renderApplication)}
           </ul>
         </details>
+      )}
+      {editedStudent && (
+        <GroupsModal
+          personName={fullName(editedStudent)}
+          groups={groups}
+          assignedIds={editedStudent.groups.map((group) => group.id)}
+          onSave={(groupIds) => saveGroups(editedStudent, groupIds)}
+          onClose={() => setEditedStudent(null)}
+        />
       )}
     </>
   );

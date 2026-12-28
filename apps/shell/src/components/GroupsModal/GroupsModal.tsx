@@ -7,15 +7,15 @@ export type Group = {
   name: string;
 };
 
-type TeacherGroupsModalProps = {
-  teacherName: string;
+type GroupsModalProps = {
+  personName: string;
   groups: Group[];
   assignedIds: number[];
   onSave: (groupIds: number[]) => Promise<void>;
   onClose: () => void;
 };
 
-const TeacherGroupsModal = ({teacherName, groups, assignedIds, onSave, onClose}: TeacherGroupsModalProps) => {
+const GroupsModal = ({personName, groups, assignedIds, onSave, onClose}: GroupsModalProps) => {
   const [selectedIds, setSelectedIds] = useState(assignedIds);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -30,7 +30,7 @@ const TeacherGroupsModal = ({teacherName, groups, assignedIds, onSave, onClose}:
   };
 
   return (
-    <Modal title={`Groups of ${teacherName}`} onClose={onClose}>
+    <Modal title={`Groups of ${personName}`} onClose={onClose}>
       {groups.length === 0 ? (
         <p>
           There are no groups yet. Add the first one in{" "}
@@ -58,4 +58,4 @@ const TeacherGroupsModal = ({teacherName, groups, assignedIds, onSave, onClose}:
   );
 };
 
-export default TeacherGroupsModal;
+export default GroupsModal;

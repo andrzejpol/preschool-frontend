@@ -7,6 +7,7 @@ import {apiClient} from "@preschool/auth";
 import {Avatar, Button, Spinner} from "@preschool/ui";
 import {formatAge, type Student} from "../../children.ts";
 import AddOpinionModal, {type Opinion} from "../AddOpinionModal";
+import GroupChips from "../GroupChips";
 import type {LoadStatus} from "../PeopleList";
 import StatusBadge from "../StatusBadge";
 
@@ -62,7 +63,9 @@ const StudentDetailPage = () => {
           <h1 className="text-2xl font-extrabold">{name}</h1>
           <p className="mt-1 text-preschoolMuted">{formatAge(student.age)}, born {student.dateOfBirth}</p>
           <p className="text-preschoolMuted">Parent: {student.parent.firstName} {student.parent.lastName}</p>
-          {student.status !== "Approved" && <div className="mt-3"><StatusBadge status={student.status}/></div>}
+          <div className="mt-3">
+            {student.status === "Approved" ? <GroupChips groups={student.groups}/> : <StatusBadge status={student.status}/>}
+          </div>
         </div>
       </section>
 

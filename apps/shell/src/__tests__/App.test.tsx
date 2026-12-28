@@ -47,7 +47,7 @@ describe("App routes", () => {
   beforeEach(() => {
     const student = {
       studentId: 1, firstName: "Ola", lastName: "Lis", dateOfBirth: "2022-03-10", age: 4, status: "Approved",
-      parent: {id: 3, firstName: "Maria", lastName: "Lis"},
+      parent: {id: 3, firstName: "Maria", lastName: "Lis"}, groups: [],
     };
     const responses: Record<string, unknown> = {
       "/groups": [{id: 1, name: "Motylki", supervisor: "Anna"}],
