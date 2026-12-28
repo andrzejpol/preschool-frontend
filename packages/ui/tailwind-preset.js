@@ -24,7 +24,6 @@ export default {
                 preschoolDangerTint: "#FDEDE8",
                 // Para sprawdzona pod kątem daltonizmu, tylko do wykresów.
                 chartTeal: "#009C8D",
-                chartOrange: "#E8963A",
                 chartOlive: "#98A11A",
             },
         },

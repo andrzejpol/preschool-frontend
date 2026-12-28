@@ -3,7 +3,7 @@
 exports[`EventCalendar Component > matches the snapshot 1`] = `
 <DocumentFragment>
   <div
-    class="rounded-2xl bg-white p-5 ring-1 ring-preschoolLine"
+    class="grid gap-6 rounded-3xl bg-white p-6 ring-1 ring-preschoolLine md:grid-cols-2 xl:grid-cols-1"
   >
     <div>
       Mocked Calendar Component - Selected Date: Wed Jan 15 2025
@@ -11,72 +11,79 @@ exports[`EventCalendar Component > matches the snapshot 1`] = `
         Change Date
       </button>
     </div>
-    <h2
-      class="mb-1 mt-6 text-lg font-extrabold"
-    >
-      Events
-    </h2>
-    <ul
-      class="divide-y divide-preschoolLine"
-    >
-      <li
-        class="py-4 last:pb-0"
+    <section>
+      <h2
+        class="mb-4 text-lg font-extrabold"
       >
-        <p
-          class="text-xs font-bold text-preschoolDeep"
-        >
-          3:00PM - 7:00PM
-        </p>
-        <h3
-          class="mt-1 font-bold"
-        >
-          Lorem ipsum dolor
-        </h3>
-        <p
-          class="mt-0.5 text-sm text-preschoolMuted"
-        >
-          Lorem ipsum dolor sit amet
-        </p>
-      </li>
-      <li
-        class="py-4 last:pb-0"
+        Events
+      </h2>
+      <ul
+        class="flex flex-col gap-4"
       >
-        <p
-          class="text-xs font-bold text-preschoolDeep"
+        <li
+          class="flex items-center gap-4"
         >
-          12:00AM - 2:00AM
-        </p>
-        <h3
-          class="mt-1 font-bold"
+          <time
+            class="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-b-xl rounded-t-3xl bg-preschoolTint text-preschoolDeep"
+            datetime="2024-10-01"
+          >
+            <span
+              class="text-lg font-extrabold leading-none"
+            >
+              1
+            </span>
+            <span
+              class="text-xs font-bold"
+            >
+              Oct
+            </span>
+          </time>
+          <div>
+            <h3
+              class="font-bold leading-snug"
+            >
+              Going to the zoo
+            </h3>
+            <p
+              class="text-sm text-preschoolMuted"
+            >
+              10:00–13:00, Olders
+            </p>
+          </div>
+        </li>
+        <li
+          class="flex items-center gap-4"
         >
-          Lorem ipsum dolor
-        </h3>
-        <p
-          class="mt-0.5 text-sm text-preschoolMuted"
-        >
-          Lorem ipsum dolor sit amet
-        </p>
-      </li>
-      <li
-        class="py-4 last:pb-0"
-      >
-        <p
-          class="text-xs font-bold text-preschoolDeep"
-        >
-          12:00PM - 2:00PM
-        </p>
-        <h3
-          class="mt-1 font-bold"
-        >
-          Lorem ipsum dolor
-        </h3>
-        <p
-          class="mt-0.5 text-sm text-preschoolMuted"
-        >
-          Lorem ipsum dolor sit amet
-        </p>
-      </li>
-    </ul>
+          <time
+            class="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-b-xl rounded-t-3xl bg-preschoolTint text-preschoolDeep"
+            datetime="2024-10-03"
+          >
+            <span
+              class="text-lg font-extrabold leading-none"
+            >
+              3
+            </span>
+            <span
+              class="text-xs font-bold"
+            >
+              Oct
+            </span>
+          </time>
+          <div>
+            <h3
+              class="font-bold leading-snug"
+            >
+              Going to the cinema
+            </h3>
+            <p
+              class="text-sm text-preschoolMuted"
+            >
+              11:00–14:00, Youngers
+            </p>
+          </div>
+        </li>
+      </ul>
+    </section>
   </div>
 </DocumentFragment>
 `;
