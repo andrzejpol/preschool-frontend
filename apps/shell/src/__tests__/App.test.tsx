@@ -82,13 +82,16 @@ describe("App routes", () => {
     expect(forbidden()).toBeInTheDocument();
   });
 
-  it("opens /dashboard/children only for a parent", async () => {
-    const {unmount} = openPage("/dashboard/children", "Parent");
+  it("shows a parent their children on the home page", async () => {
+    openPage("/dashboard", "Parent");
     expect(await screen.findByText("You have not added any children yet.")).toBeInTheDocument();
-    unmount();
+    expect(screen.queryByRole("heading", {name: "Dashboard"})).not.toBeInTheDocument();
+  });
 
-    openPage("/dashboard/children", "Admin");
-    expect(forbidden()).toBeInTheDocument();
+  it.each<UserRole>(["Admin", "Teacher"])("shows the statistics on the home page to the role %s", (role) => {
+    openPage("/dashboard", role);
+    expect(screen.getByRole("heading", {name: "Dashboard"})).toBeInTheDocument();
+    expect(screen.queryByRole("heading", {name: "My children"})).not.toBeInTheDocument();
   });
 
   it("opens /settings for a parent", () => {

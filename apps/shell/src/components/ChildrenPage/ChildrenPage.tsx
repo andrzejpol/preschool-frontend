@@ -11,7 +11,6 @@ import AddChildModal from "./AddChildModal.tsx";
 
 const panelClass = "rounded-3xl bg-white p-6 ring-1 ring-preschoolLine";
 
-// Strona rodzica: jego dzieci i zgłaszanie kolejnych. Decyzję podejmuje admin w Students.
 const ChildrenPage = () => {
   const [children, setChildren] = useState<Child[]>([]);
   const [status, setStatus] = useState<LoadStatus>("loading");

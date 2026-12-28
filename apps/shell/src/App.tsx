@@ -41,7 +41,8 @@ function App() {
             <DashboardLayout/>
           </ProtectedRoute>
         }>
-          <Route index element={<Dashboard/>}/>
+          {/* Rodzic zaczyna od swoich dzieci, a pracownicy od statystyk przedszkola. */}
+          <Route index element={role === "Parent" ? <ChildrenPage/> : <Dashboard/>}/>
           <Route path="students" element={<RoleBasedRoute allowedRoles={pageRoles.students}/>}>
             <Route index element={<StudentsPage/>}/>
             <Route path=":id" element={<StudentDetailPage/>}/>
@@ -51,9 +52,6 @@ function App() {
           }/>
           <Route path="parents" element={
             <RoleBasedRoute allowedRoles={pageRoles.parents}><ParentsPage/></RoleBasedRoute>
-          }/>
-          <Route path="children" element={
-            <RoleBasedRoute allowedRoles={pageRoles.children}><ChildrenPage/></RoleBasedRoute>
           }/>
           <Route path="groups" element={
             <RoleBasedRoute allowedRoles={pageRoles.groups}>
