@@ -5,6 +5,8 @@ import {render, screen} from "@testing-library/react";
 import {Provider} from "react-redux";
 import {MemoryRouter} from "react-router-dom";
 import {apiClient, type UserRole} from "@preschool/auth";
+// App ładuje Groups leniwie. Wczytanie modułu już tutaj nie zużywa limitu czasu pierwszego testu, który go otwiera.
+import "groups/GroupsApp";
 import App from "../App";
 import store from "../store/store";
 
@@ -30,8 +32,7 @@ const openPage = (path: string, role: UserRole | null) => {
   );
 };
 
-// Kod Groups ładuje się leniwie, co przy obciążonym komputerze trwa ponad domyślną sekundę.
-const loaded = () => vi.waitFor(() => expect(screen.queryByRole("status")).not.toBeInTheDocument(), {timeout: 4000});
+const loaded = () => vi.waitFor(() => expect(screen.queryByRole("status")).not.toBeInTheDocument());
 
 const forbidden = () => screen.queryByText("403 - Not Authorized");
 
