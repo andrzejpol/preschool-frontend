@@ -10,7 +10,6 @@ import StudentsPage from "./components/StudentsPage";
 import ParentsPage from "./components/ParentsPage";
 import EventsPage from "./components/EventsPage";
 import UsersPage from "./components/UsersPage";
-import TeacherDetailPage from "./components/TeacherDetailPage";
 import AttendancePage from "./components/AttendancePage";
 import StudentDetailPage from "./components/StudentDetailPage";
 import ParentDetailPage from "./components/ParentDetailPage";
@@ -47,10 +46,9 @@ function App() {
             <Route index element={<StudentsPage/>}/>
             <Route path=":id" element={<StudentDetailPage/>}/>
           </Route>
-          <Route path="teachers" element={<RoleBasedRoute allowedRoles={pageRoles.teachers}/>}>
-            <Route index element={<TeachersPage/>}/>
-            <Route path=":id" element={<TeacherDetailPage/>}/>
-          </Route>
+          <Route path="teachers" element={
+            <RoleBasedRoute allowedRoles={pageRoles.teachers}><TeachersPage/></RoleBasedRoute>
+          }/>
           <Route path="parents" element={<RoleBasedRoute allowedRoles={pageRoles.parents}/>}>
             <Route index element={<ParentsPage/>}/>
             <Route path=":id" element={<ParentDetailPage/>}/>

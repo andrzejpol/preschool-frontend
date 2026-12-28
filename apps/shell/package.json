@@ -23,7 +23,6 @@
     "@reduxjs/toolkit": "^2.5.0",
     "axios": "^1.7.9",
     "lodash": "^4.17.21",
-    "lodash.debounce": "^4.0.8",
     "react": "^19.0.0",
     "react-calendar": "^5.1.0",
     "react-dom": "^19.0.0",
@@ -41,7 +40,6 @@
   },
   "devDependencies": {
     "@types/lodash": "^4.17.13",
-    "@types/lodash.debounce": "^4.0.9",
     "@types/react-speech-recognition": "^3.9.5",
     "@types/redux-mock-store": "^1.5.0",
     "autoprefixer": "^10.4.20",

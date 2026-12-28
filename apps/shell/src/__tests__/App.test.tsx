@@ -35,7 +35,7 @@ const loaded = () => vi.waitFor(() => expect(screen.queryByRole("status")).not.t
 const forbidden = () => screen.queryByText("403 - Not Authorized");
 
 const adminPages = [
-  "/dashboard/teachers", "/dashboard/teachers/1",
+  "/dashboard/teachers",
   "/dashboard/parents", "/dashboard/parents/1",
   "/dashboard/groups", "/dashboard/attendance", "/dashboard/events",
   "/dashboard/users", "/dashboard/messages",

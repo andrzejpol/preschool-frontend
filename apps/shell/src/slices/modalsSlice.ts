@@ -1,9 +1,6 @@
 import {createSlice, type PayloadAction} from '@reduxjs/toolkit';
 
 const initialState = {
-  addTeacherModal: {
-    isOpen: false,
-  },
   addEventModal: {
     isOpen: false,
   },

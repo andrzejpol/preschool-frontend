@@ -1,5 +1,4 @@
 import {configureStore} from '@reduxjs/toolkit';
-import allTeachersReducer from '../slices/allTeachersSlice';
 import modalsReducer from '../slices/modalsSlice.ts';
 import allStudentsReducer from "../slices/allStudentsSlice.ts";
 import allParentsReducer from "../slices/allParentsSlice.ts";
@@ -10,7 +9,6 @@ import {userDataReducer} from "@preschool/auth";
 const store = configureStore({
   reducer: {
     userData: userDataReducer,
-    allTeachers: allTeachersReducer,
     modals: modalsReducer,
     allStudents: allStudentsReducer,
     allParents: allParentsReducer,
