@@ -15,7 +15,7 @@ import AttendancePage from "./components/AttendancePage";
 import StudentDetailPage from "./components/StudentDetailPage";
 import Logout from "./components/Logout";
 import {lazy} from "react";
-import {ToastContainer} from "react-toastify";
+import Notifications from "./components/Notifications";
 import GlobalLoader from "./components/GlobalLoader";
 import RoleBasedRoute from "./components/RoleBasedRoute";
 import NotAuthorizedPage from "./components/NonAuthorizedPage";
@@ -32,9 +32,7 @@ function App() {
   return (
     <>
       <GlobalLoader/>
-      <ToastContainer position="top-right"
-                      autoClose={3000}
-                      closeOnClick/>
+      <Notifications/>
       <Routes>
         <Route path="/dashboard" element={
           <ProtectedRoute>
