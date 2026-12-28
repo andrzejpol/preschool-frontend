@@ -2,7 +2,7 @@ import {useEffect, useState} from "react";
 import {Link} from "react-router-dom";
 import {toast} from "react-toastify";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faCheck, faXmark} from "@fortawesome/free-solid-svg-icons";
+import {faCheck, faCircleCheck, faXmark} from "@fortawesome/free-solid-svg-icons";
 import {apiClient} from "@preschool/auth";
 import {Avatar, inputClass, Spinner} from "@preschool/ui";
 import {useUserRole} from "../../store/hooks.ts";
@@ -24,6 +24,9 @@ type AttendanceGroup = {
   children: Child[];
 };
 
+// Jak długo przy dziecku widać "Saved".
+const savedNoticeTime = 3000;
+
 const panelClass = "rounded-3xl bg-white p-6 ring-1 ring-preschoolLine";
 
 const options = [
@@ -44,6 +47,8 @@ const AttendancePage = () => {
   const [loaded, setLoaded] = useState<{ date: string; groups: AttendanceGroup[] } | null>(null);
   const [failedDate, setFailedDate] = useState("");
   const [savingIds, setSavingIds] = useState<number[]>([]);
+  // Świeżo zapisane wpisy. Pamiętają dzień, żeby "Saved" nie przeszło na inną datę.
+  const [saved, setSaved] = useState<{ childId: number; date: string; name: string }[]>([]);
 
   useEffect(() => {
     let isCurrent = true;
@@ -65,7 +70,10 @@ const AttendancePage = () => {
   const hasFailed = !groups && failedDate === date;
 
   const mark = async (child: Child, isPresent: boolean) => {
+    const notice = {childId: child.id, date, name: `${child.firstName} ${child.lastName}`};
+
     setSavingIds((current) => [...current, child.id]);
+    setSaved((current) => current.filter((item) => item.childId !== child.id));
     try {
       await apiClient.put(`/attendance/${date}`, [{childId: child.id, isPresent}]);
       // Dziecko może być w kilku grupach, a obecność ma jedną.
@@ -76,24 +84,34 @@ const AttendancePage = () => {
           children: group.children.map((item) => item.id === child.id ? {...item, isPresent} : item),
         })),
       });
+      setSaved((current) => [...current, notice]);
+      setTimeout(() => setSaved((current) => current.filter((item) => item !== notice)), savedNoticeTime);
     } catch {
-      toast.error(`Could not save the attendance of ${child.firstName} ${child.lastName}.`);
+      toast.error(`Could not save the attendance of ${notice.name}.`);
     } finally {
       setSavingIds((current) => current.filter((id) => id !== child.id));
     }
   };
+
+  const savedToday = saved.filter((item) => item.date === date);
 
   const renderChild = (child: Child) => {
     const name = `${child.firstName} ${child.lastName}`;
 
     return (
       <li key={child.id} className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-1 items-center gap-3">
           <Avatar name={name}/>
           <div>
             <p className="font-bold">{name}</p>
             {child.absenceReported && <p className="text-sm font-semibold text-preschoolDanger">Parent reported absence</p>}
           </div>
+          {savedToday.some((item) => item.childId === child.id) && (
+            <span aria-hidden="true" className="ml-auto flex shrink-0 items-center gap-1.5 text-sm font-bold text-preschoolDeep">
+              <FontAwesomeIcon icon={faCircleCheck}/>
+              Saved
+            </span>
+          )}
         </div>
         <div role="group" aria-label={`Attendance of ${name}`} className="flex shrink-0 gap-2">
           {options.map(({value, label, icon, activeClass}) => (
@@ -116,13 +134,19 @@ const AttendancePage = () => {
   return (
     <section className="max-w-4xl p-4 lg:p-8 lg:pt-4">
       <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-2xl font-extrabold">Attendance</h1>
+        <div>
+          <h1 className="text-2xl font-extrabold">Attendance</h1>
+          <p className="mt-1 text-sm text-preschoolMuted">Changes are saved automatically.</p>
+        </div>
         <label className="flex items-center gap-3 text-sm font-bold">
           Day
           <input type="date" value={date} max={today()} className={`${inputClass} max-w-44`}
                  onChange={(e) => e.target.value && e.target.value <= today() && setDate(e.target.value)}/>
         </label>
       </div>
+
+      {/* To samo dla czytników ekranu, raz, nawet gdy dziecko jest w kilku grupach. */}
+      <p aria-live="polite" className="sr-only">{savedToday.map((item) => `${item.name}: saved. `)}</p>
 
       {!groups && !hasFailed && <div className={panelClass}><Spinner label="Loading attendance..."/></div>}
       {hasFailed && (

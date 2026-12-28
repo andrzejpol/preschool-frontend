@@ -1,4 +1,4 @@
-import {fireEvent, render, screen, waitFor, within} from "@testing-library/react";
+import {act, fireEvent, render, screen, waitFor, within} from "@testing-library/react";
 import {Provider} from "react-redux";
 import {MemoryRouter} from "react-router-dom";
 import {toast} from "react-toastify";
@@ -53,6 +53,30 @@ describe("AttendancePage", () => {
     expect(apiClient.put).toHaveBeenCalledWith(`/attendance/${today()}`, [{childId: 1, isPresent: true}]);
   });
 
+  it("shows for a moment that the change was saved", async () => {
+    renderPage();
+    expect(await screen.findByText("Changes are saved automatically.")).toBeInTheDocument();
+    await screen.findByText("Motylki");
+    expect(screen.queryByText("Saved")).not.toBeInTheDocument();
+
+    vi.useFakeTimers();
+    try {
+      await act(async () => fireEvent.click(button("Motylki", "Jan Wilk", "Present")));
+      expect(screen.getByText("Saved").closest("li")).toHaveTextContent("Jan Wilk");
+      expect(screen.getByText("Jan Wilk: saved.")).toBeInTheDocument();
+
+      // Ponowne kliknięcie odlicza czas od nowa.
+      act(() => vi.advanceTimersByTime(2000));
+      await act(async () => fireEvent.click(button("Motylki", "Jan Wilk", "Absent")));
+      act(() => vi.advanceTimersByTime(2000));
+      expect(screen.getByText("Saved")).toBeInTheDocument();
+      act(() => vi.advanceTimersByTime(1000));
+      expect(screen.queryByText("Saved")).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("keeps the previous mark when saving fails", async () => {
     vi.mocked(apiClient.put).mockRejectedValue(new Error("Network Error"));
     renderPage();
@@ -62,6 +86,7 @@ describe("AttendancePage", () => {
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith("Could not save the attendance of Jan Wilk."));
     await waitFor(() => expect(button("Motylki", "Jan Wilk", "Present")).toBeEnabled());
     expect(button("Motylki", "Jan Wilk", "Absent")).toHaveAttribute("aria-pressed", "true");
+    expect(screen.queryByText("Saved")).not.toBeInTheDocument();
   });
 
   it("ignores a late answer for another day and refuses future days", async () => {
