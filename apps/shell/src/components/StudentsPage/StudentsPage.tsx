@@ -1,75 +1,121 @@
-import {
-  actionClass,
-  Avatar,
-  cellClass,
-  List,
-  ListPage,
-  rowClass,
-} from "@preschool/ui";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faEye} from "@fortawesome/free-solid-svg-icons";
-import {studentsData} from "../../data.ts";
+import {useEffect, useState} from "react";
 import {Link} from "react-router-dom";
-import type {Student} from "../../slices/allStudentsSlice.ts";
+import {toast} from "react-toastify";
+import {apiClient} from "@preschool/auth";
+import {Avatar, Button, cellClass, List, ListPage, rowClass, Spinner} from "@preschool/ui";
+import {type EnrollmentStatus, formatAge, type Student} from "../../children.ts";
+import {useUserRole} from "../../store/hooks.ts";
+import type {LoadStatus} from "../PeopleList";
 
 const columns = [
-  {
-    header: "Info",
-    accessor: "info"
-  },
-  {
-    header: "Student ID",
-    accessor: "studentId",
-    className: "hidden md:table-cell"
-  },
-  {
-    header: "Parents",
-    accessor: "parents",
-    className: "hidden md:table-cell"
-  },
-  {
-    header: "Parent Phone",
-    accessor: "phone",
-    className: "hidden lg:table-cell"
-  },
-  {
-    header: "Address",
-    accessor: "address",
-    className: "hidden lg:table-cell"
-  },
-  {
-    header: "Actions",
-    accessor: "actions",
-  },
+  {header: "Child", accessor: "child"},
+  {header: "Age", accessor: "age", className: "hidden sm:table-cell"},
+  {header: "Parent", accessor: "parent", className: "hidden md:table-cell"},
 ];
+
+const fullName = ({firstName, lastName}: { firstName: string; lastName: string }) => `${firstName} ${lastName}`;
+
 const StudentsPage = () => {
-  const renderRow = (item: Student) => (
-    <tr key={item.id} className={rowClass}>
+  const isAdmin = useUserRole() === "Admin";
+  const [students, setStudents] = useState<Student[]>([]);
+  const [status, setStatus] = useState<LoadStatus>("loading");
+  const [savingId, setSavingId] = useState<number | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    apiClient.get<Student[]>("/students")
+      .then(({data}) => {
+        setStudents(data);
+        setStatus("ready");
+      })
+      .catch(() => setStatus("failed"));
+  }, []);
+
+  const decide = async (student: Student, decision: EnrollmentStatus) => {
+    setSavingId(student.studentId);
+    try {
+      await apiClient.put(`/students/${student.studentId}/status`, {status: decision});
+      setStudents((current) => current.map((item) =>
+        item.studentId === student.studentId ? {...item, status: decision} : item));
+      toast.success(`${fullName(student)} ${decision === "Approved" ? "has been accepted" : "has not been accepted"}.`);
+    } catch {
+      toast.error(`Could not save the decision about ${fullName(student)}.`);
+    } finally {
+      setSavingId(null);
+    }
+  };
+
+  const withStatus = (wanted: EnrollmentStatus) => students.filter((student) => student.status === wanted);
+  const pending = withStatus("Pending");
+  const rejected = withStatus("Rejected");
+  const query = searchQuery.trim().toLowerCase();
+  const accepted = withStatus("Approved").filter((student) =>
+    [fullName(student), fullName(student.parent)].some((text) => text.toLowerCase().includes(query)));
+
+  const renderRow = (student: Student) => (
+    <tr key={student.studentId} className={rowClass}>
       <td className={cellClass}>
         <div className="flex items-center gap-3">
-          <Avatar name={item.name} photo={item.photo}/>
-          <div>
-            <h3 className="font-bold">{item.name}</h3>
-            <p className="text-xs text-preschoolMuted">{item.class}</p>
-          </div>
+          <Avatar name={fullName(student)}/>
+          <Link to={`/dashboard/students/${student.studentId}`} className="font-bold underline-offset-4 hover:underline">
+            {fullName(student)}
+          </Link>
         </div>
       </td>
-      <td className={`${cellClass} hidden md:table-cell`}>{item.studentId}</td>
-      <td className={`${cellClass} hidden md:table-cell`}>{item.parents.join(", ")}</td>
-      <td className={`${cellClass} hidden lg:table-cell`}>{item.phone}</td>
-      <td className={`${cellClass} hidden lg:table-cell`}>{item.address}</td>
-      <td className={cellClass}>
-        <Link to={`/dashboard/students/${item.id}`} aria-label="View details" title="View details" className={actionClass}>
-          <FontAwesomeIcon icon={faEye}/>
-        </Link>
-      </td>
+      <td className={`${cellClass} hidden sm:table-cell`}>{formatAge(student.age)}</td>
+      <td className={`${cellClass} hidden md:table-cell`}>{fullName(student.parent)}</td>
     </tr>
-  )
+  );
+
+  const renderApplication = (student: Student) => (
+    <li key={student.studentId} className="flex flex-col gap-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p className="font-bold">{fullName(student)}</p>
+        <p className="text-sm text-preschoolMuted">
+          {formatAge(student.age)}, born {student.dateOfBirth}. Parent: {fullName(student.parent)}
+        </p>
+      </div>
+      <div className="flex shrink-0 gap-3">
+        {student.status === "Pending" && (
+          <Button variant="secondary" disabled={savingId === student.studentId} aria-label={`Reject ${fullName(student)}`}
+                  onClick={() => decide(student, "Rejected")}>Reject</Button>
+        )}
+        <Button disabled={savingId === student.studentId} aria-label={`Accept ${fullName(student)}`}
+                onClick={() => decide(student, "Approved")}>Accept</Button>
+      </div>
+    </li>
+  );
 
   return (
-    <ListPage title="All Students">
-      <List columns={columns} renderRow={renderRow} data={studentsData}/>
-    </ListPage>
+    <>
+      {isAdmin && pending.length > 0 && (
+        <section aria-labelledby="applications" className="px-4 pt-4 lg:px-8">
+          <div className="rounded-3xl bg-white px-6 pb-2 pt-6 ring-1 ring-preschoolLine">
+            <h2 id="applications" className="text-lg font-extrabold">Waiting for your decision ({pending.length})</h2>
+            <ul className="divide-y divide-preschoolLine">{pending.map(renderApplication)}</ul>
+          </div>
+        </section>
+      )}
+
+      <ListPage title="Students" onSearch={setSearchQuery}>
+        {status === "loading" && <Spinner label="Loading students..."/>}
+        {status === "failed" && (
+          <p role="alert" className="p-5 text-sm font-semibold text-preschoolDanger">
+            Could not load the students. Please try again later.
+          </p>
+        )}
+        {status === "ready" && <List columns={columns} renderRow={renderRow} data={accepted}/>}
+      </ListPage>
+
+      {isAdmin && rejected.length > 0 && (
+        <details className="px-4 pb-8 text-sm lg:px-8">
+          <summary className="cursor-pointer font-bold text-preschoolMuted">Not accepted ({rejected.length})</summary>
+          <ul className="mt-3 divide-y divide-preschoolLine rounded-3xl bg-white px-6 ring-1 ring-preschoolLine">
+            {rejected.map(renderApplication)}
+          </ul>
+        </details>
+      )}
+    </>
   );
 };
 

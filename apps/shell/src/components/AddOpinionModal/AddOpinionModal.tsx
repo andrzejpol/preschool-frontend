@@ -1,79 +1,84 @@
-import {useState} from "react";
-import {Button, Field, inputClass, Modal} from "@preschool/ui";
-import * as yup from "yup";
-import {useForm} from "react-hook-form";
-import {yupResolver} from "@hookform/resolvers/yup";
-import {v4 as uuidv4} from "uuid";
+import {type FormEvent, useEffect, useState} from "react";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faMicrophone} from "@fortawesome/free-solid-svg-icons";
 import SpeechRecognition, {useSpeechRecognition} from "react-speech-recognition";
+import {apiClient} from "@preschool/auth";
+import {Button, Field, inputClass, Modal} from "@preschool/ui";
 import "./recordIndicator.css";
 
-const AddOpinionModal = ({onClose}: { onClose: () => void }) => {
-  const [savedTranscript, setSavedTranscript] = useState("");
-  const {transcript, listening, resetTranscript, browserSupportsSpeechRecognition} =
-    useSpeechRecognition();
+export type Opinion = {
+  id: number;
+  author: { id: number; firstName: string; lastName: string };
+  content: string;
+  createdAt: string;
+};
 
-  const schema = yup.object({
-    id: yup.string().required(),
-    description: yup.string().required("Description is required"),
-  });
+type AddOpinionModalProps = {
+  studentId: number;
+  onAdded: (opinion: Opinion) => void;
+  onClose: () => void;
+};
 
-  const handleRecord = () => {
-    if (listening) {
-      SpeechRecognition.stopListening();
-      setSavedTranscript((prev) => prev + " " + transcript);
-      resetTranscript();
-    } else {
-      SpeechRecognition.startListening({continuous: true});
+// Tyle samo dopuszcza backend.
+const maxLength = 500;
+
+const AddOpinionModal = ({studentId, onAdded, onClose}: AddOpinionModalProps) => {
+  const [written, setWritten] = useState("");
+  const [error, setError] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
+  const {transcript, listening, resetTranscript, browserSupportsSpeechRecognition} = useSpeechRecognition();
+  const text = [written, transcript].filter(Boolean).join(" ");
+
+  // Zamknięcie okna wyłącza mikrofon.
+  useEffect(() => () => {
+    SpeechRecognition.abortListening();
+  }, []);
+
+  // Podyktowany tekst staje się zwykłym tekstem, więc można go dalej poprawiać.
+  const keepText = (value: string) => {
+    setWritten(value);
+    resetTranscript();
+  };
+
+  const toggleDictation = () => {
+    keepText(text);
+    if (listening) SpeechRecognition.stopListening();
+    else SpeechRecognition.startListening({continuous: true});
+  };
+
+  const handleSubmit = async (event: FormEvent) => {
+    event.preventDefault();
+    const content = text.trim();
+    if (!content) return setError("Write something first");
+    if (content.length > maxLength) return setError(`Use up to ${maxLength} characters (now ${content.length})`);
+
+    setError("");
+    setIsSaving(true);
+    try {
+      const {data} = await apiClient.post<Opinion>("/reviews", {studentId, content});
+      onAdded(data);
+    } catch {
+      setError("Could not save the opinion. Please try again later.");
+      setIsSaving(false);
     }
   };
 
-  const {
-    handleSubmit,
-    setValue,
-    register,
-    formState: {errors},
-  } = useForm({
-    resolver: yupResolver(schema),
-    defaultValues: {
-      id: uuidv4(),
-      description: "",
-    },
-  });
-
-  const onSubmit = () => {
-    // dispatch(addEvent(data));
-    // reset();
-    // dispatch(closeModal({modalName: 'addEventModal'}));
-    alert("Modal ")
-  };
-
-  if (!browserSupportsSpeechRecognition) {
-    alert("Your browser does not support speech recognition");
-  }
-
   return (
     <Modal title="Add new opinion" onClose={onClose}>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <Field id="description" label="Description" error={errors.description?.message}>
-          <textarea
-            id="description"
-            {...register("description")}
-            className={`${inputClass} resize-y`}
-            rows={5}
-            placeholder="Write your message here..."
-            value={`${savedTranscript} ${transcript}`.trim()}
-            onChange={(e) => setValue("description", e.target.value)}
-          />
+      <form onSubmit={handleSubmit}>
+        <Field id="content" label="Opinion" error={error}>
+          <textarea id="content" rows={5} value={text} onChange={(e) => keepText(e.target.value)}
+                    className={`${inputClass} resize-y`} placeholder="How is the child doing?"/>
         </Field>
         <div className="mt-5 flex items-center gap-3">
-          <Button variant="secondary" onClick={handleRecord} aria-pressed={listening}>
-            <FontAwesomeIcon icon={faMicrophone}/>
-            {listening ? "Stop" : "Dictate"}
-          </Button>
+          {browserSupportsSpeechRecognition && (
+            <Button variant="secondary" onClick={toggleDictation} aria-pressed={listening}>
+              <FontAwesomeIcon icon={faMicrophone}/>
+              {listening ? "Stop" : "Dictate"}
+            </Button>
+          )}
           {listening && <span className="recording-indicator"></span>}
-          <Button type="submit" className="ml-auto">Add</Button>
+          <Button type="submit" disabled={isSaving} className="ml-auto">Add</Button>
         </div>
       </form>
     </Modal>

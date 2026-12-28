@@ -6,7 +6,7 @@ import ParentsPage from "../ParentsPage";
 const parents = [
   {
     id: 3, firstName: "Maria", lastName: "Lis", email: "maria@example.test",
-    children: [{id: 1, firstName: "Ola", lastName: "Lis", age: 4}, {id: 2, firstName: "Kuba", lastName: "Lis", age: 1}],
+    children: [{id: 1, firstName: "Ola", lastName: "Lis", age: 4, status: "Approved"}, {id: 2, firstName: "Kuba", lastName: "Lis", age: 1, status: "Pending"}],
   },
   {id: 4, firstName: "Piotr", lastName: "Wilk", email: "piotr@example.test", children: []},
 ];
@@ -28,7 +28,7 @@ describe("ParentsPage", () => {
     await screen.findByText("maria@example.test");
     expect(apiClient.get).toHaveBeenCalledWith("/parents");
     expect(within(card("Maria Lis")).getAllByRole("listitem").map((child) => child.textContent))
-      .toEqual(["Ola Lis4 years old", "Kuba Lis1 year old"]);
+      .toEqual(["Ola Lis4 years old", "Kuba Lis1 year oldWaiting for approval"]);
     expect(within(card("Piotr Wilk")).getByText("No children yet")).toBeInTheDocument();
   });
 

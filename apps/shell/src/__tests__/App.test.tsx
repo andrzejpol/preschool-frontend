@@ -45,9 +45,16 @@ const allPages = [...adminPages, ...studentPages, "/settings"];
 
 describe("App routes", () => {
   beforeEach(() => {
-    vi.spyOn(apiClient, "get").mockImplementation(async (url) => ({
-      data: url === "/groups" ? [{id: 1, name: "Motylki", supervisor: "Anna"}] : [],
-    }));
+    const student = {
+      studentId: 1, firstName: "Ola", lastName: "Lis", dateOfBirth: "2022-03-10", age: 4, status: "Approved",
+      parent: {id: 3, firstName: "Maria", lastName: "Lis"},
+    };
+    const responses: Record<string, unknown> = {
+      "/groups": [{id: 1, name: "Motylki", supervisor: "Anna"}],
+      "/students": [student],
+      "/students/1": student,
+    };
+    vi.spyOn(apiClient, "get").mockImplementation(async (url) => ({data: responses[url] ?? []}));
   });
 
   afterEach(() => vi.restoreAllMocks());
@@ -75,6 +82,15 @@ describe("App routes", () => {
     expect(forbidden()).toBeInTheDocument();
   });
 
+  it("opens /dashboard/children only for a parent", async () => {
+    const {unmount} = openPage("/dashboard/children", "Parent");
+    expect(await screen.findByText("You have not added any children yet.")).toBeInTheDocument();
+    unmount();
+
+    openPage("/dashboard/children", "Admin");
+    expect(forbidden()).toBeInTheDocument();
+  });
+
   it("opens /settings for a parent", () => {
     openPage("/settings", "Parent");
     expect(forbidden()).not.toBeInTheDocument();
@@ -88,12 +104,6 @@ describe("App routes", () => {
   it.each(allPages)("sends %s to the login page without a session", (path) => {
     openPage(path, null);
     expect(screen.getByRole("button", {name: "Log In"})).toBeInTheDocument();
-  });
-
-  it("hides student shortcuts a teacher cannot open", () => {
-    openPage("/dashboard/students/1", "Teacher");
-    expect(screen.getByText("Opinions")).toBeInTheDocument();
-    expect(screen.queryByText("Shortcuts")).not.toBeInTheDocument();
   });
 
   // Przechodzi po linkach od strony głównej, więc nowy link donikąd od razu tu wyjdzie.

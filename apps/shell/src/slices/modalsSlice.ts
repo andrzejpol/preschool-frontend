@@ -4,12 +4,6 @@ const initialState = {
   addEventModal: {
     isOpen: false,
   },
-  addStudentModal: {
-    isOpen: false,
-  },
-  addOpinionModal: {
-    isOpen: false,
-  }
 };
 
 type ModalAction = PayloadAction<{ modalName: keyof typeof initialState }>;

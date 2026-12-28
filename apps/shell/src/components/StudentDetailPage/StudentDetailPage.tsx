@@ -1,98 +1,100 @@
-import {Avatar, Button} from "@preschool/ui";
+import {useEffect, useState} from "react";
+import {useParams} from "react-router-dom";
+import {toast} from "react-toastify";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faPlus} from "@fortawesome/free-solid-svg-icons";
-import {Link} from "react-router-dom";
-import {closeModal, openModal} from "../../slices/modalsSlice.ts";
-import {pageRoles} from "../../pageRoles.ts";
-import {useAppDispatch, useAppSelector, useUserRole} from "../../store/hooks.ts";
-import ProfileCard from "../ProfileCard";
-import AddOpinionModal from "../AddOpinionModal/AddOpinionModal.tsx";
+import {apiClient} from "@preschool/auth";
+import {Avatar, Button, Spinner} from "@preschool/ui";
+import {formatAge, type Student} from "../../children.ts";
+import AddOpinionModal, {type Opinion} from "../AddOpinionModal";
+import type {LoadStatus} from "../PeopleList";
+import StatusBadge from "../StatusBadge";
 
-const opinions = [
-  {
-    id: 1,
-    from: "Joe Doe",
-    date: "02.09.2024",
-    message:
-      "Lucas is an imaginative and energetic preschooler who brings a sense of adventure to everything he does. He’s always the first to suggest playing make-believe games, where he becomes a brave knight or a daring astronaut. In the classroom, Lucas is curious and eager to learn, often asking questions that show his deep interest in the world around him. However, his enthusiasm can sometimes lead to impatience, especially when he has to wait his turn or sit still during storytime. Despite this, Lucas is kind-hearted and quick to share his toys, making him a favorite among his peers. With gentle guidance, he’s learning to balance his excitement with patience, and his infectious smile lights up every room he enters."
-  },
-  {
-    id: 2,
-    from: "Joe Doe",
-    date: "03.09.2024",
-    message:
-      "Lucas is an imaginative and energetic preschooler who brings a sense of adventure to everything he does. He’s always the first to suggest playing make-believe games, where he becomes a brave knight or a daring astronaut. In the classroom, Lucas is curious and eager to learn, often asking questions that show his deep interest in the world around him. However, his enthusiasm can sometimes lead to impatience, especially when he has to wait his turn or sit still during storytime. Despite this, Lucas is kind-hearted and quick to share his toys, making him a favorite among his peers. With gentle guidance, he’s learning to balance his excitement with patience, and his infectious smile lights up every room he enters."
-  }, {
-    id: 3,
-    from: "Joe Doe",
-    date: "04.09.2024",
-    message:
-      "Lucas is an imaginative and energetic preschooler who brings a sense of adventure to everything he does. He’s always the first to suggest playing make-believe games, where he becomes a brave knight or a daring astronaut. In the classroom, Lucas is curious and eager to learn, often asking questions that show his deep interest in the world around him. However, his enthusiasm can sometimes lead to impatience, especially when he has to wait his turn or sit still during storytime. Despite this, Lucas is kind-hearted and quick to share his toys, making him a favorite among his peers. With gentle guidance, he’s learning to balance his excitement with patience, and his infectious smile lights up every room he enters."
-  },
-]
-
-const allShortcuts = [
-  {label: "Groups", href: "/dashboard/groups", roles: pageRoles.groups},
-  {label: "Parents", href: "/dashboard/parents", roles: pageRoles.parents},
-];
+const panelClass = "rounded-3xl bg-white p-6 ring-1 ring-preschoolLine";
 
 const StudentDetailPage = () => {
-  const dispatch = useAppDispatch();
-  const role = useUserRole();
-  const shortcuts = allShortcuts.filter(({roles}) => roles.some((allowed) => allowed === role));
-  const isAddOpinionModalOpen = useAppSelector((state) => state.modals.addOpinionModal.isOpen);
+  const {id} = useParams();
+  const [student, setStudent] = useState<Student | null>(null);
+  const [opinions, setOpinions] = useState<Opinion[]>([]);
+  const [status, setStatus] = useState<LoadStatus>("loading");
+  const [isAdding, setIsAdding] = useState(false);
+
+  useEffect(() => {
+    Promise.all([
+      apiClient.get<Student>(`/students/${id}`),
+      apiClient.get<Opinion[]>(`/reviews/student/${id}`),
+    ])
+      .then(([studentResponse, opinionsResponse]) => {
+        setStudent(studentResponse.data);
+        setOpinions(opinionsResponse.data);
+        setStatus("ready");
+      })
+      .catch(() => setStatus("failed"));
+  }, [id]);
+
+  const handleAdded = (opinion: Opinion) => {
+    setOpinions((current) => [opinion, ...current]);
+    setIsAdding(false);
+    toast.success("The opinion has been added.");
+  };
+
+  if (status === "loading") {
+    return <div className="p-4 lg:p-8 lg:pt-4"><div className={panelClass}><Spinner label="Loading the child..."/></div></div>;
+  }
+
+  if (status === "failed" || !student) {
+    return (
+      <div className="p-4 lg:p-8 lg:pt-4">
+        <p role="alert" className={`${panelClass} text-sm font-semibold text-preschoolDanger`}>
+          Could not load this child. Please go back to Students and try again.
+        </p>
+      </div>
+    );
+  }
+
+  const name = `${student.firstName} ${student.lastName}`;
 
   return (
-    <div className="flex flex-col items-start gap-6 p-4 lg:p-8 lg:pt-4 xl:flex-row">
-      <div className="w-full xl:flex-1">
-        <ProfileCard
-          name="Leonard Snyder"
-          about="Lorem ipsum, dolor sit amet. Concectetur adipiscing elit."
-          photo="https://static.vecteezy.com/system/resources/previews/029/364/950/non_2x/3d-carton-of-boy-going-to-school-ai-photo.jpg"
-          bloodType="A+"
-          date="January 2025"
-          email="leonardsnyder@gmail.com"
-          phone="+48 609443221"
-        />
-        <div className="mb-4 mt-8 flex items-center justify-between">
-          <h2 className="text-lg font-extrabold">Opinions</h2>
-          <Button onClick={() => dispatch(openModal({modalName: 'addOpinionModal'}))}>
+    <div className="max-w-4xl p-4 lg:p-8 lg:pt-4">
+      <section className={`${panelClass} flex flex-col gap-5 sm:flex-row sm:items-center`}>
+        <Avatar name={name} className="h-20 w-20 text-2xl"/>
+        <div>
+          <h1 className="text-2xl font-extrabold">{name}</h1>
+          <p className="mt-1 text-preschoolMuted">{formatAge(student.age)}, born {student.dateOfBirth}</p>
+          <p className="text-preschoolMuted">Parent: {student.parent.firstName} {student.parent.lastName}</p>
+          {student.status !== "Approved" && <div className="mt-3"><StatusBadge status={student.status}/></div>}
+        </div>
+      </section>
+
+      <div className="mb-4 mt-8 flex items-center justify-between">
+        <h2 className="text-lg font-extrabold">Opinions</h2>
+        {student.status === "Approved" && (
+          <Button onClick={() => setIsAdding(true)}>
             <FontAwesomeIcon icon={faPlus}/>
             Add opinion
           </Button>
-        </div>
-        <div className="flex flex-col gap-4">
-          {opinions.map((opinion) => (
-            <article key={opinion.id} className="rounded-2xl bg-white p-6 ring-1 ring-preschoolLine">
+        )}
+      </div>
+      {opinions.length === 0 && <p className={`${panelClass} text-preschoolMuted`}>No opinions yet.</p>}
+      <div className="flex flex-col gap-4">
+        {opinions.map((opinion) => {
+          const author = `${opinion.author.firstName} ${opinion.author.lastName}`;
+
+          return (
+            <article key={opinion.id} className={panelClass}>
               <div className="mb-3 flex items-center gap-3">
-                <Avatar name={opinion.from}/>
+                <Avatar name={author}/>
                 <div>
-                  <h3 className="text-sm font-bold">{opinion.from}</h3>
-                  <p className="text-xs text-preschoolMuted">{opinion.date}</p>
+                  <h3 className="text-sm font-bold">{author}</h3>
+                  <p className="text-xs text-preschoolMuted">{new Date(opinion.createdAt).toLocaleDateString("en-GB")}</p>
                 </div>
               </div>
-              <p className="max-w-prose leading-relaxed">{opinion.message}</p>
+              <p className="max-w-prose whitespace-pre-line break-words leading-relaxed">{opinion.content}</p>
             </article>
-          ))}
-        </div>
+          );
+        })}
       </div>
-      <div className="flex w-full flex-col gap-6 xl:w-80">
-        {shortcuts.length > 0 && (
-          <section className="rounded-2xl bg-white p-6 ring-1 ring-preschoolLine">
-            <h2 className="text-lg font-extrabold">Shortcuts</h2>
-            <div className="mt-4 flex flex-wrap gap-2 text-sm font-bold text-preschoolDeep">
-              {shortcuts.map(({label, href}) => (
-                <Link key={href} to={href}
-                      className="rounded-xl bg-preschoolTint px-3 py-2 hover:bg-preschoolSecondaryLight hover:text-preschoolInk">{label}</Link>
-              ))}
-            </div>
-          </section>
-        )}
-        <section className="rounded-2xl bg-white p-6 ring-1 ring-preschoolLine">
-          <h2 className="text-lg font-extrabold">Parents</h2>
-        </section>
-      </div>
-      {isAddOpinionModalOpen && <AddOpinionModal onClose={() => dispatch(closeModal({modalName: 'addOpinionModal'}))}/>}
+      {isAdding && <AddOpinionModal studentId={student.studentId} onAdded={handleAdded} onClose={() => setIsAdding(false)}/>}
     </div>
   );
 };

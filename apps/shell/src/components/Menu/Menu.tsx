@@ -3,7 +3,7 @@ import Wordmark from "../Wordmark";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {
   faCalendarDays,
-  faChalkboardUser, faClipboardUser,
+  faChalkboardUser, faChildReaching, faClipboardUser,
   faGear, faGraduationCap,
   faHouse, faMessage, faPeopleGroup,
   faPersonBreastfeeding,
@@ -49,6 +49,12 @@ const menuItems: { title: string; items: MenuItem[] }[] = [
         label: "Parents",
         href: "/dashboard/parents",
         visible: pageRoles.parents,
+      },
+      {
+        icon: faChildReaching,
+        label: "My children",
+        href: "/dashboard/children",
+        visible: pageRoles.children,
       },
       {
         icon: faPeopleGroup,

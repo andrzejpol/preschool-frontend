@@ -8,6 +8,7 @@ import NotFoundPage from "./components/NotFoundPage";
 import TeachersPage from "./components/TeachersPage";
 import StudentsPage from "./components/StudentsPage";
 import ParentsPage from "./components/ParentsPage";
+import ChildrenPage from "./components/ChildrenPage";
 import EventsPage from "./components/EventsPage";
 import UsersPage from "./components/UsersPage";
 import AttendancePage from "./components/AttendancePage";
@@ -50,6 +51,9 @@ function App() {
           }/>
           <Route path="parents" element={
             <RoleBasedRoute allowedRoles={pageRoles.parents}><ParentsPage/></RoleBasedRoute>
+          }/>
+          <Route path="children" element={
+            <RoleBasedRoute allowedRoles={pageRoles.children}><ChildrenPage/></RoleBasedRoute>
           }/>
           <Route path="groups" element={
             <RoleBasedRoute allowedRoles={pageRoles.groups}>

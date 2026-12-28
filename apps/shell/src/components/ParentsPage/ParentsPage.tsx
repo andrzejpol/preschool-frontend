@@ -1,12 +1,12 @@
 import {useEffect, useState} from "react";
 import {apiClient} from "@preschool/auth";
+import {type Child, formatAge} from "../../children.ts";
 import PeopleList, {type LoadStatus, type Person} from "../PeopleList";
+import StatusBadge from "../StatusBadge";
 
 type Parent = Person & {
-  children: { id: number; firstName: string; lastName: string; age: number }[];
+  children: Child[];
 };
-
-const formatAge = (age: number) => age === 1 ? "1 year old" : `${age} years old`;
 
 const ParentsPage = () => {
   const [parents, setParents] = useState<Parent[]>([]);
@@ -29,9 +29,10 @@ const ParentsPage = () => {
       ) : (
         <ul aria-label="Children" className="flex flex-col gap-2">
           {parent.children.map((child) => (
-            <li key={child.id} className="flex items-baseline justify-between gap-4 rounded-xl bg-preschoolMist px-4 py-2.5">
+            <li key={child.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-xl bg-preschoolMist px-4 py-2.5">
               <span className="font-bold">{child.firstName} {child.lastName}</span>
               <span className="shrink-0 text-sm text-preschoolMuted">{formatAge(child.age)}</span>
+              {child.status !== "Approved" && <div className="w-full"><StatusBadge status={child.status}/></div>}
             </li>
           ))}
         </ul>
