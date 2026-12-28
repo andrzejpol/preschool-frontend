@@ -21,6 +21,7 @@ import GlobalLoader from "./components/GlobalLoader";
 import RoleBasedRoute from "./components/RoleBasedRoute";
 import NotAuthorizedPage from "./components/NonAuthorizedPage";
 import RemoteBoundary from "./components/RemoteBoundary";
+import {pageRoles} from "./pageRoles.ts";
 import {useUserRole} from "./store/hooks.ts";
 
 // Kod Groups jest pobierany z jego własnego serwera dopiero po wejściu na tę stronę.
@@ -42,28 +43,42 @@ function App() {
           </ProtectedRoute>
         }>
           <Route index element={<Dashboard/>}/>
-          <Route path="students" element={<RoleBasedRoute allowedRoles={['Admin', 'Teacher']}>
-            <StudentsPage/>
-          </RoleBasedRoute>}/>
-          <Route path="students/:id" element={<StudentDetailPage/>}/>
+          <Route path="students" element={<RoleBasedRoute allowedRoles={pageRoles.students}/>}>
+            <Route index element={<StudentsPage/>}/>
+            <Route path=":id" element={<StudentDetailPage/>}/>
+          </Route>
+          <Route path="teachers" element={<RoleBasedRoute allowedRoles={pageRoles.teachers}/>}>
+            <Route index element={<TeachersPage/>}/>
+            <Route path=":id" element={<TeacherDetailPage/>}/>
+          </Route>
+          <Route path="parents" element={<RoleBasedRoute allowedRoles={pageRoles.parents}/>}>
+            <Route index element={<ParentsPage/>}/>
+            <Route path=":id" element={<ParentDetailPage/>}/>
+          </Route>
           <Route path="groups" element={
-            <RemoteBoundary name="Groups">
-              <GroupsApp role={role}/>
-            </RemoteBoundary>
+            <RoleBasedRoute allowedRoles={pageRoles.groups}>
+              <RemoteBoundary name="Groups">
+                <GroupsApp role={role}/>
+              </RemoteBoundary>
+            </RoleBasedRoute>
           }/>
-          <Route path="teachers" element={<TeachersPage/>}/>
-          <Route path="teachers/:id" element={<TeacherDetailPage/>}/>
-          <Route path="parents" element={<ParentsPage/>}/>
-          <Route path="parents/:id" element={<ParentDetailPage/>}/>
-          <Route path="attendance" element={<AttendancePage/>}/>
-          <Route path="events" element={<EventsPage/>}/>
-          <Route path="users" element={<RoleBasedRoute allowedRoles={['Admin']}>
-            <UsersPage/>
-          </RoleBasedRoute>}/>
-          <Route path="messages" element={<p>Messages</p>}/>
+          <Route path="attendance" element={
+            <RoleBasedRoute allowedRoles={pageRoles.attendance}><AttendancePage/></RoleBasedRoute>
+          }/>
+          <Route path="events" element={
+            <RoleBasedRoute allowedRoles={pageRoles.events}><EventsPage/></RoleBasedRoute>
+          }/>
+          <Route path="users" element={
+            <RoleBasedRoute allowedRoles={pageRoles.users}><UsersPage/></RoleBasedRoute>
+          }/>
+          <Route path="messages" element={
+            <RoleBasedRoute allowedRoles={pageRoles.messages}><p>Messages</p></RoleBasedRoute>
+          }/>
           <Route path="not-authorized" element={<NotAuthorizedPage/>}/>
         </Route>
-        <Route path="/settings" element={<p>Settings</p>}/>
+        <Route path="/settings" element={
+          <RoleBasedRoute allowedRoles={pageRoles.settings}><p>Settings</p></RoleBasedRoute>
+        }/>
         <Route path="/login" element={<Login/>}/>
         <Route path="/register" element={<Register/>}/>
         <Route path="/logout" element={<Logout/>}/>

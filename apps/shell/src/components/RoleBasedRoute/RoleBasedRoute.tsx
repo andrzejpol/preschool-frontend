@@ -1,10 +1,11 @@
 import type {ReactNode} from "react";
-import {Navigate} from "react-router-dom";
+import {Navigate, Outlet} from "react-router-dom";
 import type {UserRole} from "@preschool/auth";
 import {useUserRole} from "../../store/hooks.ts";
 
 type RoleBasedRouteProps = {
-  children: ReactNode;
+  // Bez children chroni wszystkie trasy zagnieżdżone, np. listę i szczegóły.
+  children?: ReactNode;
   allowedRoles: UserRole[];
 };
 
@@ -15,7 +16,7 @@ const RoleBasedRoute = ({children, allowedRoles}: RoleBasedRouteProps) => {
     return <Navigate to="/dashboard/not-authorized" replace/>;
   }
 
-  return children;
+  return children ?? <Outlet/>;
 };
 
 export default RoleBasedRoute;

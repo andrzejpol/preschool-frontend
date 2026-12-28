@@ -1,3 +1,4 @@
+import {fileURLToPath} from 'node:url'
 import {federation} from '@module-federation/vite'
 import react from '@vitejs/plugin-react'
 import {loadEnv} from 'vite'
@@ -43,6 +44,10 @@ export default defineConfig(({mode}) => {
       globals: true,
       environment: 'jsdom',
       setupFiles: './src/setupTests.js',
+      // W testach nie ma serwera Groups, więc import prowadzi wprost do kodu.
+      alias: {
+        'groups/GroupsApp': fileURLToPath(new URL('../groups/src/GroupsApp.tsx', import.meta.url)),
+      },
     },
   };
 });

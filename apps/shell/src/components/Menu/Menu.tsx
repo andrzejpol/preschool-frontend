@@ -13,6 +13,7 @@ import {
   type IconDefinition
 } from "@fortawesome/free-solid-svg-icons";
 import type {UserRole} from "@preschool/auth";
+import {pageRoles} from "../../pageRoles.ts";
 import {useUserRole} from "../../store/hooks.ts";
 
 type MenuItem = {
@@ -36,7 +37,7 @@ const menuItems: { title: string; items: MenuItem[] }[] = [
         icon: faChalkboardUser,
         label: "Teachers",
         href: "/dashboard/teachers",
-        visible: ["Admin"],
+        visible: pageRoles.teachers,
       },
       {
         icon: faChild,
@@ -48,43 +49,43 @@ const menuItems: { title: string; items: MenuItem[] }[] = [
         icon: faGraduationCap,
         label: "Students",
         href: "/dashboard/students",
-        visible: ["Admin", "Teacher"],
+        visible: pageRoles.students,
       },
       {
         icon: faPersonBreastfeeding,
         label: "Parents",
         href: "/dashboard/parents",
-        visible: ["Admin"],
+        visible: pageRoles.parents,
       },
       {
         icon: faPeopleGroup,
         label: "Groups",
         href: "/dashboard/groups",
-        visible: ["Admin"],
+        visible: pageRoles.groups,
       },
       {
         icon: faClipboardUser,
         label: "Attendance",
         href: "/dashboard/attendance",
-        visible: ["Admin"],
+        visible: pageRoles.attendance,
       },
       {
         icon: faCalendarDays,
         label: "Events",
         href: "/dashboard/events",
-        visible: ["Admin"],
+        visible: pageRoles.events,
       },
       {
         icon: faUserGear,
         label: "Users",
         href: "/dashboard/users",
-        visible: ["Admin"],
+        visible: pageRoles.users,
       },
       {
         icon: faMessage,
         label: "Messages",
         href: "/dashboard/messages",
-        visible: ["Admin"],
+        visible: pageRoles.messages,
       },
       {
         icon: faMessage,
@@ -107,7 +108,7 @@ const menuItems: { title: string; items: MenuItem[] }[] = [
         icon: faGear,
         label: "Settings",
         href: "/settings",
-        visible: ["Admin", "Teacher", "Parent"],
+        visible: pageRoles.settings,
       },
       {
         icon: faRightFromBracket,

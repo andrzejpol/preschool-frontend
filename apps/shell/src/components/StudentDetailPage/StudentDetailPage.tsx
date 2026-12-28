@@ -3,7 +3,8 @@ import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faPlus} from "@fortawesome/free-solid-svg-icons";
 import {Link} from "react-router-dom";
 import {closeModal, openModal} from "../../slices/modalsSlice.ts";
-import {useAppDispatch, useAppSelector} from "../../store/hooks.ts";
+import {pageRoles} from "../../pageRoles.ts";
+import {useAppDispatch, useAppSelector, useUserRole} from "../../store/hooks.ts";
 import ProfileCard from "../ProfileCard";
 import AddOpinionModal from "../AddOpinionModal/AddOpinionModal.tsx";
 
@@ -32,6 +33,8 @@ const opinions = [
 
 const StudentDetailPage = () => {
   const dispatch = useAppDispatch();
+  const role = useUserRole();
+  const canSeeParents = pageRoles.parents.some((allowed) => allowed === role);
   const isAddOpinionModalOpen = useAppSelector((state) => state.modals.addOpinionModal.isOpen);
 
   return (
@@ -74,8 +77,10 @@ const StudentDetailPage = () => {
           <div className="mt-4 flex flex-wrap gap-2 text-sm font-bold text-preschoolDeep">
             <Link to={"/dashboard/classes"}
                   className="rounded-xl bg-preschoolTint px-3 py-2 hover:bg-preschoolSecondaryLight hover:text-preschoolInk">Student&apos;s Classes</Link>
-            <Link to={"/dashboard/parents"}
-                  className="rounded-xl bg-preschoolTint px-3 py-2 hover:bg-preschoolSecondaryLight hover:text-preschoolInk">Student&apos;s Parents</Link>
+            {canSeeParents && (
+              <Link to={"/dashboard/parents"}
+                    className="rounded-xl bg-preschoolTint px-3 py-2 hover:bg-preschoolSecondaryLight hover:text-preschoolInk">Student&apos;s Parents</Link>
+            )}
           </div>
         </section>
         <section className="rounded-2xl bg-white p-6 ring-1 ring-preschoolLine">
