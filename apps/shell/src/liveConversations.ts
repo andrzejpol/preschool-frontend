@@ -1,8 +1,6 @@
 import {HubConnectionBuilder, LogLevel} from "@microsoft/signalr";
 import {apiClient, getCurrentUser, getToken} from "@preschool/auth";
 
-// Numer dziecka, którego rozmowa się zmieniła, ogłoszenia, albo null po przerwie w połączeniu:
-// wtedy nie wiadomo, co nas ominęło.
 type Change = number | "announcements" | null;
 type Listener = (change: Change) => void;
 
@@ -18,8 +16,6 @@ export const subscribeToConversations = (listener: Listener) => {
 
 const retryDelay = 5000;
 
-// Otwiera jedno połączenie dla całej aplikacji i zwraca funkcję, która je zamyka.
-// Serwer przysyła tylko sygnał, a treść pobiera się zwykłym zapytaniem do API.
 export const connectToConversations = () => {
   let isStopped = false;
   let retryTimer: ReturnType<typeof setTimeout>;
@@ -33,11 +29,9 @@ export const connectToConversations = () => {
     .build();
 
   const start = async () => {
-    // Po wygaśnięciu tokenu ponawianie nic nie da.
     if (isStopped || !getCurrentUser()) return;
     try {
       await connection.start();
-      // Coś mogło przyjść między wczytaniem strony a połączeniem.
       if (!isStopped) notify(null);
     } catch {
       retry();

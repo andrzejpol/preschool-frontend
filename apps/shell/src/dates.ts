@@ -2,7 +2,10 @@
 // a do tego zwykłe porównanie tekstów ustawia je w kolejności.
 export type DateRange = { from: string; to: string };
 
-export const today = () => new Date().toLocaleDateString("en-CA");
+// Dzień według czasu lokalnego. toISOString dałoby dzień w UTC, czyli w nocy wczorajszy.
+export const toDay = (date: Date) => date.toLocaleDateString("en-CA");
+
+export const today = () => toDay(new Date());
 
 const dayLength = 24 * 60 * 60 * 1000;
 

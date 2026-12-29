@@ -22,9 +22,6 @@ export default {
                 preschoolMist: "#F2F7F5",
                 preschoolDanger: "#B93A20",
                 preschoolDangerTint: "#FDEDE8",
-                // Para sprawdzona pod kątem daltonizmu, tylko do wykresów.
-                chartTeal: "#009C8D",
-                chartOlive: "#98A11A",
             },
         },
     },

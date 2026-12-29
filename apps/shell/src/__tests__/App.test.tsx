@@ -63,6 +63,10 @@ describe("App routes", () => {
       "/groups": [{id: 1, name: "Motylki", supervisor: "Anna"}],
       "/students": [student],
       "/students/1": student,
+      "/dashboard": {
+        children: 1, childrenInGroups: 1, parents: 1, groups: 1, teachers: 1, withoutGroup: 0, applications: 1,
+        week: [{date: "2026-12-28", present: 1, absent: 0}],
+      },
     };
     vi.spyOn(apiClient, "get").mockImplementation(async (url) => ({data: responses[url] ?? []}));
   });
