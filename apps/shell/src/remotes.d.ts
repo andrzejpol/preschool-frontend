@@ -9,8 +9,15 @@ declare module "groups/GroupsApp" {
 }
 
 declare module "messages/MessagesApp" {
+  import type {UserData} from "@preschool/auth";
   import type {ComponentType} from "react";
 
-  const MessagesApp: ComponentType<{ userId: string; onUnreadChange: () => void }>;
+  const MessagesApp: ComponentType<{
+    userId: string;
+    role: UserData["userRole"];
+    unread: { conversations: number; announcements: number };
+    onUnreadChange: () => void;
+    subscribe: (listener: (change: number | "announcements" | null) => void) => () => void;
+  }>;
   export default MessagesApp;
 }

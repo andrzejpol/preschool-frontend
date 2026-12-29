@@ -1,0 +1,21 @@
+import type {Person} from "./conversations.ts";
+
+// Typ zgodny z AnnouncementResponse w backendzie.
+export type Announcement = {
+  id: number;
+  author: Person;
+  // null oznacza całe przedszkole.
+  group: string | null;
+  title: string;
+  content: string;
+  createdAt: string;
+  // Tylko dla rodzica.
+  isRead: boolean | null;
+  // Tylko dla pracowników: ilu z obecnych rodziców przeczytało.
+  readCount: number | null;
+  parentCount: number | null;
+};
+
+export type AnnouncementGroup = { id: number; name: string };
+
+export const wholePreschool = "Whole preschool";

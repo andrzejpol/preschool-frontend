@@ -7,10 +7,13 @@ import {getCurrentUser} from "@preschool/auth";
 import "./standalone.css";
 import MessagesApp from "./MessagesApp.tsx";
 
+const user = getCurrentUser();
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
-      <MessagesApp userId={getCurrentUser()?.userId ?? ""} onUnreadChange={() => {}}/>
+      <MessagesApp userId={user?.userId ?? ""} role={user?.userRole ?? ""} unread={{conversations: 0, announcements: 0}}
+                   onUnreadChange={() => {}} subscribe={() => () => {}}/>
     </BrowserRouter>
   </StrictMode>,
 );

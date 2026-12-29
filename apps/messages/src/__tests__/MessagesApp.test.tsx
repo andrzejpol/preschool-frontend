@@ -1,8 +1,9 @@
-import {fireEvent, render, screen, waitFor, within} from "@testing-library/react";
+import {act, fireEvent, render, screen, waitFor, within} from "@testing-library/react";
 import {MemoryRouter} from "react-router-dom";
 import {beforeEach, describe, expect, it, vi} from "vitest";
 import {apiClient} from "@preschool/auth";
-import MessagesApp from "../MessagesApp.tsx";
+import {mergeMessages} from "../conversations.ts";
+import MessagesApp, {type LiveChange} from "../MessagesApp.tsx";
 
 vi.mock("@preschool/auth", () => ({apiClient: {get: vi.fn(), post: vi.fn(), put: vi.fn()}}));
 
@@ -20,6 +21,14 @@ const jan = {...ola, childId: 5, firstName: "Jan", lastName: "Wilk", groups: [],
 describe("MessagesApp", () => {
   let responses: Record<string, unknown>;
   const onUnreadChange = vi.fn();
+  const listeners = new Set<(change: LiveChange) => void>();
+  const subscribe = (listener: (change: LiveChange) => void) => {
+    listeners.add(listener);
+    return () => {
+      listeners.delete(listener);
+    };
+  };
+  const signal = (change: LiveChange) => act(async () => listeners.forEach((listener) => listener(change)));
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -38,7 +47,8 @@ describe("MessagesApp", () => {
   // Domyślnie patrzy Anna, nauczycielka.
   const renderApp = (path = "/", userId = "2") => render(
     <MemoryRouter initialEntries={[path]}>
-      <MessagesApp userId={userId} onUnreadChange={onUnreadChange}/>
+      <MessagesApp userId={userId} role={userId === "3" ? "Parent" : "Teacher"}
+                   unread={{conversations: 0, announcements: 0}} onUnreadChange={onUnreadChange} subscribe={subscribe}/>
     </MemoryRouter>
   );
   const list = () => screen.findByRole("list", {name: "Conversations"});
@@ -124,6 +134,72 @@ describe("MessagesApp", () => {
     await waitFor(async () => expect((await shownMessages())[0]).toContain("First"));
     expect(apiClient.get).toHaveBeenLastCalledWith("/conversations/1/messages", {params: {before: 10}});
     expect(screen.queryByRole("button", {name: "Show earlier messages"})).not.toBeInTheDocument();
+
+    // Po długiej przerwie zostaje sama nowa strona, więc starsze znów trzeba móc doczytać.
+    responses["/conversations/1/messages"] = Array.from({length: 50}, (_, i) => message(i + 100, maria, `M${i + 100}`));
+    await signal(null);
+    expect(await shownMessages()).toHaveLength(50);
+    expect(screen.getByRole("button", {name: "Show earlier messages"})).toBeInTheDocument();
+  });
+
+  it("shows a new message at once and marks it as read", async () => {
+    renderApp("/?child=1");
+    await shownMessages();
+    await waitFor(() => expect(apiClient.put).toHaveBeenCalledTimes(1));
+
+    const thanks = message(9, maria, "Thank you");
+    responses["/conversations/1/messages"] = [message(6, anna, "Good morning"), slept, thanks];
+    responses["/conversations"] = [{...ola, lastMessage: thanks, unreadCount: 0}, jan];
+    await signal(1);
+    expect((await shownMessages()).at(-1)).toBe("Maria Lis (parent): Thank you");
+    expect(within(await list()).getAllByRole("listitem")[0]).toHaveTextContent("Thank you");
+    expect(apiClient.put).toHaveBeenLastCalledWith("/conversations/1/read", {lastMessageId: 9});
+
+    // Sygnał bez nowej wiadomości nie wysyła nic więcej, więc nie zapętla się z własnym odczytem.
+    await signal(1);
+    expect(apiClient.put).toHaveBeenCalledTimes(2);
+  });
+
+  it("refreshes only the list when another conversation changes", async () => {
+    renderApp("/?child=5");
+    await screen.findByText("No messages yet.");
+    responses["/conversations"] = [{...ola, unreadCount: 3}, jan];
+    await signal("announcements");
+    expect(await list()).not.toHaveTextContent("3 unread");
+    await signal(1);
+    expect(await list()).toHaveTextContent("3 unread");
+    expect(vi.mocked(apiClient.get).mock.calls.filter(([url]) => url.endsWith("/messages"))).toHaveLength(1);
+  });
+
+  it("does not mark messages as read in a hidden tab", async () => {
+    const visibility = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+    renderApp("/?child=1");
+    await shownMessages();
+    expect(apiClient.put).not.toHaveBeenCalled();
+
+    visibility.mockReturnValue("visible");
+    fireEvent(document, new Event("visibilitychange"));
+    await waitFor(() => expect(apiClient.put).toHaveBeenCalledWith("/conversations/1/read", {lastMessageId: 7}));
+    visibility.mockRestore();
+  });
+
+  it("keeps what is on the screen when refreshing fails, and stops listening", async () => {
+    const {unmount} = renderApp("/?child=1");
+    await shownMessages();
+    delete responses["/conversations"];
+    await signal(5);
+    expect(await list()).toHaveTextContent("Ola Lis");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    unmount();
+    expect(listeners.size).toBe(0);
+  });
+
+  it("merges messages without duplicates or hidden gaps", () => {
+    const ids = (current: number[], latest: number[]) => mergeMessages(
+      current.map((id) => message(id, maria, "")), latest.map((id) => message(id, maria, "")), 3).map(({id}) => id);
+    expect(ids([1, 2, 3], [2, 3, 4])).toEqual([1, 2, 3, 4]);
+    expect(ids([1, 2, 5], [3, 4])).toEqual([1, 2, 3, 4, 5]);
+    expect(ids([1, 2, 3], [7, 8, 9])).toEqual([7, 8, 9]);
   });
 
   it("explains an empty list and a failure", async () => {

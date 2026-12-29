@@ -10,7 +10,7 @@ export const pageRoles = {
   attendance: ["Admin", "Teacher"],
   events: ["Admin"],
   users: ["Admin"],
-  // Bez dyrekcji: rodzice piszą tu o zdrowiu i sprawach rodzinnych.
-  messages: ["Teacher", "Parent"],
+  // Dyrekcja ma tu tylko ogłoszenia. W rozmowach rodzice piszą o zdrowiu i sprawach rodzinnych.
+  messages: ["Admin", "Teacher", "Parent"],
   settings: ["Admin", "Teacher", "Parent"],
 } satisfies Record<string, UserRole[]>;

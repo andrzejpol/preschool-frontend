@@ -21,6 +21,7 @@ import GlobalLoader from "./components/GlobalLoader";
 import RoleBasedRoute from "./components/RoleBasedRoute";
 import NotAuthorizedPage from "./components/NonAuthorizedPage";
 import RemoteBoundary from "./components/RemoteBoundary";
+import {subscribeToConversations} from "./liveConversations.ts";
 import {pageRoles} from "./pageRoles.ts";
 import {useAppSelector, useRefreshUnreadMessages, useUserRole} from "./store/hooks.ts";
 
@@ -31,6 +32,7 @@ const MessagesApp = lazy(() => import("messages/MessagesApp"));
 function App() {
   const role = useUserRole();
   const userId = useAppSelector((state) => state.userData.userId);
+  const unreadMessages = useAppSelector((state) => state.unreadMessages);
   const refreshUnreadMessages = useRefreshUnreadMessages();
 
   return (
@@ -75,7 +77,8 @@ function App() {
           <Route path="messages" element={
             <RoleBasedRoute allowedRoles={pageRoles.messages}>
               <RemoteBoundary name="Messages">
-                <MessagesApp userId={userId} onUnreadChange={refreshUnreadMessages}/>
+                <MessagesApp userId={userId} role={role} unread={unreadMessages}
+                             onUnreadChange={refreshUnreadMessages} subscribe={subscribeToConversations}/>
               </RemoteBoundary>
             </RoleBasedRoute>
           }/>

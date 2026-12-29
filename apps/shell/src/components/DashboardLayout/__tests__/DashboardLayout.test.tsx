@@ -5,8 +5,13 @@ import configureStore from "redux-mock-store";
 import {apiClient, type UserRole} from "@preschool/auth";
 import DashboardLayout from "../DashboardLayout";
 
+vi.mock("../../../liveConversations.ts", () => ({
+  connectToConversations: () => () => {},
+  subscribeToConversations: () => () => {},
+}));
+
 const renderLayout = (userRole: UserRole) => render(
-  <Provider store={configureStore([])({userData: {userFirstName: "Anna", userRole}, unreadMessages: 0})}>
+  <Provider store={configureStore([])({userData: {userFirstName: "Anna", userRole}, unreadMessages: {conversations: 0, announcements: 0}})}>
     <MemoryRouter initialEntries={["/dashboard/teachers"]}>
       <Routes>
         <Route path="/dashboard" element={<DashboardLayout/>}>

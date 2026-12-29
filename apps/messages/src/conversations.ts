@@ -20,6 +20,15 @@ export type Conversation = {
   unreadCount: number;
 };
 
+// Dokłada świeżo pobrane wiadomości do tych na ekranie. Gdy ominęło nas więcej niż jedna strona,
+// zostaje sama nowa strona, bo inaczej w środku rozmowy powstałaby niewidoczna luka.
+export const mergeMessages = (current: Message[], latest: Message[], pageSize: number) => {
+  const lastShown = current.at(-1);
+  if (lastShown && latest.length === pageSize && latest[0].id > lastShown.id) return latest;
+  return [...new Map([...current, ...latest].map((message) => [message.id, message])).values()]
+    .sort((a, b) => a.id - b.id);
+};
+
 export const fullName = ({firstName, lastName}: { firstName: string; lastName: string }) => `${firstName} ${lastName}`;
 
 export const formatTime = (sentAt: string) => new Date(sentAt)

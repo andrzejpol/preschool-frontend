@@ -13,6 +13,7 @@ import {
   type IconDefinition
 } from "@fortawesome/free-solid-svg-icons";
 import type {UserRole} from "@preschool/auth";
+import {connectToConversations, subscribeToConversations} from "../../liveConversations.ts";
 import {pageRoles} from "../../pageRoles.ts";
 import {useAppSelector, useRefreshUnreadMessages, useUserRole} from "../../store/hooks.ts";
 
@@ -104,7 +105,7 @@ const menuItems: { title: string; items: MenuItem[] }[] = [
 const Menu = () => {
   const role = useUserRole();
   const {pathname} = useLocation();
-  const unreadMessages = useAppSelector((state) => state.unreadMessages);
+  const unreadMessages = useAppSelector((state) => state.unreadMessages.conversations + state.unreadMessages.announcements);
   const refreshUnreadMessages = useRefreshUnreadMessages();
   const hasMessages = pageRoles.messages.some((allowed) => allowed === role);
 
@@ -112,6 +113,17 @@ const Menu = () => {
   useEffect(() => {
     if (hasMessages) refreshUnreadMessages();
   }, [hasMessages, pathname, refreshUnreadMessages]);
+
+  // Menu jest na każdej stronie po zalogowaniu i znika przy wylogowaniu, tak samo jak połączenie.
+  useEffect(() => {
+    if (!hasMessages) return;
+    const unsubscribe = subscribeToConversations(refreshUnreadMessages);
+    const disconnect = connectToConversations();
+    return () => {
+      unsubscribe();
+      disconnect();
+    };
+  }, [hasMessages, refreshUnreadMessages]);
 
   return (
     <>

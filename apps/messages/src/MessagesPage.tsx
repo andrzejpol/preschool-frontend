@@ -1,63 +1,44 @@
-import {useCallback, useEffect, useState} from "react";
-import {useSearchParams} from "react-router-dom";
-import {apiClient} from "@preschool/auth";
-import {Spinner} from "@preschool/ui";
-import ConversationList from "./ConversationList.tsx";
-import ConversationView from "./ConversationView.tsx";
-import type {Conversation, Message} from "./conversations.ts";
+import {Link, useSearchParams} from "react-router-dom";
+import AnnouncementsTab from "./AnnouncementsTab.tsx";
+import ConversationsTab from "./ConversationsTab.tsx";
 import type {MessagesAppProps} from "./MessagesApp.tsx";
 
-const MessagesPage = ({userId, onUnreadChange}: MessagesAppProps) => {
-  const [conversations, setConversations] = useState<Conversation[] | null>(null);
-  const [hasFailed, setHasFailed] = useState(false);
+const MessagesPage = (props: MessagesAppProps) => {
+  const {role, unread} = props;
   const [searchParams] = useSearchParams();
-  const selected = conversations?.find(({childId}) => String(childId) === searchParams.get("child"));
+  // Dyrekcja nie czyta rozmów, więc ma tylko ogłoszenia.
+  const hasConversations = role !== "Admin";
+  const showsAnnouncements = !hasConversations || searchParams.get("tab") === "announcements";
 
-  useEffect(() => {
-    apiClient.get<Conversation[]>("/conversations")
-      .then(({data}) => setConversations(data), () => setHasFailed(true));
-  }, []);
-
-  const handleRead = useCallback((childId: number) => {
-    setConversations((current) => current!.map((item) => item.childId === childId ? {...item, unreadCount: 0} : item));
-    onUnreadChange();
-  }, [onUnreadChange]);
-
-  // Rozmowa z nową wiadomością idzie na początek, tak jak ułoży ją backend.
-  const handleSent = (childId: number, lastMessage: Message) => setConversations((current) => [
-    ...current!.filter((item) => item.childId === childId).map((item) => ({...item, lastMessage})),
-    ...current!.filter((item) => item.childId !== childId),
-  ]);
+  const tabs = [
+    {label: "Conversations", search: "", isCurrent: !showsAnnouncements, count: unread.conversations},
+    {label: "Announcements", search: "?tab=announcements", isCurrent: showsAnnouncements, count: unread.announcements},
+  ];
 
   return (
     <section className="p-4 text-preschoolInk lg:p-8 lg:pt-4">
       {/* Na telefonie otwarta rozmowa zajmuje cały ekran i ma własny nagłówek. */}
-      <h1 className={`mb-5 text-2xl font-extrabold ${selected ? "hidden lg:block" : ""}`}>Messages</h1>
-      <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-preschoolLine">
-        {hasFailed && (
-          <p role="alert" className="p-5 text-sm font-semibold text-preschoolDanger">
-            Could not load the conversations. Please try again later.
-          </p>
-        )}
-        {!conversations && !hasFailed && <Spinner label="Loading conversations..."/>}
-        {conversations?.length === 0 && (
-          <p className="p-5 text-sm text-preschoolMuted">
-            There are no conversations yet. They appear when the preschool accepts a child.
-          </p>
-        )}
-        {conversations && conversations.length > 0 && (
-          <div className={`lg:grid lg:h-[calc(100dvh-11rem)] lg:min-h-96 lg:grid-cols-[20rem_minmax(0,1fr)] ${
-            selected ? "h-[calc(100dvh-6.5rem)] min-h-80" : ""}`}>
-            <div className={`min-h-0 overflow-y-auto border-preschoolLine lg:block lg:border-r ${selected ? "hidden" : ""}`}>
-              <ConversationList conversations={conversations} selectedId={selected?.childId ?? null} userId={userId}/>
-            </div>
-            {selected
-              ? <ConversationView key={selected.childId} conversation={selected} userId={userId}
-                                  onRead={handleRead} onSent={handleSent}/>
-              : <p className="hidden place-self-center text-sm text-preschoolMuted lg:block">Choose a conversation.</p>}
-          </div>
+      <div className={`mb-5 flex-wrap items-center gap-x-6 gap-y-3 ${
+        !showsAnnouncements && searchParams.has("child") ? "hidden lg:flex" : "flex"}`}>
+        <h1 className="text-2xl font-extrabold">{hasConversations ? "Messages" : "Announcements"}</h1>
+        {hasConversations && (
+          <nav aria-label="Messages" className="flex gap-1">
+            {tabs.map(({label, search, isCurrent, count}) => (
+              <Link key={label} to={{search}} aria-current={isCurrent ? "page" : undefined}
+                    className={`flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-preschoolDeep ${
+                      isCurrent ? "bg-preschoolTint text-preschoolDeep" : "text-preschoolMuted hover:text-preschoolInk"}`}>
+                {label}
+                {count > 0 && (
+                  <span className="rounded-full bg-preschoolDeep px-1.5 py-0.5 text-[11px] leading-none text-white">
+                    {count}<span className="sr-only"> unread</span>
+                  </span>
+                )}
+              </Link>
+            ))}
+          </nav>
         )}
       </div>
+      {showsAnnouncements ? <AnnouncementsTab {...props}/> : <ConversationsTab {...props}/>}
     </section>
   );
 };

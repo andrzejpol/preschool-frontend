@@ -11,6 +11,12 @@ import "messages/MessagesApp";
 import App from "../App";
 import store from "../store/store";
 
+// Testy nie łączą się z serwerem.
+vi.mock("../liveConversations.ts", () => ({
+  connectToConversations: () => () => {},
+  subscribeToConversations: () => () => {},
+}));
+
 // Store czyta token już przy imporcie, więc zastępnik musi powstać przed importami.
 const session = vi.hoisted(() => {
   const session = {token: null as string | null};
@@ -68,9 +74,10 @@ describe("App routes", () => {
     expect(await screen.findByText(/There are no conversations yet/)).toBeInTheDocument();
   });
 
-  it("blocks messages for an admin", () => {
+  it("opens only announcements for an admin", async () => {
     openPage(messagesPage, "Admin");
-    expect(forbidden()).toBeInTheDocument();
+    expect(await screen.findByText("There are no announcements yet.")).toBeInTheDocument();
+    expect(vi.mocked(apiClient.get).mock.calls.flat().join()).not.toContain("conversations");
   });
 
   it.each(allPages)("opens %s for an admin", async (path) => {

@@ -4,7 +4,8 @@ import {faArrowLeft} from "@fortawesome/free-solid-svg-icons";
 import {Link} from "react-router-dom";
 import {apiClient} from "@preschool/auth";
 import {Button, inputClass, Spinner} from "@preschool/ui";
-import {type Conversation, formatTime, fullName, type Message} from "./conversations.ts";
+import {type Conversation, formatTime, fullName, mergeMessages, type Message} from "./conversations.ts";
+import type {MessagesAppProps} from "./MessagesApp.tsx";
 
 // Tyle samo wiadomości naraz zwraca backend. Niepełna strona oznacza początek rozmowy.
 const pageSize = 50;
@@ -15,49 +16,68 @@ type ConversationViewProps = {
   userId: string;
   onRead: (childId: number) => void;
   onSent: (childId: number, message: Message) => void;
+  subscribe: MessagesAppProps["subscribe"];
 };
 
-const ConversationView = ({conversation, userId, onRead, onSent}: ConversationViewProps) => {
+const ConversationView = ({conversation, userId, onRead, onSent, subscribe}: ConversationViewProps) => {
   const {childId, parent, teachers} = conversation;
   const [messages, setMessages] = useState<Message[] | null>(null);
-  const [hasOlder, setHasOlder] = useState(false);
+  // Pierwsza wiadomość całej rozmowy, gdy już ją znamy.
+  const [firstId, setFirstId] = useState<number | null>(null);
   const [loadError, setLoadError] = useState("");
   const [text, setText] = useState("");
   const [sendError, setSendError] = useState("");
   const [isSending, setIsSending] = useState(false);
   const url = `/conversations/${childId}`;
+  const hasOlder = !!messages?.length && messages[0].id !== firstId;
 
   useEffect(() => {
     let isCurrent = true;
+    let lastReadId = 0;
 
     const load = async () => {
       try {
         const {data} = await apiClient.get<Message[]>(`${url}/messages`);
         if (!isCurrent) return;
-        setMessages(data);
-        setHasOlder(data.length === pageSize);
+        setLoadError("");
+        setMessages((current) => mergeMessages(current ?? [], data, pageSize));
+        if (data.length > 0 && data.length < pageSize) setFirstId(data[0].id);
 
-        const last = data.at(-1);
-        if (!last) return;
-        // Oznaczamy to, co naprawdę jest na ekranie. Gdy się nie uda, licznik po prostu zostanie.
-        await apiClient.put(`${url}/read`, {lastMessageId: last.id}).then(() => onRead(childId), () => {});
+        // Za przeczytane uznajemy tylko to, co naprawdę jest na ekranie. Gdy się nie uda, licznik po prostu zostanie.
+        const newestId = data.at(-1)?.id ?? 0;
+        if (newestId <= lastReadId || document.visibilityState === "hidden") return;
+        lastReadId = newestId;
+        await apiClient.put(`${url}/read`, {lastMessageId: newestId}).then(() => onRead(childId), () => {
+          lastReadId = 0;
+        });
       } catch {
         if (isCurrent) setLoadError("Could not load the messages. Please try again later.");
       }
     };
+
     load();
+    const unsubscribe = subscribe((changedId) => {
+      if (changedId === null || changedId === childId) load();
+    });
+    // Po powrocie do karty widać wiadomości, które przyszły w tle.
+    const loadWhenVisible = () => {
+      if (document.visibilityState === "visible") load();
+    };
+    document.addEventListener("visibilitychange", loadWhenVisible);
 
     return () => {
       isCurrent = false;
+      unsubscribe();
+      document.removeEventListener("visibilitychange", loadWhenVisible);
     };
-  }, [url, childId, onRead]);
+  }, [url, childId, onRead, subscribe]);
 
   const loadOlder = async () => {
     setLoadError("");
     try {
       const {data} = await apiClient.get<Message[]>(`${url}/messages`, {params: {before: messages![0].id}});
-      setMessages((current) => [...data, ...current!]);
-      setHasOlder(data.length === pageSize);
+      setMessages((current) => mergeMessages(data, current!, Infinity));
+      if (data.length < pageSize) setFirstId((data[0] ?? messages![0]).id);
     } catch {
       setLoadError("Could not load earlier messages. Please try again later.");
     }
@@ -71,7 +91,9 @@ const ConversationView = ({conversation, userId, onRead, onSent}: ConversationVi
     setSendError("");
     try {
       const {data} = await apiClient.post<Message>(`${url}/messages`, {content: text});
-      setMessages((current) => [...current!, data]);
+      // Sygnał na żywo mógł być szybszy i ta wiadomość już tu jest.
+      setMessages((current) => mergeMessages(current!, [data], pageSize));
+      if (messages!.length === 0) setFirstId(data.id);
       // Ktoś mógł już zacząć pisać następną wiadomość.
       setText((current) => current === text ? "" : current);
       onSent(childId, data);

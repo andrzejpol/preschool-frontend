@@ -6,7 +6,7 @@ Monorepo (npm workspaces) przygotowane pod mikrofrontendy.
 |---|---|---|
 | `apps/shell` | `@preschool/shell` | aplikacja: routing, layout, logowanie i pozostałe domeny (port 5173) |
 | `apps/groups` | `@preschool/groups` | mikrofrontend Groups, ładowany przez shell w przeglądarce (port 5174) |
-| `apps/messages` | `@preschool/messages` | mikrofrontend Messages: rozmowy rodziców z nauczycielami (port 5175) |
+| `apps/messages` | `@preschool/messages` | mikrofrontend Messages: rozmowy rodziców z nauczycielami i ogłoszenia (port 5175) |
 | `packages/ui` | `@preschool/ui` | wspólne komponenty: `List`, `ListPage`, `TableSearch`, `ConfirmationPopup` |
 | `packages/auth` | `@preschool/auth` | `apiClient`, logowanie i token, dane użytkownika (slice) |
 
