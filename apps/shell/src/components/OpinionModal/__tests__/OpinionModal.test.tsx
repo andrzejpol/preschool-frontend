@@ -6,13 +6,15 @@ import OpinionModal from "../OpinionModal";
 // Udaje przeglądarkę: koniec nagrania przychodzi dopiero po chwili, tak jak w Chrome.
 // Biblioteka szuka rozpoznawania mowy już przy imporcie, stąd vi.hoisted.
 const microphone = vi.hoisted(() => {
-  const microphone: { isOn: boolean; say: (text: string) => void } = {isOn: false, say: () => {}};
+  const microphone: { isOn: boolean; lang: string; say: (text: string) => void } = {isOn: false, lang: "", say: () => {}};
   class FakeRecognition {
     continuous = false;
+    lang = "";
     onend = () => {};
     onresult: (event: object) => void = () => {};
     start() {
       microphone.isOn = true;
+      microphone.lang = this.lang;
       microphone.say = (transcript) => this.onresult({resultIndex: 0, results: [Object.assign([{transcript, confidence: 1}], {isFinal: false})]});
     }
     stop() {
@@ -48,6 +50,7 @@ describe("OpinionModal", () => {
     fireEvent.change(field(), {target: {value: "Ola"}});
     await dictate("sings well");
     expect(microphone.isOn).toBe(true);
+    expect(microphone.lang).toBe("en-GB");
 
     click("Stop");
     await settle();

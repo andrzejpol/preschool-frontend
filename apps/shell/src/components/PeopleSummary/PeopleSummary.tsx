@@ -1,22 +1,23 @@
 import {Link} from "react-router-dom";
 import type {DashboardData} from "../Dashboard/types.ts";
+import {t, tn} from "../../translations.ts";
 
 const PeopleSummary = ({data}: { data: DashboardData }) => {
   const {children, parents, groups, teachers, withoutGroup, applications} = data;
   const totals = [
-    {label: "Children", count: children},
-    {label: "Parents", count: parents},
-    {label: "Groups", count: groups},
-    {label: "Teachers", count: teachers},
+    {label: t("Children"), count: children},
+    {label: t("Parents"), count: parents},
+    {label: t("Groups"), count: groups},
+    {label: t("Teachers"), count: teachers},
   ];
   // Sprawy, które czekają na dyrekcję.
   const tasks = [
-    {count: applications, text: applications === 1 ? "application to review" : "applications to review"},
-    {count: withoutGroup, text: withoutGroup === 1 ? "child without a group" : "children without a group"},
+    {count: applications, text: tn(applications ?? 0, "{count} application to review", "{count} applications to review")},
+    {count: withoutGroup, text: tn(withoutGroup ?? 0, "{count} child without a group", "{count} children without a group")},
   ].filter(({count}) => count);
 
   return (
-    <section aria-label="People" className="rounded-3xl bg-white p-6 ring-1 ring-preschoolLine sm:p-8">
+    <section aria-label={t("People")} className="rounded-3xl bg-white p-6 ring-1 ring-preschoolLine sm:p-8">
       <div className="grid grid-cols-2 gap-6 sm:flex sm:justify-between">
         {totals.filter(({count}) => count !== null).map(({label, count}) => (
           <div key={label}>
@@ -26,12 +27,12 @@ const PeopleSummary = ({data}: { data: DashboardData }) => {
         ))}
       </div>
       {tasks.length > 0 && (
-        <ul aria-label="To do" className="mt-6 flex flex-wrap gap-3 border-t border-preschoolLine pt-5">
-          {tasks.map(({count, text}) => (
+        <ul aria-label={t("To do")} className="mt-6 flex flex-wrap gap-3 border-t border-preschoolLine pt-5">
+          {tasks.map(({text}) => (
             <li key={text}>
               <Link to="/dashboard/students"
                     className="inline-block rounded-xl bg-preschoolTint px-4 py-2 text-sm font-bold text-preschoolDeep hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-preschoolDeep">
-                {count} {text}
+                {text}
               </Link>
             </li>
           ))}

@@ -4,14 +4,15 @@ import {apiClient, type UserRole} from "@preschool/auth";
 import {Avatar, Button, cellClass, List, ListPage, rowClass, Spinner} from "@preschool/ui";
 import {useAppSelector} from "../../store/hooks.ts";
 import RoleModal, {type User} from "./RoleModal.tsx";
+import {t} from "../../translations.ts";
 
 const columns = [
   {
-    header: "User",
+    header: t("User"),
     accessor: "user"
   },
   {
-    header: "Role",
+    header: t("Role"),
     accessor: "role"
   },
 ];
@@ -39,7 +40,9 @@ const UsersPage = () => {
   const handleSaved = (user: User, role: UserRole) => {
     setUsers((current) => current.map((item) => item.id === user.id ? {...item, role} : item));
     setChangedUser(null);
-    toast.success(`${user.firstName} ${user.lastName} is now: ${role}. The change applies after they log in again.`);
+    toast.success(t("{firstName} {lastName} is now: {role}. The change applies after they log in again.", {
+      firstName: user.firstName, lastName: user.lastName, role: t(role),
+    }));
   };
 
   const filteredUsers = users.filter((user) =>
@@ -56,7 +59,7 @@ const UsersPage = () => {
           <div className="flex items-center gap-3">
             <Avatar name={`${user.firstName} ${user.lastName}`}/>
             <div className="min-w-0">
-              <h3 className="font-bold">{user.firstName} {user.lastName}{isCurrentUser && " (you)"}</h3>
+              <h3 className="font-bold">{user.firstName} {user.lastName}{isCurrentUser && ` (${t("you")})`}</h3>
               <p className="break-all text-xs text-preschoolMuted">{user.email}</p>
             </div>
           </div>
@@ -64,12 +67,14 @@ const UsersPage = () => {
         <td className={cellClass}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className={isGuest ? "rounded-lg bg-preschoolSecondaryLight px-2.5 py-1 text-xs font-bold" : "font-semibold"}>
-              {user.role}
+              {t(user.role)}
             </span>
             {!isCurrentUser && (
               <Button variant={isGuest ? "primary" : "secondary"} onClick={() => setChangedUser(user)}
-                      aria-label={`${isGuest ? "Assign role to" : "Change role of"} ${user.firstName} ${user.lastName}`}>
-                {isGuest ? "Assign role" : "Change role"}
+                      aria-label={isGuest
+                        ? t("Assign role to {name}", {name: `${user.firstName} ${user.lastName}`})
+                        : t("Change role of {name}", {name: `${user.firstName} ${user.lastName}`})}>
+                {isGuest ? t("Assign role") : t("Change role")}
               </Button>
             )}
           </div>
@@ -80,11 +85,11 @@ const UsersPage = () => {
 
   return (
     <>
-      <ListPage title="Users" onSearch={setSearchQuery}>
-        {status === "loading" && <Spinner label="Loading users..."/>}
+      <ListPage title={t("Users")} onSearch={setSearchQuery}>
+        {status === "loading" && <Spinner label={t("Loading users...")}/>}
         {status === "failed" && (
           <p role="alert" className="p-5 text-sm font-semibold text-preschoolDanger">
-            Could not load the users. Please try again later.
+            {t("Could not load the users. Please try again later.")}
           </p>
         )}
         {status === "ready" && <List columns={columns} renderRow={renderRow} data={filteredUsers}/>}

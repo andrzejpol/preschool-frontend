@@ -6,6 +6,7 @@ import {apiClient} from "@preschool/auth";
 import {Button, inputClass, Spinner} from "@preschool/ui";
 import {type Conversation, formatTime, fullName, mergeMessages, type Message} from "./conversations.ts";
 import type {MessagesAppProps} from "./MessagesApp.tsx";
+import {t} from "./translations.ts";
 
 // Tyle samo wiadomości naraz zwraca backend. Niepełna strona oznacza początek rozmowy.
 const pageSize = 50;
@@ -51,7 +52,7 @@ const ConversationView = ({conversation, userId, onRead, onSent, subscribe}: Con
           lastReadId = 0;
         });
       } catch {
-        if (isCurrent) setLoadError("Could not load the messages. Please try again later.");
+        if (isCurrent) setLoadError(t("Could not load the messages. Please try again later."));
       }
     };
 
@@ -79,7 +80,7 @@ const ConversationView = ({conversation, userId, onRead, onSent, subscribe}: Con
       setMessages((current) => mergeMessages(data, current!, Infinity));
       if (data.length < pageSize) setFirstId((data[0] ?? messages![0]).id);
     } catch {
-      setLoadError("Could not load earlier messages. Please try again later.");
+      setLoadError(t("Could not load earlier messages. Please try again later."));
     }
   };
 
@@ -99,7 +100,7 @@ const ConversationView = ({conversation, userId, onRead, onSent, subscribe}: Con
       onSent(childId, data);
     } catch {
       // Tekst zostaje w polu, żeby nie trzeba było pisać od nowa.
-      setSendError("Could not send the message. Please try again.");
+      setSendError(t("Could not send the message. Please try again."));
     } finally {
       setIsSending(false);
     }
@@ -116,7 +117,7 @@ const ConversationView = ({conversation, userId, onRead, onSent, subscribe}: Con
     return (
       <li key={id} className={`flex max-w-[85%] flex-col ${isMine ? "items-end self-end" : "items-start self-start"}`}>
         <p className="mb-1 text-xs text-preschoolMuted">
-          {isMine ? "You" : `${fullName(author)}${author.id === parent.id ? " (parent)" : ""}`}, {formatTime(sentAt)}
+          {isMine ? t("You") : `${fullName(author)}${author.id === parent.id ? ` (${t("parent")})` : ""}`}, {formatTime(sentAt)}
         </p>
         <p className={`whitespace-pre-wrap rounded-2xl px-4 py-2 text-sm [overflow-wrap:anywhere] ${
           isMine ? "bg-preschoolDeep text-white" : "bg-preschoolMist"}`}>
@@ -127,15 +128,15 @@ const ConversationView = ({conversation, userId, onRead, onSent, subscribe}: Con
   };
 
   return (
-    <section aria-label={`Conversation about ${fullName(conversation)}`} className="flex h-full flex-col">
+    <section aria-label={t("Conversation about {name}", {name: fullName(conversation)})} className="flex h-full flex-col">
       <header className="flex items-center gap-2 border-b border-preschoolLine px-4 py-3">
-        <Link to={{search: ""}} aria-label="Back to conversations"
+        <Link to={{search: ""}} aria-label={t("Back to conversations")}
               className="-ml-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-preschoolMist lg:hidden">
           <FontAwesomeIcon icon={faArrowLeft}/>
         </Link>
         <div className="min-w-0">
           <h2 className="font-extrabold">{fullName(conversation)}</h2>
-          <p className="text-xs text-preschoolMuted">Visible to: {[parent, ...teachers].map(fullName).join(", ")}</p>
+          <p className="text-xs text-preschoolMuted">{t("Visible to: {people}", {people: [parent, ...teachers].map(fullName).join(", ")})}</p>
         </div>
       </header>
 
@@ -143,31 +144,31 @@ const ConversationView = ({conversation, userId, onRead, onSent, subscribe}: Con
       <div className="flex min-h-0 flex-1 flex-col-reverse overflow-y-auto p-4">
         <div>
           {loadError && <p role="alert" className="mb-4 text-sm font-semibold text-preschoolDanger">{loadError}</p>}
-          {!messages && !loadError && <Spinner label="Loading messages..."/>}
+          {!messages && !loadError && <Spinner label={t("Loading messages...")}/>}
           {messages?.length === 0 && (
-            <p className="py-10 text-center text-sm text-preschoolMuted">No messages yet.</p>
+            <p className="py-10 text-center text-sm text-preschoolMuted">{t("No messages yet.")}</p>
           )}
           {hasOlder && (
             <div className="mb-4 text-center">
-              <Button variant="secondary" onClick={loadOlder}>Show earlier messages</Button>
+              <Button variant="secondary" onClick={loadOlder}>{t("Show earlier messages")}</Button>
             </div>
           )}
-          {messages && <ol aria-label="Messages" className="flex flex-col gap-4">{messages.map(renderMessage)}</ol>}
+          {messages && <ol aria-label={t("Messages")} className="flex flex-col gap-4">{messages.map(renderMessage)}</ol>}
         </div>
       </div>
 
       {teachers.length === 0 ? (
         <p className="border-t border-preschoolLine p-4 text-sm text-preschoolMuted">
-          You will be able to write when the preschool assigns a teacher to {conversation.firstName}&apos;s group.
+          {t("You will be able to write when the preschool assigns a teacher to {firstName}'s group.", {firstName: conversation.firstName})}
         </p>
       ) : messages && (
         <form onSubmit={handleSubmit} className="border-t border-preschoolLine p-3">
           {sendError && <p role="alert" className="mb-2 text-sm font-semibold text-preschoolDanger">{sendError}</p>}
           <div className="flex items-end gap-2">
-            <textarea aria-label="Message" placeholder="Write a message" rows={2} maxLength={maxLength} value={text}
+            <textarea aria-label={t("Message")} placeholder={t("Write a message")} rows={2} maxLength={maxLength} value={text}
                       onChange={(e) => setText(e.target.value)} onKeyDown={sendOnEnter}
                       className={`${inputClass} resize-none`}/>
-            <Button type="submit" disabled={isSending}>Send</Button>
+            <Button type="submit" disabled={isSending}>{t("Send")}</Button>
           </div>
         </form>
       )}

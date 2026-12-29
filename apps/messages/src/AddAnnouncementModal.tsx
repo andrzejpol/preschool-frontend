@@ -2,6 +2,7 @@ import {type FormEvent, useEffect, useState} from "react";
 import {apiClient} from "@preschool/auth";
 import {Button, Field, inputClass, Modal, Spinner, selectClass} from "@preschool/ui";
 import {type Announcement, type AnnouncementGroup, wholePreschool} from "./announcements.ts";
+import {t} from "./translations.ts";
 
 type AddAnnouncementModalProps = {
   canWriteToAll: boolean;
@@ -23,14 +24,14 @@ const AddAnnouncementModal = ({canWriteToAll, onAdded, onClose}: AddAnnouncement
   useEffect(() => {
     // Backend zwraca tylko grupy, do których ta osoba może pisać.
     apiClient.get<AnnouncementGroup[]>("/announcements/groups")
-      .then(({data}) => setGroups(data), () => setError("Could not load the groups. Please try again later."));
+      .then(({data}) => setGroups(data), () => setError(t("Could not load the groups. Please try again later.")));
   }, []);
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     if (isSending) return;
     if (!title.trim() || !content.trim()) {
-      setError("Write a title and a message.");
+      setError(t("Write a title and a message."));
       return;
     }
 
@@ -42,37 +43,37 @@ const AddAnnouncementModal = ({canWriteToAll, onAdded, onClose}: AddAnnouncement
       });
       onAdded(data);
     } catch {
-      setError("Could not publish the announcement. Please try again.");
+      setError(t("Could not publish the announcement. Please try again."));
       setIsSending(false);
     }
   };
 
   return (
-    <Modal title="New announcement" onClose={onClose}>
-      {!groups && !error && <Spinner label="Loading groups..."/>}
+    <Modal title={t("New announcement")} onClose={onClose}>
+      {!groups && !error && <Spinner label={t("Loading groups...")}/>}
       {groups?.length === 0 && !canWriteToAll ? (
         <p className="text-sm text-preschoolMuted">
-          You can write announcements when the preschool assigns you to a group.
+          {t("You can write announcements when the preschool assigns you to a group.")}
         </p>
       ) : groups && (
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <Field id="announcement-group" label="For the parents of">
+          <Field id="announcement-group" label={t("For the parents of")}>
             <select id="announcement-group" required value={groupId} onChange={(e) => setGroupId(e.target.value)}
                     className={selectClass}>
-              <option value="" disabled>Choose a group</option>
+              <option value="" disabled>{t("Choose a group")}</option>
               {canWriteToAll && <option value={all}>{wholePreschool}</option>}
               {groups.map(({id, name}) => <option key={id} value={id}>{name}</option>)}
             </select>
           </Field>
-          <Field id="announcement-title" label="Title">
+          <Field id="announcement-title" label={t("Title")}>
             <input id="announcement-title" required maxLength={100} value={title}
                    onChange={(e) => setTitle(e.target.value)} className={inputClass}/>
           </Field>
-          <Field id="announcement-content" label="Message">
+          <Field id="announcement-content" label={t("Message")}>
             <textarea id="announcement-content" required rows={5} maxLength={2000} value={content}
                       onChange={(e) => setContent(e.target.value)} className={inputClass}/>
           </Field>
-          <Button type="submit" disabled={isSending} className="self-end">Publish</Button>
+          <Button type="submit" disabled={isSending} className="self-end">{t("Publish")}</Button>
         </form>
       )}
       {error && <p role="alert" className="mt-4 text-sm font-semibold text-preschoolDanger">{error}</p>}

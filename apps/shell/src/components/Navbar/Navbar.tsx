@@ -5,6 +5,7 @@ import {faChevronDown, faGear, faRightFromBracket} from "@fortawesome/free-solid
 import {Avatar} from "@preschool/ui";
 import {pageRoles} from "../../pageRoles.ts";
 import {useAppSelector, useUserRole} from "../../store/hooks.ts";
+import {t} from "../../translations.ts";
 
 const Navbar = () => {
   const userFirstName = useAppSelector((state) => state.userData.userFirstName);
@@ -35,8 +36,8 @@ const Navbar = () => {
   }, [isOpen]);
 
   const links = [
-    {icon: faGear, label: "Settings", href: "/settings", isVisible: pageRoles.settings.some((allowed) => allowed === role)},
-    {icon: faRightFromBracket, label: "Log out", href: "/logout", isVisible: true},
+    {icon: faGear, label: t("Settings"), href: "/settings", isVisible: pageRoles.settings.some((allowed) => allowed === role)},
+    {icon: faRightFromBracket, label: t("Log out"), href: "/logout", isVisible: true},
   ];
 
   return (
@@ -46,12 +47,12 @@ const Navbar = () => {
                 onClick={() => setIsOpen(!isOpen)}
                 className="flex items-center gap-3 rounded-2xl py-1.5 pl-3 pr-2 transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-preschoolDeep">
           <span className="text-right leading-tight">
-            <span className="block text-sm font-bold">{userFirstName ? `Witaj, ${userFirstName}` : "Witaj"}</span>
-            <span className="block text-xs text-preschoolMuted">{role}</span>
+            <span className="block text-sm font-bold">{userFirstName ? t("Hello, {userFirstName}", {userFirstName}) : t("Hello")}</span>
+            <span className="block text-xs text-preschoolMuted">{role && t(role)}</span>
           </span>
           <Avatar name={userFirstName || "?"}/>
           <FontAwesomeIcon icon={faChevronDown} className={`text-xs text-preschoolMuted transition-transform motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`}/>
-          <span className="sr-only">Account menu</span>
+          <span className="sr-only">{t("Account menu")}</span>
         </button>
         <ul id="account-menu" hidden={!isOpen}
             className="absolute right-0 top-full z-10 mt-2 w-48 rounded-2xl bg-white p-2 text-sm shadow-lg ring-1 ring-preschoolLine">

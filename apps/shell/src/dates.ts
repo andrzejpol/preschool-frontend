@@ -1,3 +1,5 @@
+import {locale} from "@preschool/i18n";
+
 // Daty bez godzin trzymamy jako tekst RRRR-MM-DD: taki format mają <input type="date"> i backend,
 // a do tego zwykłe porównanie tekstów ustawia je w kolejności.
 export type DateRange = { from: string; to: string };
@@ -27,7 +29,7 @@ export const toRanges = (dates: string[]) => dates.reduce<DateRange[]>((ranges, 
 }, []);
 
 const formatDay = (date: string) => new Date(date)
-  .toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
+  .toLocaleDateString(locale, {weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
 
 export const formatRange = ({from, to}: DateRange) =>
   from === to ? formatDay(from) : `${formatDay(from)} – ${formatDay(to)}`;

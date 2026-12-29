@@ -1,6 +1,7 @@
 import {type FormEvent, useState} from "react";
 import {Link} from "react-router-dom";
 import {Button, Modal} from "@preschool/ui";
+import {t} from "../../translations.ts";
 
 export type Group = {
   id: number;
@@ -30,11 +31,11 @@ const GroupsModal = ({personName, groups, assignedIds, onSave, onClose}: GroupsM
   };
 
   return (
-    <Modal title={`Groups of ${personName}`} onClose={onClose}>
+    <Modal title={t("Groups of {personName}", {personName})} onClose={onClose}>
       {groups.length === 0 ? (
         <p>
-          There are no groups yet. Add the first one in{" "}
-          <Link to="/dashboard/groups" className="font-bold text-preschoolDeep underline">Groups</Link>.
+          {t("There are no groups yet. Add the first one in")}{" "}
+          <Link to="/dashboard/groups" className="font-bold text-preschoolDeep underline">{t("Groups")}</Link>.
         </p>
       ) : (
         <form onSubmit={handleSubmit}>
@@ -49,8 +50,8 @@ const GroupsModal = ({personName, groups, assignedIds, onSave, onClose}: GroupsM
             ))}
           </div>
           <div className="mt-6 flex justify-end gap-3">
-            <Button variant="secondary" onClick={onClose}>Cancel</Button>
-            <Button type="submit" disabled={isSaving}>Save groups</Button>
+            <Button variant="secondary" onClick={onClose}>{t("Cancel")}</Button>
+            <Button type="submit" disabled={isSaving}>{t("Save groups")}</Button>
           </div>
         </form>
       )}

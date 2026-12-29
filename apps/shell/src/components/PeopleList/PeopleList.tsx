@@ -2,6 +2,7 @@ import {type ReactNode, useState} from "react";
 import {Link} from "react-router-dom";
 import type {UserRole} from "@preschool/auth";
 import {Avatar, Spinner, TableSearch} from "@preschool/ui";
+import {t} from "../../translations.ts";
 
 export type Person = {
   id: number;
@@ -41,22 +42,22 @@ const PeopleList = <T extends Person>({title, role, people, status, searchTexts,
         <div>
           <h1 className="text-2xl font-extrabold">{title}</h1>
           <p className="mt-1 text-sm text-preschoolMuted">
-            Someone missing? Give them the {role} role in{" "}
-            <Link to="/dashboard/users" className="font-bold text-preschoolDeep underline">Users</Link>.
+            {t("Someone missing? Give them the {role} role in", {role: t(role)})}{" "}
+            <Link to="/dashboard/users" className="font-bold text-preschoolDeep underline">{t("Users")}</Link>.
           </p>
         </div>
         {people.length > 0 && <TableSearch onSearch={setSearchQuery}/>}
       </div>
 
-      {status === "loading" && <div className={panelClass}><Spinner label={`Loading ${label}...`}/></div>}
+      {status === "loading" && <div className={panelClass}><Spinner label={t("Loading {label}...", {label})}/></div>}
       {status === "failed" && (
         <p role="alert" className={`${panelClass} text-sm font-semibold text-preschoolDanger`}>
-          Could not load the {label}. Please try again later.
+          {t("Could not load the {label}. Please try again later.", {label})}
         </p>
       )}
       {status === "ready" && filteredPeople.length === 0 && (
         <p className={`${panelClass} text-preschoolMuted`}>
-          {people.length === 0 ? `No one has the ${role} role yet.` : "Nothing matches your search."}
+          {people.length === 0 ? t("No one has the {role} role yet.", {role: t(role)}) : t("Nothing matches your search.")}
         </p>
       )}
 

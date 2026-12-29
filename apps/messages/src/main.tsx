@@ -4,10 +4,13 @@ import {StrictMode} from "react";
 import {createRoot} from "react-dom/client";
 import {BrowserRouter} from "react-router-dom";
 import {getCurrentUser} from "@preschool/auth";
+import {language} from "@preschool/i18n";
 import "./standalone.css";
 import MessagesApp from "./MessagesApp.tsx";
 
 const user = getCurrentUser();
+
+document.documentElement.lang = language;
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

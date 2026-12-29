@@ -3,6 +3,7 @@ import {apiClient} from "@preschool/auth";
 import {type Child, formatAge} from "../../children.ts";
 import PeopleList, {type LoadStatus, type Person} from "../PeopleList";
 import StatusBadge from "../StatusBadge";
+import {t} from "../../translations.ts";
 
 type Parent = Person & {
   children: Child[];
@@ -22,12 +23,12 @@ const ParentsPage = () => {
   }, []);
 
   return (
-    <PeopleList title="Parents" role="Parent" people={parents} status={status}
+    <PeopleList title={t("Parents")} role="Parent" people={parents} status={status}
                 searchTexts={(parent) => parent.children.map((child) => `${child.firstName} ${child.lastName}`)}>
       {(parent) => parent.children.length === 0 ? (
-        <p className="text-sm text-preschoolMuted">No children yet</p>
+        <p className="text-sm text-preschoolMuted">{t("No children yet")}</p>
       ) : (
-        <ul aria-label="Children" className="flex flex-col gap-2">
+        <ul aria-label={t("Children")} className="flex flex-col gap-2">
           {parent.children.map((child) => (
             <li key={child.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-xl bg-preschoolMist px-4 py-2.5">
               <span className="font-bold">{child.firstName} {child.lastName}</span>

@@ -11,7 +11,7 @@ const renderNavbar = (userRole: UserRole) => {
       <MemoryRouter><Navbar/></MemoryRouter>
     </Provider>
   );
-  return screen.getByRole("button", {name: /Witaj, John.*Account menu/});
+  return screen.getByRole("button", {name: /Hello, John.*Account menu/});
 };
 const links = () => screen.queryAllByRole("link").map((link) => `${link.textContent} ${link.getAttribute("href")}`);
 

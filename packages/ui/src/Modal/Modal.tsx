@@ -1,6 +1,7 @@
 import {type ReactNode, useEffect, useId, useRef} from "react";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faXmark} from "@fortawesome/free-solid-svg-icons";
+import {t} from "../translations.ts";
 
 type ModalProps = {
   title: string;
@@ -30,7 +31,7 @@ const Modal = ({title, onClose, children}: ModalProps) => {
       <div onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby={titleId}
            className="relative max-h-full w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 text-preschoolInk shadow-2xl">
         <h2 id={titleId} className="mb-5 pr-10 text-xl font-extrabold">{title}</h2>
-        <button onClick={onClose} type="button" aria-label="Close"
+        <button onClick={onClose} type="button" aria-label={t("Close")}
                 className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-xl text-preschoolMuted hover:bg-preschoolMist hover:text-preschoolInk focus-visible:outline focus-visible:outline-2 focus-visible:outline-preschoolDeep">
           <FontAwesomeIcon icon={faXmark}/>
         </button>

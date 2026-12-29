@@ -10,6 +10,7 @@ import DeleteAnnouncementModal from "./DeleteAnnouncementModal.tsx";
 import {formatTime, fullName} from "./conversations.ts";
 import type {LiveChange, MessagesAppProps} from "./MessagesApp.tsx";
 import {useLiveList} from "./useLiveList.ts";
+import {t, tn} from "./translations.ts";
 
 const concernsAnnouncements = (change: LiveChange) => change === null || change === "announcements";
 
@@ -55,7 +56,7 @@ const AnnouncementsTab = ({userId, role, onUnreadChange, subscribe}: MessagesApp
             {group ?? wholePreschool}, {fullName(author)}, {formatTime(createdAt)}
           </p>
           {canDelete && (
-            <button type="button" title="Delete" aria-label={`Delete: ${title}`} onClick={() => setDeleted(announcement)}
+            <button type="button" title={t("Delete")} aria-label={t("Delete: {title}", {title})} onClick={() => setDeleted(announcement)}
                     className={`${dangerActionClass} -mr-2 -mt-2 shrink-0`}>
               <FontAwesomeIcon icon={faTrash}/>
             </button>
@@ -64,15 +65,15 @@ const AnnouncementsTab = ({userId, role, onUnreadChange, subscribe}: MessagesApp
         <h2 className="mt-1 text-lg font-extrabold [overflow-wrap:anywhere]">
           {title}{" "}
           {isRead === false && (
-            <span className="inline-block rounded-full bg-preschoolDeep px-2 py-0.5 align-middle text-xs text-white">New</span>
+            <span className="inline-block rounded-full bg-preschoolDeep px-2 py-0.5 align-middle text-xs text-white">{t("New")}</span>
           )}
         </h2>
         {isRead === false ? (
           <>
-            <Button className="mt-3" aria-label={`Read: ${title}`} onClick={() => read(id)}>Read</Button>
+            <Button className="mt-3" aria-label={t("Read: {title}", {title})} onClick={() => read(id)}>{t("Read")}</Button>
             {failedId === id && (
               <p role="alert" className="mt-2 text-sm font-semibold text-preschoolDanger">
-                Could not open the announcement. Please try again.
+                {t("Could not open the announcement. Please try again.")}
               </p>
             )}
           </>
@@ -80,8 +81,8 @@ const AnnouncementsTab = ({userId, role, onUnreadChange, subscribe}: MessagesApp
         {parentCount !== null && (
           <p className="mt-3 border-t border-preschoolLine pt-3 text-sm font-bold text-preschoolDeep">
             {parentCount === 0
-              ? "There are no parents to read it yet"
-              : `Read by ${readCount} of ${parentCount} ${parentCount === 1 ? "parent" : "parents"}`}
+              ? t("There are no parents to read it yet")
+              : tn(parentCount, "Read by {readCount} of {count} parent", "Read by {readCount} of {count} parents", {readCount: readCount ?? 0})}
           </p>
         )}
       </li>
@@ -92,19 +93,19 @@ const AnnouncementsTab = ({userId, role, onUnreadChange, subscribe}: MessagesApp
     <div className="max-w-2xl">
       {isParent ? (
         <p className="mb-4 text-sm text-preschoolMuted">
-          To reply, write in <Link to={{search: ""}} className="font-bold text-preschoolDeep underline">your child&apos;s conversation</Link>.
+          {t("To reply, write in")} <Link to={{search: ""}} className="font-bold text-preschoolDeep underline">{t("your child's conversation")}</Link>.
         </p>
-      ) : <Button className="mb-4" onClick={() => setIsAdding(true)}>New announcement</Button>}
+      ) : <Button className="mb-4" onClick={() => setIsAdding(true)}>{t("New announcement")}</Button>}
 
       {hasFailed && (
         <p role="alert" className="text-sm font-semibold text-preschoolDanger">
-          Could not load the announcements. Please try again later.
+          {t("Could not load the announcements. Please try again later.")}
         </p>
       )}
-      {!announcements && !hasFailed && <Spinner label="Loading announcements..."/>}
-      {announcements?.length === 0 && <p className="text-sm text-preschoolMuted">There are no announcements yet.</p>}
+      {!announcements && !hasFailed && <Spinner label={t("Loading announcements...")}/>}
+      {announcements?.length === 0 && <p className="text-sm text-preschoolMuted">{t("There are no announcements yet.")}</p>}
       {announcements && announcements.length > 0 && (
-        <ul aria-label="Announcements" className="flex flex-col gap-4">{announcements.map(renderAnnouncement)}</ul>
+        <ul aria-label={t("Announcements")} className="flex flex-col gap-4">{announcements.map(renderAnnouncement)}</ul>
       )}
       {deleted && (
         <DeleteAnnouncementModal announcement={deleted} onDeleted={handleDeleted} onClose={() => setDeleted(null)}/>

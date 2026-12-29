@@ -25,6 +25,7 @@ import RemoteBoundary from "./components/RemoteBoundary";
 import {subscribeToConversations} from "./liveConversations.ts";
 import {pageRoles} from "./pageRoles.ts";
 import {useAppSelector, useRefreshUnreadMessages, useUserRole} from "./store/hooks.ts";
+import {t} from "./translations.ts";
 
 // Kod mikrofrontendu jest pobierany z jego własnego serwera dopiero po wejściu na daną stronę.
 const GroupsApp = lazy(() => import("groups/GroupsApp"));
@@ -64,7 +65,7 @@ function App() {
           }/>
           <Route path="groups" element={
             <RoleBasedRoute allowedRoles={pageRoles.groups}>
-              <RemoteBoundary name="Groups">
+              <RemoteBoundary name={t("Groups")}>
                 <GroupsApp role={role}/>
               </RemoteBoundary>
             </RoleBasedRoute>
@@ -80,7 +81,7 @@ function App() {
           }/>
           <Route path="messages" element={
             <RoleBasedRoute allowedRoles={pageRoles.messages}>
-              <RemoteBoundary name="Messages">
+              <RemoteBoundary name={t("Messages")}>
                 <MessagesApp userId={userId} role={role} unread={unreadMessages}
                              onUnreadChange={refreshUnreadMessages} subscribe={subscribeToConversations}/>
               </RemoteBoundary>
@@ -92,8 +93,8 @@ function App() {
           <Route index element={
             <RoleBasedRoute allowedRoles={pageRoles.settings}>
               <section className="p-4 lg:p-8 lg:pt-4">
-                <h1 className="text-2xl font-extrabold">Settings</h1>
-                <p className="mt-2 text-preschoolMuted">There is nothing to set here yet.</p>
+                <h1 className="text-2xl font-extrabold">{t("Settings")}</h1>
+                <p className="mt-2 text-preschoolMuted">{t("There is nothing to set here yet.")}</p>
               </section>
             </RoleBasedRoute>
           }/>

@@ -5,11 +5,12 @@ import {Link, useNavigate} from "react-router-dom";
 import {getCurrentUser, login, setUserData} from "@preschool/auth";
 import {useAppDispatch} from "../../store/hooks.ts";
 import {hideGlobalLoader, showGlobalLoader} from "../../slices/loaderSlice.ts";
+import {t} from "../../translations.ts";
 
 const getLoginError = (error: unknown) =>
   (error as { response?: { status?: number } }).response?.status === 401
-    ? "Invalid email or password."
-    : "Could not log in. Please try again later.";
+    ? t("Invalid email or password.")
+    : t("Could not log in. Please try again later.");
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -39,9 +40,9 @@ const Login = () => {
   };
 
   return (
-    <AuthLayout title="Nice to see you again!">
+    <AuthLayout title={t("Nice to see you again!")}>
       <form onSubmit={handleLogin} className="flex flex-col gap-4">
-        <Field id="email" label="Email">
+        <Field id="email" label={t("Email")}>
           <input
             type="text"
             id="email"
@@ -51,7 +52,7 @@ const Login = () => {
             className={inputClass}
           />
         </Field>
-        <Field id="password" label="Password">
+        <Field id="password" label={t("Password")}>
           <input
             type="password"
             id="password"
@@ -66,10 +67,10 @@ const Login = () => {
             {errorMessage}
           </p>
         )}
-        <Button type="submit" className="mt-2">Log In</Button>
+        <Button type="submit" className="mt-2">{t("Log In")}</Button>
         <p className="text-center text-sm text-preschoolMuted">
-          Don&apos;t have an account?{" "}
-          <Link to="/register" className="font-bold text-preschoolDeep hover:underline">Register me</Link>
+          {t("Don't have an account?")}{" "}
+          <Link to="/register" className="font-bold text-preschoolDeep hover:underline">{t("Register me")}</Link>
         </p>
       </form>
     </AuthLayout>

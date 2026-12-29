@@ -5,10 +5,11 @@ import * as yup from "yup";
 import {v4 as uuidv4} from "uuid";
 import {addGroupAsync, type NewGroup} from "./groupsSlice.ts";
 import {useAppDispatch} from "./store.ts";
+import {t} from "./translations.ts";
 
 const schema = yup.object({
   id: yup.string().required(),
-  groupName: yup.string().min(2, "The group name must have at least 2 characters.").required("Group name is required."),
+  groupName: yup.string().min(2, t("The group name must have at least 2 characters.")).required(t("Group name is required.")),
   supervisors: yup.array().of(yup.string().required()).required(),
 });
 
@@ -40,14 +41,14 @@ const AddGroupModal = ({onClose}: { onClose: () => void }) => {
   };
 
   return (
-    <Modal title="Add group" onClose={onClose}>
+    <Modal title={t("Add group")} onClose={onClose}>
       <form onSubmit={handleSubmit(onSubmit)}>
-        <Field id="groupName" label="Group name" error={errors.groupName?.message}>
+        <Field id="groupName" label={t("Group name")} error={errors.groupName?.message}>
           <input type="text" id="groupName" {...register("groupName")} className={inputClass}/>
         </Field>
         <div className="mt-6 flex justify-end gap-3">
-          <Button variant="secondary" onClick={onClose}>Cancel</Button>
-          <Button type="submit">Add</Button>
+          <Button variant="secondary" onClick={onClose}>{t("Cancel")}</Button>
+          <Button type="submit">{t("Add")}</Button>
         </div>
       </form>
     </Modal>

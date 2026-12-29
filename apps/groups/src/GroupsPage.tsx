@@ -14,19 +14,20 @@ import {useEffect, useState} from "react";
 import AddGroupModal from "./AddGroupModal.tsx";
 import {fetchGroupsAsync, type Group, removeGroupAsync} from "./groupsSlice.ts";
 import {useAppDispatch, useAppSelector} from "./store.ts";
+import {t} from "./translations.ts";
 
 const columns = [
   {
-    header: "Group Name",
+    header: t("Group Name"),
     accessor: "name"
   },
   {
-    header: "Supervisor",
+    header: t("Supervisor"),
     accessor: "supervisor",
     className: "hidden md:table-cell"
   },
   {
-    header: "Actions",
+    header: t("Actions"),
     accessor: "actions",
   },
 ];
@@ -52,7 +53,7 @@ const GroupsPage = ({role}: { role: UserData["userRole"] }) => {
       <td className={cellClass}>
         <div className="flex items-center gap-1">
           {role === "Admin" && (
-            <button type="button" aria-label="Delete" title="Delete" className={dangerActionClass}
+            <button type="button" aria-label={t("Delete")} title={t("Delete")} className={dangerActionClass}
                     onClick={() => dispatch(removeGroupAsync(item.id))}>
               <FontAwesomeIcon icon={faTrash}/>
             </button>
@@ -64,11 +65,11 @@ const GroupsPage = ({role}: { role: UserData["userRole"] }) => {
 
   return (
     <>
-      <ListPage title="All Groups" addLabel="Add group" onAdd={() => setIsAddModalOpen(true)}>
-        {listStatus === "loading" && <Spinner label="Loading groups..."/>}
+      <ListPage title={t("All Groups")} addLabel={t("Add group")} onAdd={() => setIsAddModalOpen(true)}>
+        {listStatus === "loading" && <Spinner label={t("Loading groups...")}/>}
         {listStatus === "failed" && (
           <p role="alert" className="p-5 text-sm font-semibold text-preschoolDanger">
-            Could not load the groups. Please try again later.
+            {t("Could not load the groups. Please try again later.")}
           </p>
         )}
         {listStatus === "ready" && <List columns={columns} renderRow={renderRow} data={groups}/>}

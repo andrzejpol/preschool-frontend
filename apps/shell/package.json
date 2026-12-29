@@ -20,6 +20,7 @@
     "@hookform/resolvers": "^3.9.1",
     "@microsoft/signalr": "^10.0.11",
     "@preschool/auth": "*",
+    "@preschool/i18n": "*",
     "@preschool/ui": "*",
     "@reduxjs/toolkit": "^2.5.0",
     "axios": "^1.7.9",

@@ -6,6 +6,7 @@ import {apiClient} from "@preschool/auth";
 import {Button, Field, inputClass, Modal} from "@preschool/ui";
 import type {MyChild} from "../../children.ts";
 import {today} from "../../dates.ts";
+import {t} from "../../translations.ts";
 
 type AddChildModalProps = {
   onAdded: (child: MyChild) => void;
@@ -13,10 +14,10 @@ type AddChildModalProps = {
 };
 
 const schema = yup.object({
-  firstName: yup.string().trim().required("First name is required").max(50, "Use up to 50 characters"),
-  lastName: yup.string().trim().required("Last name is required").max(50, "Use up to 50 characters"),
-  dateOfBirth: yup.string().required("Date of birth is required")
-    .test("past", "Date of birth cannot be in the future", (value) => !value || value <= today()),
+  firstName: yup.string().trim().required(t("{label} is required", {label: t("First name")})).max(50, t("Use up to {max} characters", {max: 50})),
+  lastName: yup.string().trim().required(t("{label} is required", {label: t("Last name")})).max(50, t("Use up to {max} characters", {max: 50})),
+  dateOfBirth: yup.string().required(t("{label} is required", {label: t("Date of birth")}))
+    .test("past", t("Date of birth cannot be in the future"), (value) => !value || value <= today()),
 });
 
 const AddChildModal = ({onAdded, onClose}: AddChildModalProps) => {
@@ -37,25 +38,25 @@ const AddChildModal = ({onAdded, onClose}: AddChildModalProps) => {
   };
 
   return (
-    <Modal title="Add your child" onClose={onClose}>
+    <Modal title={t("Add your child")} onClose={onClose}>
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
-        <Field id="firstName" label="First name" error={errors.firstName?.message}>
+        <Field id="firstName" label={t("First name")} error={errors.firstName?.message}>
           <input type="text" id="firstName" {...register("firstName")} className={inputClass}/>
         </Field>
-        <Field id="lastName" label="Last name" error={errors.lastName?.message}>
+        <Field id="lastName" label={t("Last name")} error={errors.lastName?.message}>
           <input type="text" id="lastName" {...register("lastName")} className={inputClass}/>
         </Field>
-        <Field id="dateOfBirth" label="Date of birth" error={errors.dateOfBirth?.message}>
+        <Field id="dateOfBirth" label={t("Date of birth")} error={errors.dateOfBirth?.message}>
           <input type="date" id="dateOfBirth" max={today()} {...register("dateOfBirth")} className={inputClass}/>
         </Field>
         {failed && (
           <p role="alert" className="text-sm font-semibold text-preschoolDanger">
-            Could not send the application. Please try again later.
+            {t("Could not send the application. Please try again later.")}
           </p>
         )}
         <div className="mt-2 flex justify-end gap-3">
-          <Button variant="secondary" onClick={onClose}>Cancel</Button>
-          <Button type="submit" disabled={isSubmitting}>Send application</Button>
+          <Button variant="secondary" onClick={onClose}>{t("Cancel")}</Button>
+          <Button type="submit" disabled={isSubmitting}>{t("Send application")}</Button>
         </div>
       </form>
     </Modal>

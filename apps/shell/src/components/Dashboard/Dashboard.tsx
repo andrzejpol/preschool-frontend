@@ -6,6 +6,7 @@ import AttendanceChart from "../AttendanceChart";
 import EventCalendar from "../EventCalendar";
 import PeopleSummary from "../PeopleSummary";
 import type {DashboardData} from "./types.ts";
+import {t} from "../../translations.ts";
 
 const panelClass = "rounded-3xl bg-white p-6 ring-1 ring-preschoolLine";
 
@@ -21,14 +22,14 @@ const Dashboard = () => {
 
   return (
     <div className="flex flex-col items-start gap-6 p-4 lg:p-8 lg:pt-4 xl:flex-row">
-      <h1 className="sr-only">Dashboard</h1>
+      <h1 className="sr-only">{t("Dashboard")}</h1>
       <div className="flex w-full min-w-0 flex-col gap-6 xl:flex-1">
         {hasFailed && (
           <p role="alert" className={`${panelClass} text-sm font-semibold text-preschoolDanger`}>
-            Could not load the numbers. Please try again later.
+            {t("Could not load the numbers. Please try again later.")}
           </p>
         )}
-        {!data && !hasFailed && <div className={panelClass}><Spinner label="Loading the numbers..."/></div>}
+        {!data && !hasFailed && <div className={panelClass}><Spinner label={t("Loading the numbers...")}/></div>}
         {data && (
           <>
             <AttendanceChart total={data.childrenInGroups} week={data.week}/>

@@ -2,6 +2,7 @@ import {useState} from "react";
 import {apiClient} from "@preschool/auth";
 import {Button, Modal} from "@preschool/ui";
 import type {Announcement} from "./announcements.ts";
+import {t} from "./translations.ts";
 
 type DeleteAnnouncementModalProps = {
   announcement: Announcement;
@@ -26,19 +27,19 @@ const DeleteAnnouncementModal = ({announcement: {id, title}, onDeleted, onClose}
   };
 
   return (
-    <Modal title="Delete this announcement?" onClose={onClose}>
+    <Modal title={t("Delete this announcement?")} onClose={onClose}>
       <p className="font-bold [overflow-wrap:anywhere]">{title}</p>
       <p className="mb-6 mt-2 text-sm text-preschoolMuted">
-        It will disappear for all parents, also for those who have already read it. This cannot be undone.
+        {t("It will disappear for all parents, also for those who have already read it. This cannot be undone.")}
       </p>
       {hasFailed && (
         <p role="alert" className="mb-4 text-sm font-semibold text-preschoolDanger">
-          Could not delete the announcement. Please try again.
+          {t("Could not delete the announcement. Please try again.")}
         </p>
       )}
       <div className="flex justify-end gap-3">
-        <Button variant="secondary" onClick={onClose}>Cancel</Button>
-        <Button variant="danger" onClick={handleDelete} disabled={isDeleting}>Delete</Button>
+        <Button variant="secondary" onClick={onClose}>{t("Cancel")}</Button>
+        <Button variant="danger" onClick={handleDelete} disabled={isDeleting}>{t("Delete")}</Button>
       </div>
     </Modal>
   );

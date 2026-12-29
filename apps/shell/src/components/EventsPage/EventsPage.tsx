@@ -9,28 +9,29 @@ import type {SchoolEvent} from "../../slices/eventsSlice.ts";
 import {closeModal, openModal} from "../../slices/modalsSlice.ts";
 import {useAppDispatch, useAppSelector} from "../../store/hooks.ts";
 import AddEventModal from "../AddEventModal";
+import {t} from "../../translations.ts";
 
 const columns = [
   {
-    header: "Title",
+    header: t("Title"),
     accessor: "title"
   },
   {
-    header: "Class",
+    header: t("Class"),
     accessor: "class",
   },
   {
-    header: "Date",
+    header: t("Date"),
     accessor: "date",
     className: "hidden md:table-cell"
   },
   {
-    header: "Start time",
+    header: t("Start time"),
     accessor: "startTime",
     className: "hidden md:table-cell"
   },
   {
-    header: "End time",
+    header: t("End time"),
     accessor: "endTime",
     className: "hidden md:table-cell"
   },
@@ -51,7 +52,7 @@ const EventsPage = () => {
 
   return (
     <>
-      <ListPage title="All Events" addLabel="Add event"
+      <ListPage title={t("All Events")} addLabel={t("Add event")}
               onAdd={() => dispatch(openModal({modalName: 'addEventModal'}))}>
         <List columns={columns} renderRow={renderRow} data={eventsData}/>
       </ListPage>

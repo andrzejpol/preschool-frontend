@@ -8,12 +8,13 @@ import {useUserRole} from "../../store/hooks.ts";
 import GroupChips from "../GroupChips";
 import GroupsModal, {type Group} from "../GroupsModal";
 import type {LoadStatus} from "../PeopleList";
+import {t} from "../../translations.ts";
 
 const columns = [
-  {header: "Child", accessor: "child"},
-  {header: "Age", accessor: "age", className: "hidden sm:table-cell"},
-  {header: "Parent", accessor: "parent", className: "hidden md:table-cell"},
-  {header: "Groups", accessor: "groups"},
+  {header: t("Child"), accessor: "child"},
+  {header: t("Age"), accessor: "age", className: "hidden sm:table-cell"},
+  {header: t("Parent"), accessor: "parent", className: "hidden md:table-cell"},
+  {header: t("Groups"), accessor: "groups"},
 ];
 
 const fullName = ({firstName, lastName}: { firstName: string; lastName: string }) => `${firstName} ${lastName}`;
@@ -47,9 +48,11 @@ const StudentsPage = () => {
       await apiClient.put(`/students/${student.studentId}/status`, {status: decision});
       setStudents((current) => current.map((item) =>
         item.studentId === student.studentId ? {...item, status: decision} : item));
-      toast.success(`${fullName(student)} ${decision === "Approved" ? "has been accepted" : "has not been accepted"}.`);
+      toast.success(decision === "Approved"
+        ? t("{name} has been accepted.", {name: fullName(student)})
+        : t("{name} has not been accepted.", {name: fullName(student)}));
     } catch {
-      toast.error(`Could not save the decision about ${fullName(student)}.`);
+      toast.error(t("Could not save the decision about {name}.", {name: fullName(student)}));
     } finally {
       setSavingId(null);
     }
@@ -62,9 +65,9 @@ const StudentsPage = () => {
       setStudents((current) => current.map((item) =>
         item.studentId === student.studentId ? {...item, groups: newGroups} : item));
       setEditedStudent(null);
-      toast.success(`Groups of ${fullName(student)} saved.`);
+      toast.success(t("Groups of {name} saved.", {name: fullName(student)}));
     } catch {
-      toast.error(`Could not save the groups of ${fullName(student)}.`);
+      toast.error(t("Could not save the groups of {name}.", {name: fullName(student)}));
     }
   };
 
@@ -92,9 +95,11 @@ const StudentsPage = () => {
           {(student.groups.length > 0 || !isAdmin) && <GroupChips groups={student.groups}/>}
           {isAdmin && (
             <button type="button" onClick={() => setEditedStudent(student)}
-                    aria-label={`${student.groups.length ? "Edit" : "Assign"} groups of ${fullName(student)}`}
+                    aria-label={student.groups.length
+                      ? t("Edit groups of {name}", {name: fullName(student)})
+                      : t("Assign groups of {name}", {name: fullName(student)})}
                     className="rounded-lg py-1.5 font-bold text-preschoolDeep underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-preschoolDeep">
-              {student.groups.length ? "Edit" : "Assign group"}
+              {student.groups.length ? t("Edit") : t("Assign group")}
             </button>
           )}
         </div>
@@ -107,16 +112,16 @@ const StudentsPage = () => {
       <div>
         <p className="font-bold">{fullName(student)}</p>
         <p className="text-sm text-preschoolMuted">
-          {formatAge(student.age)}, born {student.dateOfBirth}. Parent: {fullName(student.parent)}
+          {formatAge(student.age)}, {t("born {date}", {date: student.dateOfBirth})}. {t("Parent")}: {fullName(student.parent)}
         </p>
       </div>
       <div className="flex shrink-0 gap-3">
         {student.status === "Pending" && (
-          <Button variant="secondary" disabled={savingId === student.studentId} aria-label={`Reject ${fullName(student)}`}
-                  onClick={() => decide(student, "Rejected")}>Reject</Button>
+          <Button variant="secondary" disabled={savingId === student.studentId} aria-label={t("Reject {name}", {name: fullName(student)})}
+                  onClick={() => decide(student, "Rejected")}>{t("Reject")}</Button>
         )}
-        <Button disabled={savingId === student.studentId} aria-label={`Accept ${fullName(student)}`}
-                onClick={() => decide(student, "Approved")}>Accept</Button>
+        <Button disabled={savingId === student.studentId} aria-label={t("Accept {name}", {name: fullName(student)})}
+                onClick={() => decide(student, "Approved")}>{t("Accept")}</Button>
       </div>
     </li>
   );
@@ -126,17 +131,17 @@ const StudentsPage = () => {
       {isAdmin && pending.length > 0 && (
         <section aria-labelledby="applications" className="px-4 pt-4 lg:px-8">
           <div className="rounded-3xl bg-white px-6 pb-2 pt-6 ring-1 ring-preschoolLine">
-            <h2 id="applications" className="text-lg font-extrabold">Waiting for your decision ({pending.length})</h2>
+            <h2 id="applications" className="text-lg font-extrabold">{t("Waiting for your decision")} ({pending.length})</h2>
             <ul className="divide-y divide-preschoolLine">{pending.map(renderApplication)}</ul>
           </div>
         </section>
       )}
 
-      <ListPage title="Students" onSearch={setSearchQuery}>
-        {status === "loading" && <Spinner label="Loading students..."/>}
+      <ListPage title={t("Students")} onSearch={setSearchQuery}>
+        {status === "loading" && <Spinner label={t("Loading students...")}/>}
         {status === "failed" && (
           <p role="alert" className="p-5 text-sm font-semibold text-preschoolDanger">
-            Could not load the students. Please try again later.
+            {t("Could not load the students. Please try again later.")}
           </p>
         )}
         {status === "ready" && <List columns={columns} renderRow={renderRow} data={accepted}/>}
@@ -144,7 +149,7 @@ const StudentsPage = () => {
 
       {isAdmin && rejected.length > 0 && (
         <details className="px-4 pb-8 text-sm lg:px-8">
-          <summary className="cursor-pointer font-bold text-preschoolMuted">Not accepted ({rejected.length})</summary>
+          <summary className="cursor-pointer font-bold text-preschoolMuted">{t("Not accepted")} ({rejected.length})</summary>
           <ul className="mt-3 divide-y divide-preschoolLine rounded-3xl bg-white px-6 ring-1 ring-preschoolLine">
             {rejected.map(renderApplication)}
           </ul>

@@ -15,6 +15,7 @@ import type {UserRole} from "@preschool/auth";
 import {connectToConversations, subscribeToConversations} from "../../liveConversations.ts";
 import {pageRoles} from "../../pageRoles.ts";
 import {useAppSelector, useRefreshUnreadMessages, useUserRole} from "../../store/hooks.ts";
+import {t, tn} from "../../translations.ts";
 
 type MenuItem = {
   icon: IconDefinition;
@@ -25,59 +26,59 @@ type MenuItem = {
 
 const menuItems: { title: string; items: MenuItem[] }[] = [
   {
-    title: "Menu",
+    title: t("Menu"),
     items: [
       {
         icon: faHouse,
-        label: "Home",
+        label: t("Home"),
         href: "/dashboard",
         visible: ["Admin", "Teacher", "Parent", "Guest"],
       },
       {
         icon: faChalkboardUser,
-        label: "Teachers",
+        label: t("Teachers"),
         href: "/dashboard/teachers",
         visible: pageRoles.teachers,
       },
       {
         icon: faGraduationCap,
-        label: "Students",
+        label: t("Students"),
         href: "/dashboard/students",
         visible: pageRoles.students,
       },
       {
         icon: faPersonBreastfeeding,
-        label: "Parents",
+        label: t("Parents"),
         href: "/dashboard/parents",
         visible: pageRoles.parents,
       },
       {
         icon: faPeopleGroup,
-        label: "Groups",
+        label: t("Groups"),
         href: "/dashboard/groups",
         visible: pageRoles.groups,
       },
       {
         icon: faClipboardUser,
-        label: "Attendance",
+        label: t("Attendance"),
         href: "/dashboard/attendance",
         visible: pageRoles.attendance,
       },
       {
         icon: faCalendarDays,
-        label: "Events",
+        label: t("Events"),
         href: "/dashboard/events",
         visible: pageRoles.events,
       },
       {
         icon: faUserGear,
-        label: "Users",
+        label: t("Users"),
         href: "/dashboard/users",
         visible: pageRoles.users,
       },
       {
         icon: faMessage,
-        label: "Messages",
+        label: t("Messages"),
         href: "/dashboard/messages",
         visible: pageRoles.messages,
       }
@@ -131,7 +132,7 @@ const Menu = () => {
                 <span className="sr-only lg:not-sr-only">{item.label}</span>
                 {item.href === "/dashboard/messages" && unreadMessages > 0 && (
                   <span className="absolute right-0.5 top-0.5 rounded-full bg-preschoolDeep px-1.5 py-0.5 text-[11px] font-bold leading-none text-white lg:static lg:ml-auto lg:px-2 lg:py-1">
-                    {unreadMessages > 99 ? "99+" : unreadMessages}<span className="sr-only"> unread</span>
+                    {unreadMessages > 99 ? "99+" : unreadMessages}<span className="sr-only"> {tn(unreadMessages, "unread", "unread")}</span>
                   </span>
                 )}
               </NavLink>

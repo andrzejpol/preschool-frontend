@@ -6,6 +6,7 @@ import ConversationView from "./ConversationView.tsx";
 import type {Conversation, Message} from "./conversations.ts";
 import type {LiveChange, MessagesAppProps} from "./MessagesApp.tsx";
 import {useLiveList} from "./useLiveList.ts";
+import {t} from "./translations.ts";
 
 const concernsConversations = (change: LiveChange) => change !== "announcements";
 
@@ -30,13 +31,13 @@ const ConversationsTab = ({userId, onUnreadChange, subscribe}: MessagesAppProps)
     <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-preschoolLine">
       {hasFailed && (
         <p role="alert" className="p-5 text-sm font-semibold text-preschoolDanger">
-          Could not load the conversations. Please try again later.
+          {t("Could not load the conversations. Please try again later.")}
         </p>
       )}
-      {!conversations && !hasFailed && <Spinner label="Loading conversations..."/>}
+      {!conversations && !hasFailed && <Spinner label={t("Loading conversations...")}/>}
       {conversations?.length === 0 && (
         <p className="p-5 text-sm text-preschoolMuted">
-          There are no conversations yet. They appear when the preschool accepts a child.
+          {t("There are no conversations yet. They appear when the preschool accepts a child.")}
         </p>
       )}
       {conversations && conversations.length > 0 && (
@@ -48,7 +49,7 @@ const ConversationsTab = ({userId, onUnreadChange, subscribe}: MessagesAppProps)
           {selected
             ? <ConversationView key={selected.childId} conversation={selected} userId={userId}
                                 onRead={handleRead} onSent={handleSent} subscribe={subscribe}/>
-            : <p className="hidden place-self-center text-sm text-preschoolMuted lg:block">Choose a conversation.</p>}
+            : <p className="hidden place-self-center text-sm text-preschoolMuted lg:block">{t("Choose a conversation.")}</p>}
         </div>
       )}
     </div>

@@ -1,6 +1,7 @@
 import {Avatar} from "@preschool/ui";
 import {Link} from "react-router-dom";
 import {type Conversation, formatTime, fullName} from "./conversations.ts";
+import {t, tn} from "./translations.ts";
 
 type ConversationListProps = {
   conversations: Conversation[];
@@ -9,7 +10,7 @@ type ConversationListProps = {
 };
 
 const ConversationList = ({conversations, selectedId, userId}: ConversationListProps) => (
-  <ul aria-label="Conversations" className="divide-y divide-preschoolLine">
+  <ul aria-label={t("Conversations")} className="divide-y divide-preschoolLine">
     {conversations.map(({childId, lastMessage, unreadCount, groups, ...child}) => (
       <li key={childId}>
         {/* Rozmowa jest w adresie, więc działa przycisk Wstecz i odświeżenie strony. */}
@@ -24,16 +25,16 @@ const ConversationList = ({conversations, selectedId, userId}: ConversationListP
                 <span className="shrink-0 text-xs text-preschoolMuted">{formatTime(lastMessage.sentAt)}</span>
               )}
             </span>
-            <span className="block truncate text-xs text-preschoolMuted">{groups.join(", ") || "No group yet"}</span>
+            <span className="block truncate text-xs text-preschoolMuted">{groups.join(", ") || t("No group yet")}</span>
             <span className="flex items-center justify-between gap-2">
               <span className={`truncate text-sm ${unreadCount > 0 ? "font-bold" : "text-preschoolMuted"}`}>
                 {lastMessage
-                  ? `${String(lastMessage.author.id) === userId ? "You: " : ""}${lastMessage.content}`
-                  : "No messages yet"}
+                  ? `${String(lastMessage.author.id) === userId ? `${t("You")}: ` : ""}${lastMessage.content}`
+                  : t("No messages yet")}
               </span>
               {unreadCount > 0 && (
                 <span className="shrink-0 rounded-full bg-preschoolDeep px-2 py-0.5 text-xs font-bold text-white">
-                  {unreadCount}<span className="sr-only"> unread</span>
+                  {unreadCount}<span className="sr-only"> {tn(unreadCount, "unread", "unread")}</span>
                 </span>
               )}
             </span>

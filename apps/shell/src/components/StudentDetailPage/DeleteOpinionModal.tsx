@@ -2,6 +2,7 @@ import {useState} from "react";
 import {apiClient} from "@preschool/auth";
 import {Button, Modal} from "@preschool/ui";
 import type {Opinion} from "../OpinionList";
+import {t} from "../../translations.ts";
 
 type DeleteOpinionModalProps = {
   opinion: Opinion;
@@ -26,19 +27,19 @@ const DeleteOpinionModal = ({opinion: {id, content}, onDeleted, onClose}: Delete
   };
 
   return (
-    <Modal title="Delete this opinion?" onClose={onClose}>
+    <Modal title={t("Delete this opinion?")} onClose={onClose}>
       <p className="line-clamp-3 font-bold [overflow-wrap:anywhere]">{content}</p>
       <p className="mb-6 mt-2 text-sm text-preschoolMuted">
-        It will also disappear for the child&apos;s parent. This cannot be undone.
+        {t("It will also disappear for the child's parent. This cannot be undone.")}
       </p>
       {hasFailed && (
         <p role="alert" className="mb-4 text-sm font-semibold text-preschoolDanger">
-          Could not delete the opinion. Please try again.
+          {t("Could not delete the opinion. Please try again.")}
         </p>
       )}
       <div className="flex justify-end gap-3">
-        <Button variant="secondary" onClick={onClose}>Cancel</Button>
-        <Button variant="danger" onClick={handleDelete} disabled={isDeleting}>Delete</Button>
+        <Button variant="secondary" onClick={onClose}>{t("Cancel")}</Button>
+        <Button variant="danger" onClick={handleDelete} disabled={isDeleting}>{t("Delete")}</Button>
       </div>
     </Modal>
   );

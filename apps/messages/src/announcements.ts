@@ -1,4 +1,5 @@
 import type {Person} from "./conversations.ts";
+import {t} from "./translations.ts";
 
 // Typ zgodny z AnnouncementResponse w backendzie.
 export type Announcement = {
@@ -18,4 +19,4 @@ export type Announcement = {
 
 export type AnnouncementGroup = { id: number; name: string };
 
-export const wholePreschool = "Whole preschool";
+export const wholePreschool = t("Whole preschool");

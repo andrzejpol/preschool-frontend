@@ -5,6 +5,7 @@ import {Button} from "@preschool/ui";
 import GroupChips from "../GroupChips";
 import GroupsModal, {type Group} from "../GroupsModal";
 import PeopleList, {type LoadStatus, type Person} from "../PeopleList";
+import {t} from "../../translations.ts";
 
 type Teacher = Person & {
   groups: Group[];
@@ -34,15 +35,15 @@ const TeachersPage = () => {
       const newGroups = groups.filter((group) => groupIds.includes(group.id));
       setTeachers((current) => current.map((item) => item.id === teacher.id ? {...item, groups: newGroups} : item));
       setEditedTeacher(null);
-      toast.success(`Groups of ${name} saved.`);
+      toast.success(t("Groups of {name} saved.", {name}));
     } catch {
-      toast.error(`Could not save the groups of ${name}.`);
+      toast.error(t("Could not save the groups of {name}.", {name}));
     }
   };
 
   return (
     <>
-      <PeopleList title="Teachers" role="Teacher" people={teachers} status={status}
+      <PeopleList title={t("Teachers")} role="Teacher" people={teachers} status={status}
                   searchTexts={(teacher) => teacher.groups.map((group) => group.name)}>
         {(teacher) => (
           <>
@@ -50,8 +51,10 @@ const TeachersPage = () => {
               <GroupChips groups={teacher.groups}/>
             </div>
             <Button variant="secondary" className="self-start" onClick={() => setEditedTeacher(teacher)}
-                    aria-label={`${teacher.groups.length ? "Edit" : "Assign"} groups of ${teacher.firstName} ${teacher.lastName}`}>
-              {teacher.groups.length ? "Edit groups" : "Assign groups"}
+                    aria-label={teacher.groups.length
+                      ? t("Edit groups of {name}", {name: `${teacher.firstName} ${teacher.lastName}`})
+                      : t("Assign groups of {name}", {name: `${teacher.firstName} ${teacher.lastName}`})}>
+              {teacher.groups.length ? t("Edit groups") : t("Assign groups")}
             </Button>
           </>
         )}

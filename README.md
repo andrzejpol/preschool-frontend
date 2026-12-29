@@ -9,8 +9,11 @@ Monorepo (npm workspaces) przygotowane pod mikrofrontendy.
 | `apps/messages` | `@preschool/messages` | mikrofrontend Messages: rozmowy rodziców z nauczycielami i ogłoszenia (port 5175) |
 | `packages/ui` | `@preschool/ui` | wspólne komponenty: `List`, `ListPage`, `TableSearch`, `ConfirmationPopup` |
 | `packages/auth` | `@preschool/auth` | `apiClient`, logowanie i token, dane użytkownika (slice) |
+| `packages/i18n` | `@preschool/i18n` | język z przeglądarki (polski albo angielski), tłumaczenia i odmiana po liczbie |
 
 Pakiety z `packages/` nie mają własnego builda: Vite kompiluje ich kod źródłowy razem z aplikacją.
+
+Każdy mikrofrontend ma własny słownik w `src/translations.ts`. Kluczem jest tekst angielski: `t("Save")`, a z liczbą `tn(count, "{count} year old", "{count} years old")`.
 
 Shell pobiera mikrofrontendy spod adresów `VITE_GROUPS_URL` (domyślnie `http://localhost:5174`) i `VITE_MESSAGES_URL` (domyślnie `http://localhost:5175`), ustalanych podczas builda shella.
 

@@ -1,4 +1,5 @@
 import type {Group} from "./components/GroupsModal";
+import {tn} from "./translations.ts";
 
 export type EnrollmentStatus = "Pending" | "Approved" | "Rejected";
 
@@ -26,4 +27,4 @@ export type Student = {
   groups: Group[];
 };
 
-export const formatAge = (age: number) => age === 1 ? "1 year old" : `${age} years old`;
+export const formatAge = (age: number) => tn(age, "{count} year old", "{count} years old");

@@ -6,6 +6,10 @@ import './index.css'
 import {BrowserRouter} from "react-router-dom";
 import store from "./store/store.ts";
 import {Provider} from "react-redux";
+import {language} from "@preschool/i18n";
+
+// Czytniki ekranu czytają stronę w tym języku.
+document.documentElement.lang = language;
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

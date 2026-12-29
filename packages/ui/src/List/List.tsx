@@ -1,4 +1,5 @@
 import type {ReactNode} from "react";
+import {t} from "../translations.ts";
 
 // Klasy dla wierszy, które każda strona renderuje sama w `renderRow`.
 export const rowClass = "border-t border-preschoolLine text-sm hover:bg-preschoolMist";
@@ -29,7 +30,7 @@ const List = <T, >({columns, renderRow, data}: ListProps<T>) => {
         <tbody>
         {noData ? (
           <tr className="border-t border-preschoolLine">
-            <td colSpan={columns.length} className="px-5 py-20 text-center text-preschoolMuted">There is no data</td>
+            <td colSpan={columns.length} className="px-5 py-20 text-center text-preschoolMuted">{t("There is no data")}</td>
           </tr>
         ) : data.map((item) => renderRow(item))}
         </tbody>

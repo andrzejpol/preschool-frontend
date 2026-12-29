@@ -14,6 +14,7 @@ import OpinionModal from "../OpinionModal";
 import type {LoadStatus} from "../PeopleList";
 import StatusBadge from "../StatusBadge";
 import DeleteOpinionModal from "./DeleteOpinionModal.tsx";
+import {t} from "../../translations.ts";
 
 const panelClass = "rounded-3xl bg-white p-6 ring-1 ring-preschoolLine";
 
@@ -46,19 +47,19 @@ const StudentDetailPage = () => {
   const handleAdded = (opinion: Opinion) => {
     setOpinions((current) => [opinion, ...current]);
     setIsAdding(false);
-    toast.success("The opinion has been added.");
+    toast.success(t("The opinion has been added."));
   };
 
   const handleEdited = (opinion: Opinion) => {
     setOpinions((current) => current.map((item) => item.id === opinion.id ? opinion : item));
     setEdited(null);
-    toast.success("The opinion has been changed.");
+    toast.success(t("The opinion has been changed."));
   };
 
   const handleDeleted = (deletedId: number) => {
     setOpinions((current) => current.filter((item) => item.id !== deletedId));
     setDeleted(null);
-    toast.success("The opinion has been deleted.");
+    toast.success(t("The opinion has been deleted."));
   };
 
   // Treść poprawia tylko autor, a dyrekcja może usunąć każdą opinię. Tego samego pilnuje backend.
@@ -68,13 +69,13 @@ const StudentDetailPage = () => {
     return (
       <>
         {isAuthor && (
-          <button type="button" title="Edit" aria-label="Edit opinion" onClick={() => setEdited(opinion)}
+          <button type="button" title={t("Edit")} aria-label={t("Edit opinion")} onClick={() => setEdited(opinion)}
                   className={`${actionClass} hover:text-preschoolDeep`}>
             <FontAwesomeIcon icon={faPen}/>
           </button>
         )}
         {(isAuthor || role === "Admin") && (
-          <button type="button" title="Delete" aria-label="Delete opinion" onClick={() => setDeleted(opinion)}
+          <button type="button" title={t("Delete")} aria-label={t("Delete opinion")} onClick={() => setDeleted(opinion)}
                   className={`${actionClass} hover:text-preschoolDanger`}>
             <FontAwesomeIcon icon={faTrashCan}/>
           </button>
@@ -84,14 +85,14 @@ const StudentDetailPage = () => {
   };
 
   if (status === "loading") {
-    return <div className="p-4 lg:p-8 lg:pt-4"><div className={panelClass}><Spinner label="Loading the child..."/></div></div>;
+    return <div className="p-4 lg:p-8 lg:pt-4"><div className={panelClass}><Spinner label={t("Loading the child...")}/></div></div>;
   }
 
   if (status === "failed" || !student) {
     return (
       <div className="p-4 lg:p-8 lg:pt-4">
         <p role="alert" className={`${panelClass} text-sm font-semibold text-preschoolDanger`}>
-          Could not load this child. Please go back to Students and try again.
+          {t("Could not load this child. Please go back to Students and try again.")}
         </p>
       </div>
     );
@@ -105,8 +106,8 @@ const StudentDetailPage = () => {
         <Avatar name={name} className="h-20 w-20 text-2xl"/>
         <div>
           <h1 className="text-2xl font-extrabold">{name}</h1>
-          <p className="mt-1 text-preschoolMuted">{formatAge(student.age)}, born {student.dateOfBirth}</p>
-          <p className="text-preschoolMuted">Parent: {student.parent.firstName} {student.parent.lastName}</p>
+          <p className="mt-1 text-preschoolMuted">{formatAge(student.age)}, {t("born {date}", {date: student.dateOfBirth})}</p>
+          <p className="text-preschoolMuted">{t("Parent")}: {student.parent.firstName} {student.parent.lastName}</p>
           <div className="mt-3">
             {student.status === "Approved" ? <GroupChips groups={student.groups}/> : <StatusBadge status={student.status}/>}
           </div>
@@ -118,15 +119,15 @@ const StudentDetailPage = () => {
       )}
 
       <div className="mb-4 mt-8 flex items-center justify-between">
-        <h2 className="text-lg font-extrabold">Opinions</h2>
+        <h2 className="text-lg font-extrabold">{t("Opinions")}</h2>
         {student.status === "Approved" && (
           <Button onClick={() => setIsAdding(true)}>
             <FontAwesomeIcon icon={faPlus}/>
-            Add opinion
+            {t("Add opinion")}
           </Button>
         )}
       </div>
-      {opinions.length === 0 && <p className={`${panelClass} text-preschoolMuted`}>No opinions yet.</p>}
+      {opinions.length === 0 && <p className={`${panelClass} text-preschoolMuted`}>{t("No opinions yet.")}</p>}
       {opinions.length > 0 && <OpinionList opinions={opinions} itemClass={panelClass} renderActions={renderActions}/>}
       {isAdding && <OpinionModal studentId={student.studentId} onSaved={handleAdded} onClose={() => setIsAdding(false)}/>}
       {edited && (

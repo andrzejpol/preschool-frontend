@@ -7,6 +7,7 @@ import {apiClient} from "@preschool/auth";
 import {Avatar, inputClass, Spinner} from "@preschool/ui";
 import {useUserRole} from "../../store/hooks.ts";
 import {today} from "../../dates.ts";
+import {t} from "../../translations.ts";
 
 type Child = {
   id: number;
@@ -30,14 +31,15 @@ const savedNoticeTime = 3000;
 const panelClass = "rounded-3xl bg-white p-6 ring-1 ring-preschoolLine";
 
 const options = [
-  {value: true, label: "Present", icon: faCheck, activeClass: "bg-preschoolDeep text-white"},
-  {value: false, label: "Absent", icon: faXmark, activeClass: "bg-preschoolDangerTint text-preschoolDanger ring-1 ring-inset ring-preschoolDanger"},
+  {value: true, label: t("Present"), icon: faCheck, activeClass: "bg-preschoolDeep text-white"},
+  {value: false, label: t("Absent"), icon: faXmark, activeClass: "bg-preschoolDangerTint text-preschoolDanger ring-1 ring-inset ring-preschoolDanger"},
 ];
 
 const summary = (children: Child[]) => {
   const present = children.filter((child) => child.isPresent).length;
   const unmarked = children.filter((child) => child.isPresent === null).length;
-  return `${present} of ${children.length} present${unmarked ? `, ${unmarked} not marked` : ""}`;
+  const text = t("{present} of {total} present", {present, total: children.length});
+  return unmarked ? `${text}, ${t("{unmarked} not marked", {unmarked})}` : text;
 };
 
 const AttendancePage = () => {
@@ -87,7 +89,7 @@ const AttendancePage = () => {
       setSaved((current) => [...current, notice]);
       setTimeout(() => setSaved((current) => current.filter((item) => item !== notice)), savedNoticeTime);
     } catch {
-      toast.error(`Could not save the attendance of ${notice.name}.`);
+      toast.error(t("Could not save the attendance of {name}.", {name: notice.name}));
     } finally {
       setSavingIds((current) => current.filter((id) => id !== child.id));
     }
@@ -104,16 +106,16 @@ const AttendancePage = () => {
           <Avatar name={name}/>
           <div>
             <p className="font-bold">{name}</p>
-            {child.absenceReported && <p className="text-sm font-semibold text-preschoolDanger">Parent reported absence</p>}
+            {child.absenceReported && <p className="text-sm font-semibold text-preschoolDanger">{t("Parent reported absence")}</p>}
           </div>
           {savedToday.some((item) => item.childId === child.id) && (
             <span aria-hidden="true" className="ml-auto flex shrink-0 items-center gap-1.5 text-sm font-bold text-preschoolDeep">
               <FontAwesomeIcon icon={faCircleCheck}/>
-              Saved
+              {t("Saved")}
             </span>
           )}
         </div>
-        <div role="group" aria-label={`Attendance of ${name}`} className="flex shrink-0 gap-2">
+        <div role="group" aria-label={t("Attendance of {name}", {name})} className="flex shrink-0 gap-2">
           {options.map(({value, label, icon, activeClass}) => (
             <button key={label} type="button" aria-pressed={child.isPresent === value}
                     disabled={savingIds.includes(child.id)} onClick={() => mark(child, value)}
@@ -135,30 +137,30 @@ const AttendancePage = () => {
     <section className="max-w-4xl p-4 lg:p-8 lg:pt-4">
       <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold">Attendance</h1>
-          <p className="mt-1 text-sm text-preschoolMuted">Changes are saved automatically.</p>
+          <h1 className="text-2xl font-extrabold">{t("Attendance")}</h1>
+          <p className="mt-1 text-sm text-preschoolMuted">{t("Changes are saved automatically.")}</p>
         </div>
         <label className="flex items-center gap-3 text-sm font-bold">
-          Day
+          {t("Day")}
           <input type="date" value={date} max={today()} className={`${inputClass} max-w-44`}
                  onChange={(e) => e.target.value && e.target.value <= today() && setDate(e.target.value)}/>
         </label>
       </div>
 
       {/* To samo dla czytników ekranu, raz, nawet gdy dziecko jest w kilku grupach. */}
-      <p aria-live="polite" className="sr-only">{savedToday.map((item) => `${item.name}: saved. `)}</p>
+      <p aria-live="polite" className="sr-only">{savedToday.map((item) => `${t("{name}: saved.", {name: item.name})} `)}</p>
 
-      {!groups && !hasFailed && <div className={panelClass}><Spinner label="Loading attendance..."/></div>}
+      {!groups && !hasFailed && <div className={panelClass}><Spinner label={t("Loading attendance...")}/></div>}
       {hasFailed && (
         <p role="alert" className={`${panelClass} text-sm font-semibold text-preschoolDanger`}>
-          Could not load the attendance. Please try again later.
+          {t("Could not load the attendance. Please try again later.")}
         </p>
       )}
       {groups?.length === 0 && (
         <p className={`${panelClass} text-preschoolMuted`}>
           {isAdmin
-            ? <>There are no groups yet. Add the first one in <Link to="/dashboard/groups" className="font-bold text-preschoolDeep underline">Groups</Link>.</>
-            : "You have no groups yet. Ask an admin to assign you one."}
+            ? <>{t("There are no groups yet. Add the first one in")} <Link to="/dashboard/groups" className="font-bold text-preschoolDeep underline">{t("Groups")}</Link>.</>
+            : t("You have no groups yet. Ask an admin to assign you one.")}
         </p>
       )}
 
@@ -170,7 +172,7 @@ const AttendancePage = () => {
               {group.children.length > 0 && <p className="text-sm text-preschoolMuted">{summary(group.children)}</p>}
             </div>
             {group.children.length === 0
-              ? <p className="text-sm text-preschoolMuted">No children in this group yet.</p>
+              ? <p className="text-sm text-preschoolMuted">{t("No children in this group yet.")}</p>
               : <ul className="divide-y divide-preschoolLine">{group.children.map(renderChild)}</ul>}
           </section>
         ))}
