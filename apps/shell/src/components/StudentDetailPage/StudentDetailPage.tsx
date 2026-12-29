@@ -2,25 +2,33 @@ import {useEffect, useState} from "react";
 import {useParams} from "react-router-dom";
 import {toast} from "react-toastify";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus} from "@fortawesome/free-solid-svg-icons";
+import {faPen, faPlus, faTrashCan} from "@fortawesome/free-solid-svg-icons";
 import {apiClient} from "@preschool/auth";
 import {Avatar, Button, Spinner} from "@preschool/ui";
 import {formatAge, type Student} from "../../children.ts";
-import AddOpinionModal from "../AddOpinionModal";
+import {useAppSelector, useUserRole} from "../../store/hooks.ts";
 import ChildCard from "../ChildCard";
 import GroupChips from "../GroupChips";
 import OpinionList, {type Opinion} from "../OpinionList";
+import OpinionModal from "../OpinionModal";
 import type {LoadStatus} from "../PeopleList";
 import StatusBadge from "../StatusBadge";
+import DeleteOpinionModal from "./DeleteOpinionModal.tsx";
 
 const panelClass = "rounded-3xl bg-white p-6 ring-1 ring-preschoolLine";
 
+const actionClass = "flex h-9 w-9 items-center justify-center rounded-xl text-preschoolMuted hover:bg-preschoolMist focus-visible:outline focus-visible:outline-2 focus-visible:outline-preschoolDeep";
+
 const StudentDetailPage = () => {
   const {id} = useParams();
+  const role = useUserRole();
+  const userId = useAppSelector((state) => state.userData.userId);
   const [student, setStudent] = useState<Student | null>(null);
   const [opinions, setOpinions] = useState<Opinion[]>([]);
   const [status, setStatus] = useState<LoadStatus>("loading");
   const [isAdding, setIsAdding] = useState(false);
+  const [edited, setEdited] = useState<Opinion | null>(null);
+  const [deleted, setDeleted] = useState<Opinion | null>(null);
 
   useEffect(() => {
     Promise.all([
@@ -39,6 +47,40 @@ const StudentDetailPage = () => {
     setOpinions((current) => [opinion, ...current]);
     setIsAdding(false);
     toast.success("The opinion has been added.");
+  };
+
+  const handleEdited = (opinion: Opinion) => {
+    setOpinions((current) => current.map((item) => item.id === opinion.id ? opinion : item));
+    setEdited(null);
+    toast.success("The opinion has been changed.");
+  };
+
+  const handleDeleted = (deletedId: number) => {
+    setOpinions((current) => current.filter((item) => item.id !== deletedId));
+    setDeleted(null);
+    toast.success("The opinion has been deleted.");
+  };
+
+  // Treść poprawia tylko autor, a dyrekcja może usunąć każdą opinię. Tego samego pilnuje backend.
+  const renderActions = (opinion: Opinion) => {
+    const isAuthor = String(opinion.author.id) === userId;
+
+    return (
+      <>
+        {isAuthor && (
+          <button type="button" title="Edit" aria-label="Edit opinion" onClick={() => setEdited(opinion)}
+                  className={`${actionClass} hover:text-preschoolDeep`}>
+            <FontAwesomeIcon icon={faPen}/>
+          </button>
+        )}
+        {(isAuthor || role === "Admin") && (
+          <button type="button" title="Delete" aria-label="Delete opinion" onClick={() => setDeleted(opinion)}
+                  className={`${actionClass} hover:text-preschoolDanger`}>
+            <FontAwesomeIcon icon={faTrashCan}/>
+          </button>
+        )}
+      </>
+    );
   };
 
   if (status === "loading") {
@@ -85,8 +127,12 @@ const StudentDetailPage = () => {
         )}
       </div>
       {opinions.length === 0 && <p className={`${panelClass} text-preschoolMuted`}>No opinions yet.</p>}
-      {opinions.length > 0 && <OpinionList opinions={opinions} itemClass={panelClass}/>}
-      {isAdding && <AddOpinionModal studentId={student.studentId} onAdded={handleAdded} onClose={() => setIsAdding(false)}/>}
+      {opinions.length > 0 && <OpinionList opinions={opinions} itemClass={panelClass} renderActions={renderActions}/>}
+      {isAdding && <OpinionModal studentId={student.studentId} onSaved={handleAdded} onClose={() => setIsAdding(false)}/>}
+      {edited && (
+        <OpinionModal studentId={student.studentId} opinion={edited} onSaved={handleEdited} onClose={() => setEdited(null)}/>
+      )}
+      {deleted && <DeleteOpinionModal opinion={deleted} onDeleted={handleDeleted} onClose={() => setDeleted(null)}/>}
     </div>
   );
 };

@@ -1,7 +1,9 @@
 import "regenerator-runtime/runtime";
-import {fireEvent, render, screen} from "@testing-library/react";
+import {fireEvent, render, screen, waitFor, within} from "@testing-library/react";
 import {MemoryRouter, Route, Routes} from "react-router-dom";
-import {apiClient} from "@preschool/auth";
+import {Provider} from "react-redux";
+import configureStore from "redux-mock-store";
+import {apiClient, type UserRole} from "@preschool/auth";
 import StudentDetailPage from "../StudentDetailPage";
 
 const student = {
@@ -18,10 +20,12 @@ const mockGet = (data: object) => vi.spyOn(apiClient, "get").mockImplementation(
   data: url === "/students/7" ? data : url === "/students/7/card" ? card : [opinion(1, "Shares toys")],
 }));
 
-const renderPage = () => render(
-  <MemoryRouter initialEntries={["/students/7"]}>
-    <Routes><Route path="/students/:id" element={<StudentDetailPage/>}/></Routes>
-  </MemoryRouter>
+const renderPage = (userId = "2", userRole: UserRole = "Teacher") => render(
+  <Provider store={configureStore([])({userData: {userId, userRole}})}>
+    <MemoryRouter initialEntries={["/students/7"]}>
+      <Routes><Route path="/students/:id" element={<StudentDetailPage/>}/></Routes>
+    </MemoryRouter>
+  </Provider>
 );
 
 describe("StudentDetailPage", () => {
@@ -63,6 +67,40 @@ describe("StudentDetailPage", () => {
     expect(apiClient.post).toHaveBeenCalledWith("/reviews", {studentId: 7, content: "Sings well"});
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
+
+  it("lets the author change their opinion", async () => {
+    vi.spyOn(apiClient, "put").mockResolvedValue({});
+    renderPage();
+    fireEvent.click(await screen.findByRole("button", {name: "Edit opinion"}));
+    fireEvent.change(screen.getByLabelText("Opinion"), {target: {value: "Shares everything"}});
+    fireEvent.click(screen.getByRole("button", {name: "Save"}));
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(screen.getByText("Shares everything")).toBeInTheDocument();
+    expect(screen.queryByText("Shares toys")).not.toBeInTheDocument();
+  });
+
+  it("deletes an opinion only after confirming", async () => {
+    vi.spyOn(apiClient, "delete").mockRejectedValueOnce(new Error("Network Error")).mockResolvedValue({});
+    renderPage();
+    fireEvent.click(await screen.findByRole("button", {name: "Delete opinion"}));
+    expect(apiClient.delete).not.toHaveBeenCalled();
+
+    const confirm = within(screen.getByRole("dialog")).getByRole("button", {name: "Delete"});
+    fireEvent.click(confirm);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Could not delete the opinion");
+    fireEvent.click(confirm);
+    expect(await screen.findByText("No opinions yet.")).toBeInTheDocument();
+    expect(apiClient.delete).toHaveBeenLastCalledWith("/reviews/1");
+  });
+
+  it.each<[string, UserRole, number]>([["9", "Teacher", 0], ["1", "Admin", 1]])(
+    "does not let user %s (%s) change someone else's opinion", async (userId, role, deleteButtons) => {
+      renderPage(userId, role);
+      expect(await screen.findByText("Shares toys")).toBeInTheDocument();
+      expect(screen.queryByRole("button", {name: "Edit opinion"})).not.toBeInTheDocument();
+      expect(screen.queryAllByRole("button", {name: "Delete opinion"})).toHaveLength(deleteButtons);
+    });
 
   it("does not take opinions about a child who is not accepted", async () => {
     mockGet({...student, status: "Pending"});

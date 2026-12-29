@@ -7,41 +7,51 @@ import {Button, Field, inputClass, Modal} from "@preschool/ui";
 import type {Opinion} from "../OpinionList";
 import "./recordIndicator.css";
 
-type AddOpinionModalProps = {
+type OpinionModalProps = {
   studentId: number;
-  onAdded: (opinion: Opinion) => void;
+  // Bez opinii okno dodaje nową.
+  opinion?: Opinion;
+  onSaved: (opinion: Opinion) => void;
   onClose: () => void;
 };
 
 // Tyle samo dopuszcza backend.
 const maxLength = 500;
 
-const AddOpinionModal = ({studentId, onAdded, onClose}: AddOpinionModalProps) => {
-  const [written, setWritten] = useState("");
+const OpinionModal = ({studentId, opinion, onSaved, onClose}: OpinionModalProps) => {
+  const [written, setWritten] = useState(opinion?.content ?? "");
   const [error, setError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const {transcript, listening, resetTranscript, browserSupportsSpeechRecognition} = useSpeechRecognition();
   const text = [written, transcript].filter(Boolean).join(" ");
 
+  // Biblioteka pamięta ostatnie słowa z poprzedniego okna, a mogły dotyczyć innego dziecka.
   // Zamknięcie okna wyłącza mikrofon.
-  useEffect(() => () => {
-    SpeechRecognition.abortListening();
-  }, []);
+  useEffect(() => {
+    resetTranscript();
+    return () => {
+      SpeechRecognition.abortListening();
+    };
+  }, [resetTranscript]);
 
   // Podyktowany tekst staje się zwykłym tekstem, więc można go dalej poprawiać.
+  // Kolejność jest ważna: resetTranscript w trakcie nagrywania włącza mikrofon od nowa.
   const keepText = (value: string) => {
+    SpeechRecognition.abortListening();
     setWritten(value);
     resetTranscript();
   };
 
   const toggleDictation = () => {
+    // Po zatrzymaniu mogą jeszcze dojść ostatnie słowa, więc tu nie czyścimy tekstu.
+    if (listening) return SpeechRecognition.stopListening();
     keepText(text);
-    if (listening) SpeechRecognition.stopListening();
-    else SpeechRecognition.startListening({continuous: true});
+    SpeechRecognition.startListening({continuous: true});
   };
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
+    keepText(text);
     const content = text.trim();
     if (!content) return setError("Write something first");
     if (content.length > maxLength) return setError(`Use up to ${maxLength} characters (now ${content.length})`);
@@ -49,8 +59,13 @@ const AddOpinionModal = ({studentId, onAdded, onClose}: AddOpinionModalProps) =>
     setError("");
     setIsSaving(true);
     try {
-      const {data} = await apiClient.post<Opinion>("/reviews", {studentId, content});
-      onAdded(data);
+      if (opinion) {
+        await apiClient.put(`/reviews/${opinion.id}`, {content});
+        onSaved({...opinion, content});
+      } else {
+        const {data} = await apiClient.post<Opinion>("/reviews", {studentId, content});
+        onSaved(data);
+      }
     } catch {
       setError("Could not save the opinion. Please try again later.");
       setIsSaving(false);
@@ -58,7 +73,7 @@ const AddOpinionModal = ({studentId, onAdded, onClose}: AddOpinionModalProps) =>
   };
 
   return (
-    <Modal title="Add new opinion" onClose={onClose}>
+    <Modal title={opinion ? "Edit opinion" : "Add new opinion"} onClose={onClose}>
       <form onSubmit={handleSubmit}>
         <Field id="content" label="Opinion" error={error}>
           <textarea id="content" rows={5} value={text} onChange={(e) => keepText(e.target.value)}
@@ -73,11 +88,11 @@ const AddOpinionModal = ({studentId, onAdded, onClose}: AddOpinionModalProps) =>
             </Button>
           )}
           {listening && <span className="recording-indicator"></span>}
-          <Button type="submit" disabled={isSaving} className="ml-auto">Add</Button>
+          <Button type="submit" disabled={isSaving} className="ml-auto">{opinion ? "Save" : "Add"}</Button>
         </div>
       </form>
     </Modal>
   );
 };
 
-export default AddOpinionModal;
+export default OpinionModal;
