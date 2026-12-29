@@ -23,8 +23,6 @@ const renderMenu = (userRole: UserRole, unreadMessages = none, store = configure
   return screen.getAllByRole("link").slice(1).map((link) => link.textContent);
 };
 
-const shared = ["Settings", "Logout"];
-
 describe("Menu Component", () => {
   const disconnect = vi.fn();
 
@@ -75,19 +73,19 @@ describe("Menu Component", () => {
 
   it("shows every section to an admin", () => {
     expect(renderMenu("Admin")).toEqual([
-      "Home", "Teachers", "Students", "Parents", "Groups", "Attendance", "Events", "Users", "Messages", ...shared,
+      "Home", "Teachers", "Students", "Parents", "Groups", "Attendance", "Events", "Users", "Messages",
     ]);
   });
 
   it("limits the menu for teachers", () => {
-    expect(renderMenu("Teacher")).toEqual(["Home", "Students", "Attendance", "Messages", ...shared]);
+    expect(renderMenu("Teacher")).toEqual(["Home", "Students", "Attendance", "Messages"]);
   });
 
   it("limits the menu for parents", () => {
-    expect(renderMenu("Parent")).toEqual(["Home", "Messages", ...shared]);
+    expect(renderMenu("Parent")).toEqual(["Home", "Messages"]);
   });
 
-  it("leaves guests a way to log out", () => {
-    expect(renderMenu("Guest")).toEqual(["Home", "Logout"]);
+  it("shows guests only the home page", () => {
+    expect(renderMenu("Guest")).toEqual(["Home"]);
   });
 });

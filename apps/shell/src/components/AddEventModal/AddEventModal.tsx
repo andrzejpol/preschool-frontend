@@ -1,4 +1,4 @@
-import {Button, Field, inputClass, Modal} from "@preschool/ui";
+import {Button, Field, inputClass, Modal, selectClass} from "@preschool/ui";
 import * as yup from "yup";
 import {useForm} from "react-hook-form";
 import {yupResolver} from "@hookform/resolvers/yup";
@@ -45,7 +45,7 @@ const AddEventModal = ({onClose}: { onClose: () => void }) => {
             <input type="text" id="title" {...register("title")} className={inputClass}/>
           </Field>
           <Field id="group" label="Group" error={errors.group?.message} className="col-span-2 sm:col-span-1">
-            <select id="group" {...register("group")} className={inputClass}>
+            <select id="group" {...register("group")} className={selectClass}>
               <option value="" disabled>Select a group</option>
               <option value="Group 1">Group 1</option>
               <option value="Group 2">Group 2</option>

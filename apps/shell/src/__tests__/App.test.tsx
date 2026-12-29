@@ -1,7 +1,7 @@
 // Tak jak w main.tsx: potrzebuje tego react-speech-recognition.
 import "regenerator-runtime/runtime";
 import {configureStore} from "@reduxjs/toolkit";
-import {render, screen} from "@testing-library/react";
+import {fireEvent, render, screen} from "@testing-library/react";
 import {Provider} from "react-redux";
 import {MemoryRouter} from "react-router-dom";
 import {apiClient, type UserRole} from "@preschool/auth";
@@ -148,7 +148,7 @@ describe("App routes", () => {
 
   it("opens /settings for a parent", () => {
     openPage("/settings", "Parent");
-    expect(forbidden()).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", {name: "Settings"})).toBeInTheDocument();
   });
 
   it.each(allPages)("shows a guest the waiting page instead of %s", (path) => {
@@ -171,6 +171,8 @@ describe("App routes", () => {
       const {container, unmount} = openPage(path, role);
       await loaded();
       if (forbidden() || screen.queryByText(/404/)) dead.push(path);
+      // Linki w menu konta są widoczne dopiero po jego otwarciu.
+      screen.queryAllByRole("button", {name: /Account menu/}).forEach((button) => fireEvent.click(button));
 
       container.querySelectorAll('a[href^="/"]').forEach((link) => {
         // Wystarczy jedna strona szczegółów z każdej listy.

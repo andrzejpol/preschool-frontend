@@ -1,7 +1,7 @@
 export {default as Avatar} from "./Avatar/Avatar.tsx";
 export {default as Button} from "./Button/Button.tsx";
 export {default as ConfirmationPopup} from "./ConfirmationPopup";
-export {default as Field, inputClass} from "./Field/Field.tsx";
+export {default as Field, inputClass, selectClass} from "./Field/Field.tsx";
 export {default as List} from "./List";
 export {actionClass, cellClass, dangerActionClass, rowClass} from "./List/List.tsx";
 export {default as ListPage} from "./ListPage/ListPage.tsx";

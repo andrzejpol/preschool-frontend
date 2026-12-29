@@ -88,9 +88,16 @@ function App() {
           }/>
           <Route path="not-authorized" element={<NotAuthorizedPage/>}/>
         </Route>
-        <Route path="/settings" element={
-          <RoleBasedRoute allowedRoles={pageRoles.settings}><p>Settings</p></RoleBasedRoute>
-        }/>
+        <Route path="/settings" element={<ProtectedRoute><DashboardLayout/></ProtectedRoute>}>
+          <Route index element={
+            <RoleBasedRoute allowedRoles={pageRoles.settings}>
+              <section className="p-4 lg:p-8 lg:pt-4">
+                <h1 className="text-2xl font-extrabold">Settings</h1>
+                <p className="mt-2 text-preschoolMuted">There is nothing to set here yet.</p>
+              </section>
+            </RoleBasedRoute>
+          }/>
+        </Route>
         <Route path="/login" element={<Login/>}/>
         <Route path="/register" element={<Register/>}/>
         <Route path="/logout" element={<Logout/>}/>

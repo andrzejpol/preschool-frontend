@@ -16,28 +16,30 @@ describe("AttendanceChart", () => {
 
   afterEach(() => vi.useRealTimers());
 
-  it("starts with today and shows one block per child", () => {
+  const counts = () => screen.getAllByRole("listitem").map((item) => item.textContent);
+
+  it("starts with today", () => {
     render(<AttendanceChart total={4} week={week}/>);
-    expect(screen.getByRole("heading", {name: "Wednesday"})).toBeInTheDocument();
+    expect(screen.getByRole("heading", {name: "Wednesday, 15 January"})).toBeInTheDocument();
     expect(screen.getByText("of 4 children present")).toBeInTheDocument();
-    expect(screen.getByRole("img", {name: "2 present, 1 absent, 1 not marked"}).children).toHaveLength(4);
+    expect(counts()).toEqual(["Present2", "Absent1", "Not marked1"]);
   });
 
   it("shows Friday on a weekend", () => {
     vi.setSystemTime(new Date(2025, 0, 18)); // sobota
     render(<AttendanceChart total={4} week={week}/>);
-    expect(screen.getByRole("heading", {name: "Friday"})).toBeInTheDocument();
+    expect(screen.getByRole("heading", {name: "Friday, 17 January"})).toBeInTheDocument();
   });
 
   it("switches days and tells an unmarked day from an empty one", () => {
     render(<AttendanceChart total={4} week={week}/>);
-    expect(screen.getByRole("button", {name: "Monday, not marked"})).toHaveTextContent("Mon–");
-    expect(screen.getByRole("button", {name: "Friday, 0% present"})).toHaveTextContent("Fri0%");
+    expect(screen.getByRole("button", {name: "Monday, not marked"})).toHaveTextContent("–Mon");
+    expect(screen.getByRole("button", {name: "Friday, 0% present"})).toHaveTextContent("0%Fri");
 
     const tuesday = screen.getByRole("button", {name: "Tuesday, 75% present"});
     fireEvent.click(tuesday);
     expect(tuesday).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("img", {name: "3 present, 1 absent, 0 not marked"})).toBeInTheDocument();
+    expect(counts()).toEqual(["Present3", "Absent1", "Not marked0"]);
   });
 
   it("explains that there are no children", () => {

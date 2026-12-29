@@ -5,10 +5,9 @@ import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {
   faCalendarDays,
   faChalkboardUser, faClipboardUser,
-  faGear, faGraduationCap,
+  faGraduationCap,
   faHouse, faMessage, faPeopleGroup,
   faPersonBreastfeeding,
-  faRightFromBracket,
   faUserGear,
   type IconDefinition
 } from "@fortawesome/free-solid-svg-icons";
@@ -81,23 +80,6 @@ const menuItems: { title: string; items: MenuItem[] }[] = [
         label: "Messages",
         href: "/dashboard/messages",
         visible: pageRoles.messages,
-      }
-    ]
-  },
-  {
-    title: "Other",
-    items: [
-      {
-        icon: faGear,
-        label: "Settings",
-        href: "/settings",
-        visible: pageRoles.settings,
-      },
-      {
-        icon: faRightFromBracket,
-        label: "Logout",
-        href: "/logout",
-        visible: ["Admin", "Teacher", "Parent", "Guest"],
       }
     ]
   }

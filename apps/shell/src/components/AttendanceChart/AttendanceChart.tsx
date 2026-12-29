@@ -2,18 +2,15 @@ import {useState} from "react";
 import {today} from "../../dates.ts";
 import type {DashboardDay} from "../Dashboard/types.ts";
 
-// Klocki: koło, kwadrat i łuk. Jeden klocek to jedno dziecko.
-const shapes = ["rounded-full", "rounded", "rounded-b rounded-t-full"];
-
-const styles = {
-  present: "bg-preschoolSecondaryLight",
-  absent: "ring-1 ring-inset ring-white/60",
-  notMarked: "bg-white/20",
+const colors = {
+  present: "bg-preschoolDeep",
+  absent: "bg-preschoolSecondary",
+  notMarked: "bg-preschoolLine",
 };
 
 // Sam dzień jest czytany jako północ UTC, więc i nazwa musi być z UTC.
-const dayName = (date: string, weekday: "long" | "short") =>
-  new Date(date).toLocaleDateString("en-GB", {weekday, timeZone: "UTC"});
+const formatDate = (date: string, options: Intl.DateTimeFormatOptions) =>
+  new Date(date).toLocaleDateString("en-GB", {...options, timeZone: "UTC"});
 
 type AttendanceChartProps = {
   // Dzieci w grupach.
@@ -28,70 +25,70 @@ const AttendanceChart = ({total, week}: AttendanceChartProps) => {
     return index === -1 ? week.length - 1 : index;
   });
   const {date, present, absent} = week[selected];
-  const notMarked = total - present - absent;
   const legend = [
-    {label: "Present", count: present, style: styles.present},
-    {label: "Absent", count: absent, style: styles.absent},
-    {label: "Not marked", count: notMarked, style: styles.notMarked},
+    {label: "Present", count: present, color: colors.present},
+    {label: "Absent", count: absent, color: colors.absent},
+    {label: "Not marked", count: total - present - absent, color: colors.notMarked},
   ];
 
-  if (total === 0) {
-    return (
-      <section className="rounded-3xl bg-preschoolDeep p-6 text-white sm:p-8">
-        <h2 className="font-bold">Attendance</h2>
-        <p className="mt-2">There are no children in the groups yet.</p>
-      </section>
-    );
-  }
-
   return (
-    <section className="rounded-3xl bg-preschoolDeep p-6 text-white sm:p-8">
-      <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-10">
-        <div className="shrink-0 lg:w-44" aria-live="polite">
-          <h2 className="font-bold">{dayName(date, "long")}</h2>
-          <p className="mt-1 font-wordmark text-8xl leading-none text-preschoolSecondaryLight">{present}</p>
-          <p className="mt-3 font-semibold">of {total} {total === 1 ? "child" : "children"} present</p>
-        </div>
-        <div className="flex-1">
-          <div role="img" aria-label={`${present} present, ${absent} absent, ${notMarked} not marked`}
-               className="flex flex-wrap gap-1.5">
-            {Array.from({length: total}, (_, index) => (
-              <span key={index}
-                    className={`h-4 w-4 transition-colors sm:h-5 sm:w-5 motion-reduce:transition-none ${shapes[index % shapes.length]} ${
-                      index < present ? styles.present : index < present + absent ? styles.absent : styles.notMarked
-                    }`}/>
-            ))}
+    <section aria-labelledby="attendance-title" className="rounded-3xl bg-white p-6 ring-1 ring-preschoolLine sm:p-8">
+      <h2 id="attendance-title" className="text-lg font-extrabold">Attendance</h2>
+      {total === 0 && <p className="mt-2 text-preschoolMuted">There are no children in the groups yet.</p>}
+      {total > 0 && (
+        <div className="mt-4 flex flex-col gap-8 md:flex-row md:items-end md:gap-12">
+          <div className="shrink-0 md:w-48" aria-live="polite">
+            <h3 className="text-sm font-semibold text-preschoolMuted">
+              {formatDate(date, {weekday: "long"})}, {formatDate(date, {day: "numeric", month: "long"})}
+            </h3>
+            <p className="mt-1 text-5xl font-extrabold leading-tight">{present}</p>
+            <p className="font-semibold">of {total} {total === 1 ? "child" : "children"} present</p>
+            <ul className="mt-5 flex flex-col gap-2 text-sm">
+              {legend.map(({label, count, color}) => (
+                <li key={label} className="flex items-center gap-2.5">
+                  <span className={`h-3 w-3 rounded ${color}`}/>
+                  <span className="text-preschoolMuted">{label}</span>
+                  <span className="ml-auto font-bold tabular-nums">{count}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-            {legend.map(({label, count, style}) => (
-              <li key={label} className="flex items-center gap-2">
-                <span className={`h-3 w-3 rounded-full ${style}`}/>{label} ({count})
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <div role="group" aria-label="Day of the week" className="mt-8 grid grid-cols-5 gap-1 sm:gap-2">
-        {week.map((day, index) => {
-          const isMarked = day.present + day.absent > 0;
-          const percent = Math.round(day.present / total * 100);
-          const isSelected = index === selected;
+          <div role="group" aria-label="Day of the week" className="grid flex-1 grid-cols-5 gap-1 sm:gap-2">
+            {week.map((day, index) => {
+              const isMarked = day.present + day.absent > 0;
+              const percent = Math.round(day.present / total * 100);
+              const isSelected = index === selected;
+              // Wysokość słupka to wszystkie dzieci, więc dni łatwo porównać.
+              const parts = [
+                {count: total - day.present - day.absent, color: colors.notMarked},
+                {count: day.absent, color: colors.absent},
+                {count: day.present, color: colors.present},
+              ];
 
-          return (
-            <button key={day.date} type="button" aria-pressed={isSelected}
-                    aria-label={`${dayName(day.date, "long")}, ${isMarked ? `${percent}% present` : "not marked"}`}
-                    onClick={() => setSelected(index)}
-                    className={`rounded-xl px-1 py-2.5 text-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-4 sm:text-left ${
-                      isSelected ? "bg-white text-preschoolInk" : "hover:bg-white/10"
-                    }`}>
-              <span className="block text-sm font-semibold">{dayName(day.date, "short")}</span>
-              <span className="block text-base font-extrabold leading-tight sm:text-xl">{isMarked ? `${percent}%` : "–"}</span>
-            </button>
-          );
-        })}
-      </div>
+              return (
+                <button key={day.date} type="button" aria-pressed={isSelected}
+                        aria-label={`${formatDate(day.date, {weekday: "long"})}, ${isMarked ? `${percent}% present` : "not marked"}`}
+                        onClick={() => setSelected(index)}
+                        className={`flex flex-col items-center rounded-2xl px-1 py-3 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-preschoolDeep ${
+                          isSelected ? "bg-preschoolTint text-preschoolDeep" : "hover:bg-preschoolMist"
+                        }`}>
+                  <span className="font-bold tabular-nums">{isMarked ? `${percent}%` : "–"}</span>
+                  <span className="my-2 flex h-36 w-8 flex-col gap-0.5 overflow-hidden rounded-lg sm:w-10">
+                    {parts.filter(({count}) => count > 0).map(({count, color}) => (
+                      <span key={color} style={{flexGrow: count}} className={`basis-0 ${color}`}/>
+                    ))}
+                  </span>
+                  <span className={isSelected ? "font-bold" : "font-semibold text-preschoolMuted"}>
+                    {formatDate(day.date, {weekday: "short"})}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </section>
-  )
+  );
 };
 
 export default AttendanceChart;

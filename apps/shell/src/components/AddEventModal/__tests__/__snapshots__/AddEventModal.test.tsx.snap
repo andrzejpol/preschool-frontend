@@ -68,7 +68,7 @@ exports[`AddEventModal Component > matches the snapshot 1`] = `
               Group
             </label>
             <select
-              class="w-full rounded-xl bg-white px-3 py-2.5 text-sm text-preschoolInk ring-1 ring-inset ring-preschoolLine placeholder:text-preschoolMuted hover:ring-preschoolPrimary focus:outline-none focus:ring-2 focus:ring-preschoolDeep"
+              class="w-full rounded-xl bg-white px-3 py-2.5 text-sm text-preschoolInk ring-1 ring-inset ring-preschoolLine placeholder:text-preschoolMuted hover:ring-preschoolPrimary focus:outline-none focus:ring-2 focus:ring-preschoolDeep appearance-none bg-chevron bg-[length:0.75rem] bg-[position:right_0.875rem_center] bg-no-repeat pr-9"
               id="group"
               name="group"
             >

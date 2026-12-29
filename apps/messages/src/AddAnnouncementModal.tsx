@@ -1,6 +1,6 @@
 import {type FormEvent, useEffect, useState} from "react";
 import {apiClient} from "@preschool/auth";
-import {Button, Field, inputClass, Modal, Spinner} from "@preschool/ui";
+import {Button, Field, inputClass, Modal, Spinner, selectClass} from "@preschool/ui";
 import {type Announcement, type AnnouncementGroup, wholePreschool} from "./announcements.ts";
 
 type AddAnnouncementModalProps = {
@@ -58,7 +58,7 @@ const AddAnnouncementModal = ({canWriteToAll, onAdded, onClose}: AddAnnouncement
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <Field id="announcement-group" label="For the parents of">
             <select id="announcement-group" required value={groupId} onChange={(e) => setGroupId(e.target.value)}
-                    className={inputClass}>
+                    className={selectClass}>
               <option value="" disabled>Choose a group</option>
               {canWriteToAll && <option value={all}>{wholePreschool}</option>}
               {groups.map(({id, name}) => <option key={id} value={id}>{name}</option>)}
