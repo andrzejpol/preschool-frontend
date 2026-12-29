@@ -1,4 +1,5 @@
 import {useEffect, useState} from "react";
+import {Link} from "react-router-dom";
 import {toast} from "react-toastify";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faPlus} from "@fortawesome/free-solid-svg-icons";
@@ -81,7 +82,16 @@ const ChildrenPage = () => {
           ))}
         </ul>
       )}
+      {!child.hasCard && (
+        <p className="mb-4 rounded-xl bg-preschoolTint px-4 py-3 text-sm font-semibold text-preschoolDeep">
+          Please fill in the card, so the teachers know about allergies and who can pick up {child.firstName}.
+        </p>
+      )}
       <div className="flex flex-wrap gap-3">
+        <Link to={`/dashboard/children/${child.id}/card`} aria-label={`Card of ${child.firstName}`}
+              className="inline-flex items-center rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-preschoolInk ring-1 ring-inset ring-preschoolLine transition hover:bg-preschoolMist focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-preschoolDeep">
+          Child card
+        </Link>
         <Button variant="secondary" onClick={() => setReportingChild(child)} aria-label={`Report absence of ${child.firstName}`}>
           Report absence
         </Button>

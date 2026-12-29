@@ -12,6 +12,7 @@ export type Child = {
 
 export type MyChild = Child & {
   absences: string[];
+  hasCard: boolean;
 };
 
 export type Student = {

@@ -51,6 +51,7 @@ const adminPages = [
 ];
 const staffPages = ["/dashboard/students", "/dashboard/students/1", "/dashboard/attendance"];
 const messagesPage = "/dashboard/messages";
+const cardPage = "/dashboard/children/1/card";
 const allPages = [...adminPages, ...staffPages, "/settings"];
 
 describe("App routes", () => {
@@ -63,6 +64,8 @@ describe("App routes", () => {
       "/groups": [{id: 1, name: "Motylki", supervisor: "Anna"}],
       "/students": [student],
       "/students/1": student,
+      "/students/1/card": {updatedAt: null, allergies: null, healthNotes: "", people: []},
+      "/children/1/card": {updatedAt: null, allergies: null, healthNotes: "", people: []},
       "/dashboard": {
         children: 1, childrenInGroups: 1, parents: 1, groups: 1, teachers: 1, withoutGroup: 0, applications: 1,
         week: [{date: "2026-12-28", present: 1, absent: 0}],
@@ -105,6 +108,16 @@ describe("App routes", () => {
   it.each([...adminPages, ...staffPages])("blocks %s for a parent", (path) => {
     openPage(path, "Parent");
     expect(forbidden()).toBeInTheDocument();
+  });
+
+  it.each<UserRole>(["Admin", "Teacher"])("lets only a parent edit the card, not the role %s", async (role) => {
+    const {unmount} = openPage(cardPage, role);
+    expect(forbidden()).toBeInTheDocument();
+    unmount();
+
+    openPage(cardPage, "Parent");
+    expect(screen.getByRole("heading", {name: "Child card"})).toBeInTheDocument();
+    await loaded();
   });
 
   it("shows a parent their children on the home page", async () => {

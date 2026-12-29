@@ -1,10 +1,11 @@
 import {fireEvent, render, screen, waitFor, within} from "@testing-library/react";
+import {MemoryRouter} from "react-router-dom";
 import {apiClient} from "@preschool/auth";
 import {today} from "../../../dates.ts";
 import ChildrenPage from "../ChildrenPage";
 
-const ola = {id: 1, firstName: "Ola", lastName: "Lis", age: 4, status: "Approved", absences: ["2998-05-04", "2998-05-05", "2998-05-06"]};
-const kuba = {id: 2, firstName: "Kuba", lastName: "Lis", age: 1, status: "Pending", absences: []};
+const ola = {id: 1, firstName: "Ola", lastName: "Lis", age: 4, status: "Approved", absences: ["2998-05-04", "2998-05-05", "2998-05-06"], hasCard: false};
+const kuba = {id: 2, firstName: "Kuba", lastName: "Lis", age: 1, status: "Pending", absences: [], hasCard: false};
 
 const fill = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), {target: {value}});
 const openForm = async () => fireEvent.click(await screen.findByRole("button", {name: "Add child"}));
@@ -19,7 +20,7 @@ describe("ChildrenPage", () => {
   afterEach(() => vi.restoreAllMocks());
 
   it("sends an application and shows it as waiting", async () => {
-    render(<ChildrenPage/>);
+    render(<ChildrenPage/>, {wrapper: MemoryRouter});
     await openForm();
     expect(screen.getByText("Accepted")).toBeInTheDocument();
 
@@ -35,8 +36,17 @@ describe("ChildrenPage", () => {
       {firstName: "Kuba", lastName: "Lis", dateOfBirth: "2025-06-01"});
   });
 
+  it("asks for the card of an accepted child until it is filled in", async () => {
+    vi.mocked(apiClient.get).mockResolvedValue({data: [ola, kuba, {...ola, id: 3, firstName: "Ala", hasCard: true}]});
+    render(<ChildrenPage/>, {wrapper: MemoryRouter});
+    expect(await screen.findByRole("link", {name: "Card of Ola"})).toHaveAttribute("href", "/dashboard/children/1/card");
+    expect(screen.getByRole("link", {name: "Card of Ala"})).toBeInTheDocument();
+    expect(screen.queryByRole("link", {name: "Card of Kuba"})).not.toBeInTheDocument();
+    expect(screen.getAllByText(/Please fill in the card/)).toHaveLength(1);
+  });
+
   it("does not send an incomplete form or a future date", async () => {
-    render(<ChildrenPage/>);
+    render(<ChildrenPage/>, {wrapper: MemoryRouter});
     await openForm();
     fill("Date of birth", "2999-01-01");
     send();
@@ -49,7 +59,7 @@ describe("ChildrenPage", () => {
 
   it("keeps the form open when sending fails", async () => {
     vi.mocked(apiClient.post).mockRejectedValue(new Error("Network Error"));
-    render(<ChildrenPage/>);
+    render(<ChildrenPage/>, {wrapper: MemoryRouter});
     await openForm();
     fill("First name", "Kuba");
     fill("Last name", "Lis");
@@ -72,7 +82,7 @@ describe("ChildrenPage", () => {
 
   it("reports several days at once and joins them with the neighbouring ones", async () => {
     const put = vi.spyOn(apiClient, "put").mockResolvedValue({});
-    render(<ChildrenPage/>);
+    render(<ChildrenPage/>, {wrapper: MemoryRouter});
     await openAbsenceForm();
     expect(screen.getByLabelText("First day")).toHaveValue(today());
     expect(screen.getByLabelText("Last day")).toHaveValue(today());
@@ -86,7 +96,7 @@ describe("ChildrenPage", () => {
 
   it("refuses wrong days and shows a failure", async () => {
     const put = vi.spyOn(apiClient, "put").mockRejectedValue(new Error("Network Error"));
-    render(<ChildrenPage/>);
+    render(<ChildrenPage/>, {wrapper: MemoryRouter});
     await openAbsenceForm();
 
     for (const [from, to, message] of [
@@ -110,7 +120,7 @@ describe("ChildrenPage", () => {
 
   it("withdraws the whole period or a part of it", async () => {
     const remove = vi.spyOn(apiClient, "delete").mockResolvedValue({});
-    render(<ChildrenPage/>);
+    render(<ChildrenPage/>, {wrapper: MemoryRouter});
     const openWithdrawal = async () => fireEvent.click((await screen.findAllByRole("button", {name: /Withdraw absence of Ola/}))[0]);
 
     await openWithdrawal();
@@ -134,7 +144,7 @@ describe("ChildrenPage", () => {
     const opinion = {
       id: 1, content: "Shares toys", createdAt: "2026-12-20T12:00:00Z", author: {id: 2, firstName: "Anna", lastName: "Kowal"},
     };
-    render(<ChildrenPage/>);
+    render(<ChildrenPage/>, {wrapper: MemoryRouter});
     const button = await screen.findByRole("button", {name: "Opinions about Ola"});
     const open = (response: Promise<unknown>) => {
       vi.mocked(apiClient.get).mockReturnValueOnce(response as ReturnType<typeof apiClient.get>);
@@ -156,19 +166,19 @@ describe("ChildrenPage", () => {
 
   it("does not offer reporting or opinions for a child who is not accepted", async () => {
     vi.mocked(apiClient.get).mockResolvedValue({data: [kuba]});
-    render(<ChildrenPage/>);
+    render(<ChildrenPage/>, {wrapper: MemoryRouter});
     await screen.findByText("Waiting for approval");
     expect(screen.queryByRole("button", {name: /Report absence|Opinions/})).not.toBeInTheDocument();
   });
 
   it("explains an empty list and a failure", async () => {
     vi.mocked(apiClient.get).mockResolvedValueOnce({data: []});
-    const {unmount} = render(<ChildrenPage/>);
+    const {unmount} = render(<ChildrenPage/>, {wrapper: MemoryRouter});
     expect(await screen.findByText("You have not added any children yet.")).toBeInTheDocument();
     unmount();
 
     vi.mocked(apiClient.get).mockRejectedValueOnce(new Error("Network Error"));
-    render(<ChildrenPage/>);
+    render(<ChildrenPage/>, {wrapper: MemoryRouter});
     expect(await screen.findByRole("alert")).toHaveTextContent("Could not load your children");
   });
 });

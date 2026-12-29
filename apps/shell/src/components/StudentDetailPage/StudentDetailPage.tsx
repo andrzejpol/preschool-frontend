@@ -7,6 +7,7 @@ import {apiClient} from "@preschool/auth";
 import {Avatar, Button, Spinner} from "@preschool/ui";
 import {formatAge, type Student} from "../../children.ts";
 import AddOpinionModal from "../AddOpinionModal";
+import ChildCard from "../ChildCard";
 import GroupChips from "../GroupChips";
 import OpinionList, {type Opinion} from "../OpinionList";
 import type {LoadStatus} from "../PeopleList";
@@ -69,6 +70,10 @@ const StudentDetailPage = () => {
           </div>
         </div>
       </section>
+
+      {student.status === "Approved" && (
+        <ChildCard studentId={student.studentId} parentName={`${student.parent.firstName} ${student.parent.lastName}`}/>
+      )}
 
       <div className="mb-4 mt-8 flex items-center justify-between">
         <h2 className="text-lg font-extrabold">Opinions</h2>

@@ -6,6 +6,7 @@ export const pageRoles = {
   teachers: ["Admin"],
   students: ["Admin", "Teacher"],
   parents: ["Admin"],
+  childCard: ["Parent"],
   groups: ["Admin"],
   attendance: ["Admin", "Teacher"],
   events: ["Admin"],
