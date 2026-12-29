@@ -6,8 +6,9 @@ import {faPlus} from "@fortawesome/free-solid-svg-icons";
 import {apiClient} from "@preschool/auth";
 import {Avatar, Button, Spinner} from "@preschool/ui";
 import {formatAge, type Student} from "../../children.ts";
-import AddOpinionModal, {type Opinion} from "../AddOpinionModal";
+import AddOpinionModal from "../AddOpinionModal";
 import GroupChips from "../GroupChips";
+import OpinionList, {type Opinion} from "../OpinionList";
 import type {LoadStatus} from "../PeopleList";
 import StatusBadge from "../StatusBadge";
 
@@ -79,24 +80,7 @@ const StudentDetailPage = () => {
         )}
       </div>
       {opinions.length === 0 && <p className={`${panelClass} text-preschoolMuted`}>No opinions yet.</p>}
-      <div className="flex flex-col gap-4">
-        {opinions.map((opinion) => {
-          const author = `${opinion.author.firstName} ${opinion.author.lastName}`;
-
-          return (
-            <article key={opinion.id} className={panelClass}>
-              <div className="mb-3 flex items-center gap-3">
-                <Avatar name={author}/>
-                <div>
-                  <h3 className="text-sm font-bold">{author}</h3>
-                  <p className="text-xs text-preschoolMuted">{new Date(opinion.createdAt).toLocaleDateString("en-GB")}</p>
-                </div>
-              </div>
-              <p className="max-w-prose whitespace-pre-line break-words leading-relaxed">{opinion.content}</p>
-            </article>
-          );
-        })}
-      </div>
+      {opinions.length > 0 && <OpinionList opinions={opinions} itemClass={panelClass}/>}
       {isAdding && <AddOpinionModal studentId={student.studentId} onAdded={handleAdded} onClose={() => setIsAdding(false)}/>}
     </div>
   );

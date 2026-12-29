@@ -10,6 +10,7 @@ import type {LoadStatus} from "../PeopleList";
 import StatusBadge from "../StatusBadge";
 import AbsenceModal from "./AbsenceModal.tsx";
 import AddChildModal from "./AddChildModal.tsx";
+import OpinionsModal from "./OpinionsModal.tsx";
 
 // Tyle samo dopuszcza backend.
 const maxDaysAtOnce = 62;
@@ -20,6 +21,7 @@ const ChildrenPage = () => {
   const [children, setChildren] = useState<MyChild[]>([]);
   const [status, setStatus] = useState<LoadStatus>("loading");
   const [isAdding, setIsAdding] = useState(false);
+  const [readChild, setReadChild] = useState<MyChild | null>(null);
   const [reportingChild, setReportingChild] = useState<MyChild | null>(null);
   const [withdrawal, setWithdrawal] = useState<{ child: MyChild; range: DateRange } | null>(null);
 
@@ -62,7 +64,7 @@ const ChildrenPage = () => {
     toast.success(`Absence of ${child.firstName} withdrawn.`);
   };
 
-  const renderAbsences = (child: MyChild) => (
+  const renderActions = (child: MyChild) => (
     <div className="mt-5 border-t border-preschoolLine pt-4">
       {child.absences.length > 0 && <h3 className="mb-2 text-sm font-bold text-preschoolMuted">Reported absences</h3>}
       {child.absences.length > 0 && (
@@ -79,9 +81,14 @@ const ChildrenPage = () => {
           ))}
         </ul>
       )}
-      <Button variant="secondary" onClick={() => setReportingChild(child)} aria-label={`Report absence of ${child.firstName}`}>
-        Report absence
-      </Button>
+      <div className="flex flex-wrap gap-3">
+        <Button variant="secondary" onClick={() => setReportingChild(child)} aria-label={`Report absence of ${child.firstName}`}>
+          Report absence
+        </Button>
+        <Button variant="secondary" onClick={() => setReadChild(child)} aria-label={`Opinions about ${child.firstName}`}>
+          Opinions
+        </Button>
+      </div>
     </div>
   );
 
@@ -121,11 +128,12 @@ const ChildrenPage = () => {
                 <StatusBadge status={child.status}/>
               </div>
             </div>
-            {child.status === "Approved" && renderAbsences(child)}
+            {child.status === "Approved" && renderActions(child)}
           </li>
         ))}
       </ul>
       {isAdding && <AddChildModal onAdded={handleAdded} onClose={() => setIsAdding(false)}/>}
+      {readChild && <OpinionsModal child={readChild} onClose={() => setReadChild(null)}/>}
       {reportingChild && (
         <AbsenceModal
           title={`Report absence of ${reportingChild.firstName}`}

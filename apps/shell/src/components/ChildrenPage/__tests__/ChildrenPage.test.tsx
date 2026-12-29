@@ -130,11 +130,35 @@ describe("ChildrenPage", () => {
     await waitFor(() => expect(reported()).toEqual(["6 May"]));
   });
 
-  it("does not offer reporting for a child who is not accepted", async () => {
+  it("shows a parent what the teachers wrote about the child", async () => {
+    const opinion = {
+      id: 1, content: "Shares toys", createdAt: "2026-12-20T12:00:00Z", author: {id: 2, firstName: "Anna", lastName: "Kowal"},
+    };
+    render(<ChildrenPage/>);
+    const button = await screen.findByRole("button", {name: "Opinions about Ola"});
+    const open = (response: Promise<unknown>) => {
+      vi.mocked(apiClient.get).mockReturnValueOnce(response as ReturnType<typeof apiClient.get>);
+      fireEvent.click(button);
+      return within(screen.getByRole("dialog", {name: "Opinions about Ola"}));
+    };
+    const close = () => fireEvent.click(screen.getByRole("button", {name: "Close"}));
+
+    const item = await open(Promise.resolve({data: [opinion]})).findByRole("listitem");
+    expect(item).toHaveTextContent(/Anna Kowal20\/12\/2026Shares toys/);
+    expect(apiClient.get).toHaveBeenLastCalledWith("/reviews/student/1");
+    close();
+
+    expect(await open(Promise.resolve({data: []})).findByText(/not written any opinions about Ola yet/)).toBeInTheDocument();
+    close();
+    expect(await open(Promise.reject(new Error("Network Error"))).findByRole("alert"))
+      .toHaveTextContent("Could not load the opinions");
+  });
+
+  it("does not offer reporting or opinions for a child who is not accepted", async () => {
     vi.mocked(apiClient.get).mockResolvedValue({data: [kuba]});
     render(<ChildrenPage/>);
     await screen.findByText("Waiting for approval");
-    expect(screen.queryByRole("button", {name: /Report absence/})).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", {name: /Report absence|Opinions/})).not.toBeInTheDocument();
   });
 
   it("explains an empty list and a failure", async () => {

@@ -4,14 +4,8 @@ import {faMicrophone} from "@fortawesome/free-solid-svg-icons";
 import SpeechRecognition, {useSpeechRecognition} from "react-speech-recognition";
 import {apiClient} from "@preschool/auth";
 import {Button, Field, inputClass, Modal} from "@preschool/ui";
+import type {Opinion} from "../OpinionList";
 import "./recordIndicator.css";
-
-export type Opinion = {
-  id: number;
-  author: { id: number; firstName: string; lastName: string };
-  content: string;
-  createdAt: string;
-};
 
 type AddOpinionModalProps = {
   studentId: number;
@@ -70,6 +64,7 @@ const AddOpinionModal = ({studentId, onAdded, onClose}: AddOpinionModalProps) =>
           <textarea id="content" rows={5} value={text} onChange={(e) => keepText(e.target.value)}
                     className={`${inputClass} resize-y`} placeholder="How is the child doing?"/>
         </Field>
+        <p className="mt-3 text-sm text-preschoolMuted">The child&apos;s parent will be able to read it.</p>
         <div className="mt-5 flex items-center gap-3">
           {browserSupportsSpeechRecognition && (
             <Button variant="secondary" onClick={toggleDictation} aria-pressed={listening}>

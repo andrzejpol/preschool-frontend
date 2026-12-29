@@ -43,6 +43,7 @@ describe("StudentDetailPage", () => {
     vi.spyOn(apiClient, "post").mockResolvedValue({data: opinion(2, "Sings well")});
     renderPage();
     fireEvent.click(await screen.findByRole("button", {name: "Add opinion"}));
+    expect(screen.getByText("The child's parent will be able to read it.")).toBeInTheDocument();
     const add = screen.getByRole("button", {name: "Add"});
     const type = (value: string) => fireEvent.change(screen.getByLabelText("Opinion"), {target: {value}});
 
