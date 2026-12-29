@@ -1,19 +1,23 @@
 import {useState} from "react";
+import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
+import {faTrash} from "@fortawesome/free-solid-svg-icons";
 import {Link} from "react-router-dom";
 import {apiClient} from "@preschool/auth";
-import {Button, Spinner} from "@preschool/ui";
+import {Button, dangerActionClass, Spinner} from "@preschool/ui";
 import AddAnnouncementModal from "./AddAnnouncementModal.tsx";
 import {type Announcement, wholePreschool} from "./announcements.ts";
+import DeleteAnnouncementModal from "./DeleteAnnouncementModal.tsx";
 import {formatTime, fullName} from "./conversations.ts";
 import type {LiveChange, MessagesAppProps} from "./MessagesApp.tsx";
 import {useLiveList} from "./useLiveList.ts";
 
 const concernsAnnouncements = (change: LiveChange) => change === null || change === "announcements";
 
-const AnnouncementsTab = ({role, onUnreadChange, subscribe}: MessagesAppProps) => {
+const AnnouncementsTab = ({userId, role, onUnreadChange, subscribe}: MessagesAppProps) => {
   const {items: announcements, setItems: setAnnouncements, hasFailed} =
     useLiveList<Announcement>("/announcements", subscribe, concernsAnnouncements);
   const [isAdding, setIsAdding] = useState(false);
+  const [deleted, setDeleted] = useState<Announcement | null>(null);
   const [failedId, setFailedId] = useState<number | null>(null);
   const isParent = role === "Parent";
 
@@ -35,36 +39,54 @@ const AnnouncementsTab = ({role, onUnreadChange, subscribe}: MessagesAppProps) =
     setIsAdding(false);
   };
 
-  const renderAnnouncement = ({id, author, group, title, content, createdAt, isRead, readCount, parentCount}: Announcement) => (
-    <li key={id} className="rounded-2xl bg-white p-5 ring-1 ring-preschoolLine">
-      <p className="text-xs text-preschoolMuted">
-        {group ?? wholePreschool}, {fullName(author)}, {formatTime(createdAt)}
-      </p>
-      <h2 className="mt-1 text-lg font-extrabold [overflow-wrap:anywhere]">
-        {title}{" "}
-        {isRead === false && (
-          <span className="inline-block rounded-full bg-preschoolDeep px-2 py-0.5 align-middle text-xs text-white">New</span>
-        )}
-      </h2>
-      {isRead === false ? (
-        <>
-          <Button className="mt-3" aria-label={`Read: ${title}`} onClick={() => read(id)}>Read</Button>
-          {failedId === id && (
-            <p role="alert" className="mt-2 text-sm font-semibold text-preschoolDanger">
-              Could not open the announcement. Please try again.
-            </p>
+  const handleDeleted = (deletedId: number) => {
+    setAnnouncements((current) => current!.filter(({id}) => id !== deletedId));
+    setDeleted(null);
+  };
+
+  const renderAnnouncement = (announcement: Announcement) => {
+    const {id, author, group, title, content, createdAt, isRead, readCount, parentCount} = announcement;
+    // Ta sama zasada co w backendzie: autor usuwa swoje, a dyrekcja każde.
+    const canDelete = role === "Admin" || (role === "Teacher" && String(author.id) === userId);
+    return (
+      <li key={id} className="rounded-2xl bg-white p-5 ring-1 ring-preschoolLine">
+        <div className="flex items-start justify-between gap-3">
+          <p className="text-xs text-preschoolMuted">
+            {group ?? wholePreschool}, {fullName(author)}, {formatTime(createdAt)}
+          </p>
+          {canDelete && (
+            <button type="button" title="Delete" aria-label={`Delete: ${title}`} onClick={() => setDeleted(announcement)}
+                    className={`${dangerActionClass} -mr-2 -mt-2 shrink-0`}>
+              <FontAwesomeIcon icon={faTrash}/>
+            </button>
           )}
-        </>
-      ) : <p className="mt-2 whitespace-pre-wrap text-sm [overflow-wrap:anywhere]">{content}</p>}
-      {parentCount !== null && (
-        <p className="mt-3 border-t border-preschoolLine pt-3 text-sm font-bold text-preschoolDeep">
-          {parentCount === 0
-            ? "There are no parents to read it yet"
-            : `Read by ${readCount} of ${parentCount} ${parentCount === 1 ? "parent" : "parents"}`}
-        </p>
-      )}
-    </li>
-  );
+        </div>
+        <h2 className="mt-1 text-lg font-extrabold [overflow-wrap:anywhere]">
+          {title}{" "}
+          {isRead === false && (
+            <span className="inline-block rounded-full bg-preschoolDeep px-2 py-0.5 align-middle text-xs text-white">New</span>
+          )}
+        </h2>
+        {isRead === false ? (
+          <>
+            <Button className="mt-3" aria-label={`Read: ${title}`} onClick={() => read(id)}>Read</Button>
+            {failedId === id && (
+              <p role="alert" className="mt-2 text-sm font-semibold text-preschoolDanger">
+                Could not open the announcement. Please try again.
+              </p>
+            )}
+          </>
+        ) : <p className="mt-2 whitespace-pre-wrap text-sm [overflow-wrap:anywhere]">{content}</p>}
+        {parentCount !== null && (
+          <p className="mt-3 border-t border-preschoolLine pt-3 text-sm font-bold text-preschoolDeep">
+            {parentCount === 0
+              ? "There are no parents to read it yet"
+              : `Read by ${readCount} of ${parentCount} ${parentCount === 1 ? "parent" : "parents"}`}
+          </p>
+        )}
+      </li>
+    );
+  };
 
   return (
     <div className="max-w-2xl">
@@ -83,6 +105,9 @@ const AnnouncementsTab = ({role, onUnreadChange, subscribe}: MessagesAppProps) =
       {announcements?.length === 0 && <p className="text-sm text-preschoolMuted">There are no announcements yet.</p>}
       {announcements && announcements.length > 0 && (
         <ul aria-label="Announcements" className="flex flex-col gap-4">{announcements.map(renderAnnouncement)}</ul>
+      )}
+      {deleted && (
+        <DeleteAnnouncementModal announcement={deleted} onDeleted={handleDeleted} onClose={() => setDeleted(null)}/>
       )}
       {isAdding && (
         <AddAnnouncementModal canWriteToAll={role === "Admin"} onAdded={handleAdded} onClose={() => setIsAdding(false)}/>

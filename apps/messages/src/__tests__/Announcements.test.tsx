@@ -4,7 +4,7 @@ import {beforeEach, describe, expect, it, vi} from "vitest";
 import {apiClient, type UserRole} from "@preschool/auth";
 import MessagesApp, {type LiveChange} from "../MessagesApp.tsx";
 
-vi.mock("@preschool/auth", () => ({apiClient: {get: vi.fn(), post: vi.fn(), put: vi.fn()}}));
+vi.mock("@preschool/auth", () => ({apiClient: {get: vi.fn(), post: vi.fn(), put: vi.fn(), delete: vi.fn()}}));
 
 const forStaff = {
   id: 1, author: {id: 2, firstName: "Anna", lastName: "Kowal"}, group: "Motylki" as string | null, title: "Trip to the zoo",
@@ -122,6 +122,43 @@ describe("Announcements", () => {
     fireEvent.click(screen.getByRole("button", {name: "Publish"}));
     await waitFor(() => expect(apiClient.post).toHaveBeenCalledWith(
       "/announcements", {groupId: null, title: "Closed", content: "On Friday"}));
+  });
+
+  it("lets the author delete an announcement after confirming", async () => {
+    responses["/announcements"] = [forStaff, {...forStaff, id: 3, title: "Closed", author: {...forStaff.author, id: 7}}];
+    vi.mocked(apiClient.delete).mockRejectedValueOnce(new Error("Network Error")).mockResolvedValue({});
+    renderApp("Teacher");
+    await items();
+    expect(screen.getAllByRole("button", {name: /^Delete/})).toHaveLength(1);
+
+    const open = () => fireEvent.click(screen.getByRole("button", {name: "Delete: Trip to the zoo"}));
+    const press = (name: string) => fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", {name}));
+    open();
+    press("Cancel");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(apiClient.delete).not.toHaveBeenCalled();
+
+    open();
+    press("Delete");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Could not delete the announcement");
+    press("Delete");
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(apiClient.delete).toHaveBeenLastCalledWith("/announcements/1");
+    expect(await items()).toHaveLength(1);
+    expect(screen.queryByText("Trip to the zoo")).not.toBeInTheDocument();
+  });
+
+  it("lets an admin delete every announcement and a parent none", async () => {
+    responses["/announcements"] = [{...forStaff, author: {...forStaff.author, id: 7}}];
+    const {unmount} = renderApp("Admin");
+    await items();
+    expect(screen.getByRole("button", {name: "Delete: Trip to the zoo"})).toBeInTheDocument();
+    unmount();
+
+    responses["/announcements"] = [forParent];
+    renderApp("Parent");
+    await items();
+    expect(screen.queryByRole("button", {name: /^Delete/})).not.toBeInTheDocument();
   });
 
   it("explains an empty list, a missing group and a failure", async () => {
