@@ -5,7 +5,7 @@ export const polish = {
   "Back to conversations": "Wróć do rozmów",
   "Cancel": "Anuluj",
   "Choose a conversation.": "Wybierz rozmowę.",
-  "Choose a group": "Wybierz grupę",
+  "Choose the recipients": "Wybierz odbiorców",
   "Conversation about {name}": "Rozmowa o dziecku: {name}",
   "Conversations": "Rozmowy",
   "Could not delete the announcement. Please try again.": "Nie udało się usunąć ogłoszenia. Spróbuj ponownie.",
@@ -20,9 +20,8 @@ export const polish = {
   "Delete": "Usuń",
   "Delete this announcement?": "Usunąć to ogłoszenie?",
   "Delete: {title}": "Usuń: {title}",
-  "For the parents of": "Dla rodziców z grupy",
-  "It will disappear for all parents, also for those who have already read it. This cannot be undone.":
-    "Zniknie u wszystkich rodziców, także u tych, którzy już je przeczytali. Nie można tego cofnąć.",
+  "It will disappear for everyone, also for the parents who have already read it. This cannot be undone.":
+    "Zniknie u wszystkich, także u rodziców, którzy już je przeczytali. Nie można tego cofnąć.",
   "Loading announcements...": "Wczytywanie ogłoszeń...",
   "Loading conversations...": "Wczytywanie rozmów...",
   "Loading groups...": "Wczytywanie grup...",
@@ -34,6 +33,7 @@ export const polish = {
   "No group yet": "Jeszcze bez grupy",
   "No messages yet": "Brak wiadomości",
   "No messages yet.": "Nie ma jeszcze wiadomości.",
+  "Parents and teachers will see it.": "Zobaczą je rodzice i nauczyciele.",
   "Publish": "Opublikuj",
   "Read": "Przeczytaj",
   "Read by {readCount} of {count} parents": {
@@ -51,6 +51,7 @@ export const polish = {
   "Title": "Tytuł",
   "To reply, write in": "Aby odpowiedzieć, napisz w",
   "Visible to: {people}": "Widzą to: {people}",
+  "Who is it for": "Dla kogo",
   "Whole preschool": "Całe przedszkole",
   "Write a message": "Napisz wiadomość",
   "Write a title and a message.": "Wpisz tytuł i treść.",

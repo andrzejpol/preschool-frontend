@@ -10,7 +10,7 @@ export type Announcement = {
   title: string;
   content: string;
   createdAt: string;
-  // Tylko dla rodzica.
+  // Dla rodzica i nauczyciela.
   isRead: boolean | null;
   // Tylko dla pracowników: ilu z obecnych rodziców przeczytało.
   readCount: number | null;

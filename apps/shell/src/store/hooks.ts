@@ -16,7 +16,7 @@ let lastRequest = 0;
 const countUnread = async (path: string) => (await apiClient.get<{ count: number }>(`/${path}/unread`)).data.count;
 
 // Zwraca funkcję, która pobiera liczby nieprzeczytanych rozmów i ogłoszeń.
-// Dyrekcja nie czyta rozmów, a ogłoszenia są do przeczytania tylko dla rodziców.
+// Dyrekcja nie czyta rozmów, a ogłoszenia sama pisze, więc nie ma licznika.
 export const useRefreshUnreadMessages = () => {
   const dispatch = useAppDispatch();
   const role = useUserRole();
@@ -26,7 +26,7 @@ export const useRefreshUnreadMessages = () => {
     try {
       const [conversations, announcements] = await Promise.all([
         role === "Admin" ? 0 : countUnread("conversations"),
-        role === "Parent" ? countUnread("announcements") : 0,
+        role === "Admin" ? 0 : countUnread("announcements"),
       ]);
       if (request === lastRequest) dispatch(setUnreadMessages({conversations, announcements}));
     } catch {

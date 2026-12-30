@@ -61,7 +61,7 @@ describe("Menu Component", () => {
 
   it.each<[UserRole, string[], UnreadMessages]>([
     ["Admin", [], none],
-    ["Teacher", ["/conversations/unread"], {conversations: 3, announcements: 0}],
+    ["Teacher", ["/conversations/unread", "/announcements/unread"], {conversations: 3, announcements: 3}],
     ["Parent", ["/conversations/unread", "/announcements/unread"], {conversations: 3, announcements: 3}],
   ])("asks only for the numbers that concern the role %s", async (role, urls, unread) => {
     const store = configureStore([])({userData: {userRole: role}, unreadMessages: none});

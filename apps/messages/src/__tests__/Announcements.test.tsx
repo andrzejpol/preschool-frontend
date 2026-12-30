@@ -80,16 +80,30 @@ describe("Announcements", () => {
     expect(second).toHaveTextContent(/Whole preschool.*There are no parents to read it yet/);
   });
 
+  it("shows a teacher what is new and opens it like for a parent", async () => {
+    responses["/announcements"] = [{...forStaff, isRead: false}, {...forStaff, id: 2, title: "Photos", content: "In the hall", isRead: true}];
+    vi.mocked(apiClient.put).mockResolvedValue({});
+    renderApp("Teacher");
+    const [first, second] = await items();
+    expect(first).toHaveTextContent(/Trip to the zoo New.*Read by 12 of 18 parents/);
+    expect(first).not.toHaveTextContent("Bring a cap");
+    expect(second).toHaveTextContent("In the hall");
+
+    fireEvent.click(screen.getByRole("button", {name: "Read: Trip to the zoo"}));
+    expect(await screen.findByText("Bring a cap")).toBeInTheDocument();
+    expect(onUnreadChange).toHaveBeenCalledOnce();
+  });
+
   it("publishes to the chosen group", async () => {
     vi.mocked(apiClient.post).mockRejectedValueOnce(new Error("Network Error"))
       .mockResolvedValue({data: {...forStaff, id: 9, title: "Photos", readCount: 0}});
     renderApp("Teacher");
     await items();
     fireEvent.click(screen.getByRole("button", {name: "New announcement"}));
-    const select = await screen.findByLabelText("For the parents of");
-    expect(within(select).getAllByRole("option").map((option) => option.textContent)).toEqual(["Choose a group", "Motylki"]);
+    const select = await screen.findByLabelText("Who is it for");
+    expect(within(select).getAllByRole("option").map((option) => option.textContent)).toEqual(["Choose the recipients", "Motylki"]);
 
-    fill("For the parents of", "4");
+    fill("Who is it for", "4");
     fill("Title", "Photos");
     fill("Message", " ");
     const publish = () => fireEvent.submit(select.closest("form")!);
@@ -115,8 +129,8 @@ describe("Announcements", () => {
     expect(apiClient.get).toHaveBeenCalledExactlyOnceWith("/announcements");
 
     fireEvent.click(screen.getByRole("button", {name: "New announcement"}));
-    await screen.findByLabelText("For the parents of");
-    fill("For the parents of", "all");
+    await screen.findByLabelText("Who is it for");
+    fill("Who is it for", "all");
     fill("Title", "Closed");
     fill("Message", "On Friday");
     fireEvent.click(screen.getByRole("button", {name: "Publish"}));

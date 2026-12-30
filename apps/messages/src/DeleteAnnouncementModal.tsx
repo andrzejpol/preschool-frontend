@@ -30,7 +30,7 @@ const DeleteAnnouncementModal = ({announcement: {id, title}, onDeleted, onClose}
     <Modal title={t("Delete this announcement?")} onClose={onClose}>
       <p className="font-bold [overflow-wrap:anywhere]">{title}</p>
       <p className="mb-6 mt-2 text-sm text-preschoolMuted">
-        {t("It will disappear for all parents, also for those who have already read it. This cannot be undone.")}
+        {t("It will disappear for everyone, also for the parents who have already read it. This cannot be undone.")}
       </p>
       {hasFailed && (
         <p role="alert" className="mb-4 text-sm font-semibold text-preschoolDanger">

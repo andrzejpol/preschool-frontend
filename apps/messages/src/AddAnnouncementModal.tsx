@@ -57,13 +57,14 @@ const AddAnnouncementModal = ({canWriteToAll, onAdded, onClose}: AddAnnouncement
         </p>
       ) : groups && (
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <Field id="announcement-group" label={t("For the parents of")}>
+          <Field id="announcement-group" label={t("Who is it for")}>
             <select id="announcement-group" required value={groupId} onChange={(e) => setGroupId(e.target.value)}
                     className={selectClass}>
-              <option value="" disabled>{t("Choose a group")}</option>
+              <option value="" disabled>{t("Choose the recipients")}</option>
               {canWriteToAll && <option value={all}>{wholePreschool}</option>}
               {groups.map(({id, name}) => <option key={id} value={id}>{name}</option>)}
             </select>
+            <p className="mt-1.5 text-sm text-preschoolMuted">{t("Parents and teachers will see it.")}</p>
           </Field>
           <Field id="announcement-title" label={t("Title")}>
             <input id="announcement-title" required maxLength={100} value={title}
